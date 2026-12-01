@@ -143,14 +143,16 @@ const messages = {
     services: {
       title: 'Services',
       lead: 'Corridor transfer plus bag tracking on a private link. More routes unlock as operations expand.',
-      empty: 'Services will appear when the API is reachable.',
-      loading: 'Loading services…'
+      empty: 'Product details will appear when the API is reachable.',
+      loading: 'Loading product…'
     },
     pricing: {
       title: 'Pricing',
-      lead: 'Transparent quotes before you commit. Amounts shown are live from the catalog.',
+      lead: 'Transparent quotes before you commit. Amounts shown are the configured retail price.',
       per: 'per bag',
-      note: 'Final charge follows your quotation. Card (CRDB) is the primary method; mobile money is also available.'
+      note: 'Final charge follows your quotation. Card (CRDB) is the primary method; mobile money is also available.',
+      empty: 'Retail pricing is not available yet. Please check back shortly.',
+      loading: 'Loading pricing…'
     },
     about: {
       title: 'About GoLyt',
@@ -216,14 +218,14 @@ const messages = {
       welcome: 'You’re in the right place.',
       welcomeBody: 'Pay GoLyt online, hand bags to officers at Kilimanjaro, travel light to Zanzibar, track custody, and receive delivery at your hotel. No app needed.',
       steps: {
-        service: 'Service',
+        bags: 'Bags',
         quote: 'Quote',
         travel: 'Travel',
         confirm: 'Confirm',
         done: 'Done'
       },
-      stepServiceTitle: 'What do you need?',
-      stepServiceLead: 'Pick a corridor service and how many bags you will leave in custody at KIA.',
+      stepBagsTitle: 'How many bags?',
+      stepBagsLead: 'Choose how many bags you will leave in custody at KIA for the corridor transfer.',
       stepQuoteTitle: 'Your quote',
       stepQuoteLead: 'Transparent total before you share travel details.',
       stepTravelTitle: 'Your journey',
@@ -232,7 +234,7 @@ const messages = {
       stepConfirmLead: 'Pay GoLyt’s service fee now. Airline cargo payment is handled by GoLyt Finance before dispatch.',
       stepDoneTitle: 'You’re booked',
       stepDoneLead: 'Payment confirmed. Here is what happens next on the corridor.',
-      service: 'Service',
+      product: 'Product',
       bags: 'Number of bags',
       bagHint: 'Count bags you will leave at KIA for separate airline transfer.',
       perBag: 'per bag',
@@ -241,7 +243,7 @@ const messages = {
       quoteReady: 'Quote ready',
       quoteSummary: 'Quote summary',
       expires: 'Valid until',
-      changeSelection: 'Change service',
+      changeSelection: 'Change bag count',
       continueTravel: 'Continue with this quote',
       travel: 'Travel details',
       arrivalGroup: 'Kilimanjaro arrival',
@@ -290,8 +292,8 @@ const messages = {
       quoting: 'Getting your quote…',
       creating: 'Creating booking…',
       paying: 'Starting payment…',
-      emptyServices: 'No services are available yet. Please check back shortly.',
-      retryServices: 'Try again',
+      emptyPricing: 'Retail pricing is not available yet. Please check back shortly.',
+      retryPricing: 'Try again',
       quoteKept: 'Your quote is saved. After you sign in, we’ll bring you straight back to finish the booking.',
       resumeTitle: 'Finish your booking',
       resumeBody: 'You have a saved quote waiting. Continue to add travel details and create your booking.',
@@ -380,7 +382,7 @@ const messages = {
     common: {
       select: 'Select…',
       error: 'Something went wrong.',
-      chooseService: 'Choose a service first.'
+      needQuote: 'Get a quote first.'
     }
   },
   sw: {
@@ -527,14 +529,16 @@ const messages = {
     services: {
       title: 'Huduma',
       lead: 'Uhamishaji wa korido pamoja na ufuatiliaji wa mzigo kwa kiungo cha faragha. Njia zaidi zitafunguliwa baadaye.',
-      empty: 'Huduma zitaonekana API ikipatikana.',
-      loading: 'Inapakia huduma…'
+      empty: 'Maelezo ya bidhaa yataonekana API ikipatikana.',
+      loading: 'Inapakia bidhaa…'
     },
     pricing: {
       title: 'Bei',
-      lead: 'Nukuu wazi kabla ya kujitolea. Bei zinatokana na katalogi hai.',
+      lead: 'Nukuu wazi kabla ya kujitolea. Bei zinazoonyeshwa ni bei ya rejareja iliyosanidiwa.',
       per: 'kwa mzigo',
-      note: 'Malipo ya mwisho yatafuata nukuu yako. Kadi (CRDB) ndiyo njia kuu; pesa za simu zinapatikana pia.'
+      note: 'Malipo ya mwisho yatafuata nukuu yako. Kadi (CRDB) ndiyo njia kuu; pesa za simu zinapatikana pia.',
+      empty: 'Bei ya rejareja haipatikani bado. Tafadhali rudi baadaye.',
+      loading: 'Inapakia bei…'
     },
     about: {
       title: 'Kuhusu GoLyt',
@@ -600,14 +604,14 @@ const messages = {
       welcome: 'Uko mahali sahihi.',
       welcomeBody: 'Lipa GoLyt mtandaoni, kabidhi mizigo kwa maafisa Kilimanjaro, safiri mwepesi Zanzibar, fuatilia ulinzi, na pokea mizigo hotelini. Hakuna programu.',
       steps: {
-        service: 'Huduma',
+        bags: 'Mizigo',
         quote: 'Nukuu',
         travel: 'Safari',
         confirm: 'Thibitisha',
         done: 'Imekamilika'
       },
-      stepServiceTitle: 'Unahitaji nini?',
-      stepServiceLead: 'Chagua huduma ya korido na idadi ya mizigo utakayoacha katika ulinzi KIA.',
+      stepBagsTitle: 'Mizigo mingapi?',
+      stepBagsLead: 'Chagua idadi ya mizigo utakayoacha katika ulinzi KIA kwa uhamishaji wa korido.',
       stepQuoteTitle: 'Nukuu yako',
       stepQuoteLead: 'Jumla wazi kabla ya kushiriki maelezo ya safari.',
       stepTravelTitle: 'Safari yako',
@@ -616,7 +620,7 @@ const messages = {
       stepConfirmLead: 'Lipa ada ya huduma ya GoLyt sasa. Malipo ya shehena hushughulikiwa na Fedha kabla ya kuondoka.',
       stepDoneTitle: 'Uhifadhi umekamilika',
       stepDoneLead: 'Malipo yamethibitishwa. Hivi ndivyo korido inavyoendelea.',
-      service: 'Huduma',
+      product: 'Bidhaa',
       bags: 'Idadi ya mizigo',
       bagHint: 'Hesabu mizigo utakayoacha KIA ili ihamishwe tofauti kupitia shirika la ndege.',
       perBag: 'kwa mzigo',
@@ -625,7 +629,7 @@ const messages = {
       quoteReady: 'Nukuu iko tayari',
       quoteSummary: 'Muhtasari wa nukuu',
       expires: 'Inatumika hadi',
-      changeSelection: 'Badilisha huduma',
+      changeSelection: 'Badilisha idadi ya mizigo',
       continueTravel: 'Endelea na nukuu hii',
       travel: 'Maelezo ya safari',
       arrivalGroup: 'Kuwasili Kilimanjaro',
@@ -674,8 +678,8 @@ const messages = {
       quoting: 'Inatafuta nukuu yako…',
       creating: 'Inaunda uhifadhi…',
       paying: 'Inaanza malipo…',
-      emptyServices: 'Hakuna huduma bado. Tafadhali rudi baadaye.',
-      retryServices: 'Jaribu tena',
+      emptyPricing: 'Bei ya rejareja haipatikani bado. Tafadhali rudi baadaye.',
+      retryPricing: 'Jaribu tena',
       quoteKept: 'Nukuu yako imehifadhiwa. Baada ya kuingia, tutakurudisha ili ukamilishe uhifadhi.',
       resumeTitle: 'Kamilisha uhifadhi wako',
       resumeBody: 'Una nukuu iliyohifadhiwa. Endelea kuongeza maelezo ya safari na unda uhifadhi.',
@@ -764,7 +768,7 @@ const messages = {
     common: {
       select: 'Chagua…',
       error: 'Kuna hitilafu.',
-      chooseService: 'Chagua huduma kwanza.'
+      needQuote: 'Pata nukuu kwanza.'
     }
   }
 }

@@ -14,13 +14,13 @@ import { useSession } from '../composables/useSession'
 
 const props = defineProps({
   t: { type: Object, required: true },
-  services: { type: Array, default: () => [] },
-  servicesLoading: { type: Boolean, default: false },
-  servicesError: { type: String, default: '' },
+  pricing: { type: Object, default: null },
+  pricingLoading: { type: Boolean, default: false },
+  pricingError: { type: String, default: '' },
   signedIn: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['navigate', 'retry-services'])
+const emit = defineEmits(['navigate', 'retry-pricing'])
 const { createBooking: saveBooking, profile } = useSession()
 
 const customerName = computed(() => profile.value?.fullName?.trim() || '')
@@ -56,8 +56,7 @@ const acquisitionSource = ref((hashQuery.get('utm_source') || 'direct').trim() |
 const referralCode = ref((hashQuery.get('ref') || '').trim())
 const termsAccepted = ref(false)
 const personalEffectsDeclared = ref(false)
-const step = ref(restored?.step || 'service')
-const selectedService = ref(restored?.selectedService ?? null)
+const step = ref(restored?.step === 'service' || restored?.step === 'bags' ? 'bags' : (restored?.step || 'bags'))
 const bagCount = ref(restored?.bagCount || 1)
 const provider = ref(restored?.provider || 'CARD')
 const quote = ref(restored?.quote || null)
@@ -72,7 +71,6 @@ const intlFlights = ref([])
 const znzFlights = ref([])
 const hotels = ref([])
 const ADD = '__add__'
-let skipNextServiceAutoSelect = Boolean(restored?.selectedService)
 
 function selectChannel(next) {
   channel.value = normalizeChannel(next)
@@ -85,23 +83,25 @@ function selectChannel(next) {
   window.location.hash = `/book?${params.toString()}`
 }
 
-const stepOrder = ['service', 'quote', 'travel', 'confirm', 'done']
+const stepOrder = ['bags', 'quote', 'travel', 'confirm', 'done']
 
 const stepMeta = computed(() => [
-  { key: 'service', label: props.t.book.steps.service },
+  { key: 'bags', label: props.t.book.steps.bags },
   { key: 'quote', label: props.t.book.steps.quote },
   { key: 'travel', label: props.t.book.steps.travel },
   { key: 'confirm', label: props.t.book.steps.confirm },
   { key: 'done', label: props.t.book.steps.done }
 ])
 
-const selectedServiceRow = computed(() =>
-  props.services.find((row) => row.id === selectedService.value) || null
-)
-
 const quoteTotal = computed(() => {
   if (!quote.value?.totalAmountMinor) return ''
   return `${quote.value.currency} ${(quote.value.totalAmountMinor / 100).toLocaleString()}`
+})
+
+const retailPriceLabel = computed(() => {
+  const row = props.pricing
+  if (!row?.amountMinor) return ''
+  return `${row.currency} ${(row.amountMinor / 100).toLocaleString()}`
 })
 
 function stepIndex(key) {
@@ -116,9 +116,8 @@ function isStepCurrent(key) {
   return step.value === key
 }
 
-function formatMoney(service) {
-  if (!service?.amountMinor) return ''
-  return `${service.currency} ${(service.amountMinor / 100).toLocaleString()}`
+function bumpBags(delta) {
+  bagCount.value = Math.max(1, Number(bagCount.value || 1) + delta)
 }
 
 function flightLabel(row) {
@@ -129,15 +128,6 @@ function flightLabel(row) {
   const head = airline && code ? `${airline} ${code}` : airline || code || row.label || row.name || ''
   if (head && row.routeNote) return `${head} — ${row.routeNote}`
   return head
-}
-
-function selectService(id) {
-  selectedService.value = id
-  error.value = ''
-}
-
-function bumpBags(delta) {
-  bagCount.value = Math.max(1, Number(bagCount.value || 1) + delta)
 }
 
 function hotelLabel(row) {
@@ -223,16 +213,16 @@ async function onHotelSelect(value) {
 function persistDraft() {
   saveBookingDraft({
     step: step.value,
-    selectedService: selectedService.value,
     bagCount: bagCount.value,
     provider: provider.value,
     quote: quote.value,
+    channel: channel.value,
     bookingForm: { ...bookingForm.value }
   })
 }
 
 watch(
-  [step, selectedService, bagCount, provider, quote, bookingForm],
+  [step, bagCount, provider, quote, bookingForm],
   () => {
     persistDraft()
   },
@@ -240,15 +230,14 @@ watch(
 )
 
 async function refreshQuoteForSignedInUser() {
-  const serviceId = selectedService.value
   const bags = Math.max(1, Number(bagCount.value) || 1)
-  if (!serviceId || !props.signedIn) return false
+  if (!props.signedIn) return false
   busy.value = true
   try {
     quote.value = await api('/api/v1/customer/quotations', {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ serviceId, bagCount: bags })
+      body: JSON.stringify({ bagCount: bags })
     })
     step.value = 'travel'
     resumeNotice.value = props.t.book.resumeReady
@@ -262,7 +251,6 @@ async function refreshQuoteForSignedInUser() {
   }
 }
 
-onMounted(async () => {
 function syncAcquisitionFromHash() {
   const query = readHashQuery()
   if (query.has('channel')) channel.value = normalizeChannel(query.get('channel'))
@@ -276,16 +264,15 @@ onMounted(async () => {
   syncAcquisitionFromHash()
   window.addEventListener('hashchange', syncAcquisitionFromHash)
   await loadFlights()
-  if (props.signedIn && quote.value && step.value === 'travel') {
+  if (props.signedIn && quote.value && (step.value === 'quote' || step.value === 'travel')) {
     // Guest quote may not be usable after login — re-issue as customer quote.
-    await refreshQuoteForSignedInUser()
-  } else if (props.signedIn && quote.value && (step.value === 'quote' || step.value === 'travel')) {
     await refreshQuoteForSignedInUser()
   }
 })
 
 onUnmounted(() => {
   window.removeEventListener('hashchange', syncAcquisitionFromHash)
+})
 
 watch(
   () => props.signedIn,
@@ -296,22 +283,6 @@ watch(
       await refreshQuoteForSignedInUser()
     }
   }
-)
-
-watch(
-  () => props.services,
-  (list) => {
-    if (!list?.length) return
-    const stillValid = list.some((row) => row.id === selectedService.value)
-    if (skipNextServiceAutoSelect) {
-      skipNextServiceAutoSelect = false
-      if (stillValid) return
-    }
-    if (!selectedService.value || !stillValid) {
-      selectedService.value = list[0].id
-    }
-  },
-  { immediate: true }
 )
 
 function goSignIn() {
@@ -326,13 +297,6 @@ async function createQuote() {
   booking.value = null
   payment.value = null
 
-  const serviceId = selectedService.value ?? props.services[0]?.id ?? null
-  if (!serviceId) {
-    error.value = props.t.common.chooseService
-    return
-  }
-  selectedService.value = serviceId
-
   const bags = Math.max(1, Number(bagCount.value) || 1)
   bagCount.value = bags
 
@@ -342,7 +306,7 @@ async function createQuote() {
     quote.value = await api(path, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ serviceId, bagCount: bags })
+      body: JSON.stringify({ bagCount: bags })
     })
     step.value = 'quote'
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -356,7 +320,7 @@ async function createQuote() {
 function goTravel() {
   error.value = ''
   if (!quote.value?.id) {
-    error.value = props.t.common.chooseService
+    error.value = props.t.common.needQuote
     return
   }
   step.value = 'travel'
@@ -391,7 +355,7 @@ async function createBooking() {
   error.value = ''
   payment.value = null
   if (!quote.value?.id) {
-    error.value = props.t.common.chooseService
+    error.value = props.t.common.needQuote
     return
   }
   if (!props.signedIn) {
@@ -407,7 +371,6 @@ async function createBooking() {
     error.value = props.t.book.hotelRequired
     return
   }
-  busy.value = true
   if (!termsAccepted.value) {
     error.value = props.t.book.termsRequired
     return
@@ -426,6 +389,7 @@ async function createBooking() {
       referralCode: referralCode.value || null,
       termsAccepted: true,
       personalEffectsDeclared: true
+    })
     step.value = 'confirm'
     clearBookingDraft()
   } catch (err) {
@@ -454,7 +418,6 @@ async function initiatePayment() {
       })
     })
     if (payment.value.checkoutUrl) {
-      const completed = await api(`${payment.value.checkoutUrl.replace(/^https?:\/\/[^/]+/, '')}`, {
       const checkoutUrl = String(payment.value.checkoutUrl)
       const sandbox =
         payment.value.sandbox === true ||
@@ -485,19 +448,19 @@ async function initiatePayment() {
 
 function goBack() {
   error.value = ''
-  if (step.value === 'quote') step.value = 'service'
+  if (step.value === 'quote') step.value = 'bags'
   else if (step.value === 'travel') step.value = 'quote'
   else if (step.value === 'confirm') step.value = 'travel'
 }
 
-function resetToService() {
+function resetToBags() {
   error.value = ''
   resumeNotice.value = ''
   quote.value = null
   booking.value = null
   payment.value = null
   bookingForm.value = emptyForm()
-  step.value = 'service'
+  step.value = 'bags'
   clearBookingDraft()
 }
 </script>
@@ -555,40 +518,25 @@ function resetToService() {
     <p v-if="resumeNotice" class="ok book-error">{{ resumeNotice }}</p>
     <p v-if="error" class="err book-error">{{ error }}</p>
 
-    <!-- Step 1: Service -->
-    <div v-if="step === 'service'" class="book-panel">
-      <h3>{{ t.book.stepServiceTitle }}</h3>
-      <p class="muted">{{ t.book.stepServiceLead }}</p>
+    <!-- Step 1: Bags -->
+    <div v-if="step === 'bags'" class="book-panel">
+      <h3>{{ t.book.stepBagsTitle }}</h3>
+      <p class="muted">{{ t.book.stepBagsLead }}</p>
 
-      <p v-if="servicesLoading" class="muted">{{ t.services.loading }}</p>
-      <div v-else-if="servicesError" class="account-gate">
-        <p class="err">{{ servicesError }}</p>
-        <button type="button" class="auth-submit" @click="emit('retry-services')">
-          {{ t.book.retryServices }}
+      <p v-if="pricingLoading" class="muted">{{ t.pricing.loading }}</p>
+      <div v-else-if="pricingError" class="account-gate">
+        <p class="err">{{ pricingError }}</p>
+        <button type="button" class="auth-submit" @click="emit('retry-pricing')">
+          {{ t.book.retryPricing }}
         </button>
       </div>
-      <p v-else-if="!services.length" class="muted">{{ t.book.emptyServices }}</p>
+      <p v-else-if="!pricing" class="muted">{{ t.book.emptyPricing }}</p>
 
       <template v-else>
-        <div class="service-picker">
-          <button
-            v-for="service in services"
-            :key="service.id"
-            type="button"
-            class="service-pick"
-            :class="{ on: selectedService === service.id }"
-            @click="selectService(service.id)"
-          >
-            <span class="service-pick-copy">
-              <strong>{{ service.name }}</strong>
-              <span class="muted">{{ service.description || service.code }}</span>
-            </span>
-            <span v-if="service.amountMinor" class="service-pick-price">
-              {{ formatMoney(service) }}
-              <small>{{ t.book.perBag }}</small>
-            </span>
-          </button>
-        </div>
+        <aside class="quote-chip">
+          <strong>{{ pricing.productName }}</strong>
+          <span v-if="retailPriceLabel">{{ retailPriceLabel }} · {{ t.book.perBag }}</span>
+        </aside>
 
         <div class="bag-row">
           <div>
@@ -625,8 +573,8 @@ function resetToService() {
         <p class="quote-total">{{ quoteTotal }}</p>
         <dl class="quote-meta">
           <div>
-            <dt>{{ t.book.service }}</dt>
-            <dd>{{ quote.serviceName || selectedServiceRow?.name }}</dd>
+            <dt>{{ t.book.product }}</dt>
+            <dd>{{ quote.productName }}</dd>
           </div>
           <div>
             <dt>{{ t.book.bags }}</dt>
@@ -640,7 +588,7 @@ function resetToService() {
       </div>
 
       <div class="book-actions split-actions">
-        <button type="button" class="auth-submit secondary" @click="resetToService">{{ t.book.changeSelection }}</button>
+        <button type="button" class="auth-submit secondary" @click="resetToBags">{{ t.book.changeSelection }}</button>
         <button type="button" class="auth-submit" @click="goTravel">{{ t.book.continueTravel }}</button>
       </div>
     </div>
@@ -655,7 +603,7 @@ function resetToService() {
 
       <aside v-if="quote" class="quote-chip">
         <strong>{{ quoteTotal }}</strong>
-        <span>{{ quote.serviceName }} · {{ quote.bagCount }} {{ t.book.bags.toLowerCase() }}</span>
+        <span>{{ quote.productName }} · {{ quote.bagCount }} {{ t.book.bags.toLowerCase() }}</span>
       </aside>
 
       <div v-if="!signedIn" class="account-gate">
@@ -726,7 +674,6 @@ function resetToService() {
           <textarea v-model="bookingForm.notes" rows="3" />
         </fieldset>
 
-        <div class="book-actions split-actions">
         <fieldset class="travel-group">
           <legend>{{ t.book.channelTitle }}</legend>
           <label class="check-row">
@@ -739,6 +686,7 @@ function resetToService() {
           </label>
         </fieldset>
 
+        <div class="book-actions split-actions">
           <button type="button" class="auth-submit secondary" @click="goBack">{{ t.book.back }}</button>
           <button type="submit" class="auth-submit" :disabled="busy">
             {{ busy ? t.book.creating : t.book.create }}
@@ -826,7 +774,7 @@ function resetToService() {
         </button>
       </div>
       <div class="book-actions">
-        <button type="button" class="auth-submit secondary" @click="resetToService">
+        <button type="button" class="auth-submit secondary" @click="resetToBags">
           {{ t.book.bookAnother }}
         </button>
         <button type="button" class="auth-submit secondary" @click="emit('navigate', 'guide')">

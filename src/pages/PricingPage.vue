@@ -1,7 +1,7 @@
 <script setup>
 defineProps({
   t: { type: Object, required: true },
-  services: { type: Array, default: () => [] },
+  pricing: { type: Object, default: null },
   error: { type: String, default: '' }
 })
 const emit = defineEmits(['navigate'])
@@ -12,15 +12,16 @@ const emit = defineEmits(['navigate'])
     <h2>{{ t.pricing.title }}</h2>
     <p class="lead">{{ t.pricing.lead }}</p>
     <p v-if="error" class="err">{{ error }}</p>
-    <div class="service-list">
-      <article v-for="service in services" :key="service.id" class="service-row">
+    <p v-else-if="!pricing" class="muted">{{ t.pricing.empty }}</p>
+    <div v-else class="service-list">
+      <article class="service-row">
         <div>
-          <h3>{{ service.name }}</h3>
-          <p class="muted">{{ service.code }}</p>
+          <h3>{{ pricing.productName }}</h3>
+          <p class="muted">{{ pricing.productCode }}</p>
         </div>
         <div class="price-block">
-          <p v-if="service.amountMinor" class="price">
-            {{ service.currency }} {{ (service.amountMinor / 100).toLocaleString() }}
+          <p v-if="pricing.amountMinor" class="price">
+            {{ pricing.currency }} {{ (pricing.amountMinor / 100).toLocaleString() }}
           </p>
           <p class="muted">{{ t.pricing.per }}</p>
         </div>

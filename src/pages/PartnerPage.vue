@@ -6,9 +6,8 @@ import { usePartnerSession } from '../composables/usePartnerSession'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 import { partnerAuthHeaders } from '../partnerApi'
 
-const props = defineProps({
-  t: { type: Object, required: true },
-  services: { type: Array, default: () => [] }
+defineProps({
+  t: { type: Object, required: true }
 })
 
 const {
@@ -46,7 +45,6 @@ const bookingForm = ref({
   travellerEmail: '',
   travellerNationality: DEFAULT_NATIONALITY,
   travellerPassportNumber: '',
-  serviceId: null,
   bagCount: 1,
   internationalArrivalFlight: '',
   kiaArrivalDate: '',
@@ -73,9 +71,6 @@ onMounted(async () => {
   if (signedIn.value) {
     await loadMe()
     if (signedIn.value) await loadBookings()
-  }
-  if (!bookingForm.value.serviceId && props.services?.length) {
-    bookingForm.value.serviceId = props.services[0].id
   }
 })
 
@@ -238,10 +233,6 @@ function signOut() {
         <label>Passport number</label>
         <input v-model="bookingForm.travellerPassportNumber" required />
 
-        <label>Service</label>
-        <select v-model.number="bookingForm.serviceId" required>
-          <option v-for="svc in services" :key="svc.id" :value="svc.id">{{ svc.name || svc.code }}</option>
-        </select>
         <label>Bags</label>
         <input v-model.number="bookingForm.bagCount" type="number" min="1" required />
 

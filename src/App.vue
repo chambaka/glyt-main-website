@@ -32,9 +32,9 @@ const unsubscribe = i18n.subscribe((next) => {
 })
 
 const page = ref(readHash())
-const services = ref([])
-const servicesError = ref('')
-const servicesLoading = ref(false)
+const pricing = ref(null)
+const pricingError = ref('')
+const pricingLoading = ref(false)
 const { signedIn, loadMe } = useSession()
 
 function readHash() {
@@ -42,7 +42,7 @@ function readHash() {
   const key = raw.split('?')[0] || 'home'
   const allowed = new Set([
     'home', 'how', 'guide', 'services', 'pricing', 'about', 'contact', 'faq',
-    'terms', 'privacy', 'book', 'track', 'account', 'support'
+    'terms', 'privacy', 'book', 'track', 'account', 'support', 'partner'
   ])
   return allowed.has(key) ? key : 'home'
 }
@@ -57,15 +57,16 @@ function onHashChange() {
   page.value = readHash()
 }
 
-async function loadServices() {
-  servicesLoading.value = true
-  servicesError.value = ''
+async function loadPricing() {
+  pricingLoading.value = true
+  pricingError.value = ''
   try {
-    services.value = await api('/api/v1/services')
+    pricing.value = await api('/api/v1/pricing')
   } catch (err) {
-    servicesError.value = err.message
+    pricing.value = null
+    pricingError.value = err.message
   } finally {
-    servicesLoading.value = false
+    pricingLoading.value = false
   }
 }
 
@@ -76,7 +77,7 @@ watch(page, (next) => {
 onMounted(async () => {
   window.addEventListener('hashchange', onHashChange)
   document.title = `${t.value.brand} · ${t.value.nav[page.value] || t.value.brand}`
-  await loadServices()
+  await loadPricing()
   if (signedIn.value) await loadMe()
 })
 
@@ -103,15 +104,15 @@ onUnmounted(() => {
       <ServicesPage
         v-else-if="page === 'services'"
         :t="t"
-        :services="services"
-        :loading="servicesLoading"
-        :error="servicesError"
+        :pricing="pricing"
+        :loading="pricingLoading"
+        :error="pricingError"
       />
       <PricingPage
         v-else-if="page === 'pricing'"
         :t="t"
-        :services="services"
-        :error="servicesError"
+        :pricing="pricing"
+        :error="pricingError"
         @navigate="navigate"
       />
       <AboutPage v-else-if="page === 'about'" :t="t" />
@@ -122,16 +123,17 @@ onUnmounted(() => {
       <BookPage
         v-else-if="page === 'book'"
         :t="t"
-        :services="services"
-        :services-loading="servicesLoading"
-        :services-error="servicesError"
+        :pricing="pricing"
+        :pricing-loading="pricingLoading"
+        :pricing-error="pricingError"
         :signed-in="signedIn"
         @navigate="navigate"
-        @retry-services="loadServices"
+        @retry-pricing="loadPricing"
       />
       <TrackPage v-else-if="page === 'track'" :t="t" />
       <AccountPage v-else-if="page === 'account'" :t="t" @navigate="navigate" />
       <SupportPage v-else-if="page === 'support'" :t="t" @navigate="navigate" />
+      <PartnerPage v-else-if="page === 'partner'" :t="t" />
     </main>
 
     <SiteFooter :t="t" @navigate="navigate" />

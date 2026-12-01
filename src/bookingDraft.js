@@ -48,5 +48,5 @@ export function consumeReturnToBooking() {
 
 export function hasBookingDraft() {
   const draft = loadBookingDraft()
-  return Boolean(draft?.quote || draft?.selectedService)
+  return Boolean(draft?.quote || draft?.bagCount)
 }
