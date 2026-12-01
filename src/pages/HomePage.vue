@@ -1,4 +1,6 @@
 <script setup>
+import JourneySplit from '../components/JourneySplit.vue'
+
 defineProps({
   t: { type: Object, required: true }
 })
@@ -41,16 +43,27 @@ const emit = defineEmits(['navigate'])
         <path d="M0 600 C240 640 480 580 720 620 C960 660 1200 610 1440 645 L1440 900 L0 900 Z" fill="url(#sea)" />
         <path class="wave wave-a" d="M0 690 C200 670 360 720 560 700 C760 680 940 730 1140 710 C1280 698 1360 715 1440 705" fill="none" stroke="#b9e6f8" stroke-width="2.5" opacity="0.4" />
         <path class="wave wave-b" d="M0 750 C180 735 340 775 520 755 C740 730 920 780 1120 760 C1280 746 1360 765 1440 755" fill="none" stroke="#dff3fb" stroke-width="2" opacity="0.28" />
-        <g class="route" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="8 10" opacity="0.55">
-          <path d="M720 545 C860 520 980 555 1100 530 C1200 512 1280 500 1360 510" />
+
+        <!-- You fly (passenger) -->
+        <g class="route route-you" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7">
+          <path d="M700 530 C860 500 1000 515 1160 500 C1260 490 1320 485 1380 492" />
         </g>
-        <g class="pin pin-start" transform="translate(720 515)">
+        <!-- Bags via airline (separate) -->
+        <g class="route route-bags" fill="none" stroke="#00A8E8" stroke-width="2.5" stroke-dasharray="7 9" opacity="0.85">
+          <path d="M700 560 C840 590 980 575 1140 585 C1260 592 1320 600 1380 595" />
+        </g>
+
+        <g class="pin pin-start" transform="translate(700 515)">
           <path d="M0-28c-12 0-22 9.5-22 21.5 0 15 17 29.5 20.5 32.5 1.2 1 3.3 1 4.5 0C6.5 23 24 8.5 24-6.5 24-18.5 12-28 0-28z" fill="#002050" />
           <circle cy="-8" r="7.5" fill="#00A8E8" />
         </g>
-        <g class="pin pin-end" transform="translate(1360 480)">
+        <g class="pin pin-end" transform="translate(1380 470)">
           <path d="M0-28c-12 0-22 9.5-22 21.5 0 15 17 29.5 20.5 32.5 1.2 1 3.3 1 4.5 0C6.5 23 24 8.5 24-6.5 24-18.5 12-28 0-28z" fill="#002050" />
           <circle cy="-8" r="7.5" fill="#00A8E8" />
+        </g>
+        <g class="bag-marker" transform="translate(1040 575)">
+          <rect x="-10" y="-8" width="20" height="16" rx="3" fill="#002050" />
+          <rect x="-5" y="-12" width="10" height="5" rx="1.5" fill="#00A8E8" />
         </g>
       </svg>
       <div class="hero-veil" />
@@ -63,9 +76,20 @@ const emit = defineEmits(['navigate'])
       <div class="actions reveal delay-3">
         <button type="button" @click="emit('navigate', 'book')">{{ t.hero.ctaBook }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'track')">{{ t.hero.ctaTrack }}</button>
+        <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.hero.ctaGuide }}</button>
+      </div>
+      <div class="hero-channels reveal delay-4">
+        <p class="hero-channel-title">{{ t.hero.channelTitle }}</p>
+        <div class="hero-channel-actions">
+          <a class="hero-channel" href="#/book?channel=INDIVIDUAL">{{ t.hero.channelIndividual }}</a>
+          <a class="hero-channel" href="#/book?channel=PARTNER">{{ t.hero.channelPartner }}</a>
+          <a class="hero-channel" href="#/book?channel=WALK_IN">{{ t.hero.channelWalkIn }}</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <JourneySplit :t="t" />
 
   <section class="section narrow how-section">
     <h2>{{ t.how.title }}</h2>
@@ -79,5 +103,8 @@ const emit = defineEmits(['navigate'])
         </div>
       </li>
     </ol>
+    <div class="actions" style="margin-top: 1.25rem">
+      <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.how.guideCta }}</button>
+    </div>
   </section>
 </template>

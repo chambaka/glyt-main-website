@@ -12,10 +12,13 @@ import PricingPage from './pages/PricingPage.vue'
 import AboutPage from './pages/AboutPage.vue'
 import ContactPage from './pages/ContactPage.vue'
 import FaqPage from './pages/FaqPage.vue'
+import GuidePage from './pages/GuidePage.vue'
 import LegalPage from './pages/LegalPage.vue'
 import BookPage from './pages/BookPage.vue'
 import TrackPage from './pages/TrackPage.vue'
 import AccountPage from './pages/AccountPage.vue'
+import SupportPage from './pages/SupportPage.vue'
+import PartnerPage from './pages/PartnerPage.vue'
 
 const i18n = createI18n(loadSavedLang())
 const lang = ref(i18n.lang)
@@ -38,8 +41,8 @@ function readHash() {
   const raw = (window.location.hash || '#/home').replace(/^#\/?/, '')
   const key = raw.split('?')[0] || 'home'
   const allowed = new Set([
-    'home', 'how', 'services', 'pricing', 'about', 'contact', 'faq',
-    'terms', 'privacy', 'book', 'track', 'account'
+    'home', 'how', 'guide', 'services', 'pricing', 'about', 'contact', 'faq',
+    'terms', 'privacy', 'book', 'track', 'account', 'support'
   ])
   return allowed.has(key) ? key : 'home'
 }
@@ -95,7 +98,8 @@ onUnmounted(() => {
 
     <main>
       <HomePage v-if="page === 'home'" :t="t" @navigate="navigate" />
-      <HowPage v-else-if="page === 'how'" :t="t" />
+      <HowPage v-else-if="page === 'how'" :t="t" @navigate="navigate" />
+      <GuidePage v-else-if="page === 'guide'" :t="t" @navigate="navigate" />
       <ServicesPage
         v-else-if="page === 'services'"
         :t="t"
@@ -112,18 +116,22 @@ onUnmounted(() => {
       />
       <AboutPage v-else-if="page === 'about'" :t="t" />
       <ContactPage v-else-if="page === 'contact'" :t="t" :signed-in="signedIn" />
-      <FaqPage v-else-if="page === 'faq'" :t="t" />
+      <FaqPage v-else-if="page === 'faq'" :t="t" @navigate="navigate" />
       <LegalPage v-else-if="page === 'terms'" :title="t.terms.title" :paragraphs="t.terms.body" />
       <LegalPage v-else-if="page === 'privacy'" :title="t.privacy.title" :paragraphs="t.privacy.body" />
       <BookPage
         v-else-if="page === 'book'"
         :t="t"
         :services="services"
+        :services-loading="servicesLoading"
+        :services-error="servicesError"
         :signed-in="signedIn"
         @navigate="navigate"
+        @retry-services="loadServices"
       />
       <TrackPage v-else-if="page === 'track'" :t="t" />
-      <AccountPage v-else-if="page === 'account'" :t="t" />
+      <AccountPage v-else-if="page === 'account'" :t="t" @navigate="navigate" />
+      <SupportPage v-else-if="page === 'support'" :t="t" @navigate="navigate" />
     </main>
 
     <SiteFooter :t="t" @navigate="navigate" />

@@ -4,8 +4,8 @@ defineProps({
 })
 const emit = defineEmits(['navigate'])
 
-const explore = ['how', 'services', 'pricing']
-const travel = ['book', 'track', 'account']
+const explore = ['how', 'guide', 'services', 'pricing']
+const travel = ['book', 'track', 'account', 'partner', 'support']
 const company = ['about', 'contact', 'faq', 'terms', 'privacy']
 </script>
 

@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { api } from '../api'
+import { formatDateTime } from '../format'
 
 const props = defineProps({
   t: { type: Object, required: true }
@@ -61,7 +62,7 @@ function openPrintable() {
     <div v-if="result" class="panel accent">
       <h3>{{ result.bagCode }}</h3>
       <p class="status-line">{{ result.status }}</p>
-      <p class="muted">{{ t.track.updated }} {{ result.lastUpdated }}</p>
+      <p class="muted">{{ t.track.updated }} {{ formatDateTime(result.lastUpdated) }}</p>
 
       <h4>{{ t.track.timeline }}</h4>
       <ol class="timeline">

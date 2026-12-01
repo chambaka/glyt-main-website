@@ -106,6 +106,7 @@ const server = http.createServer(async (req, res) => {
         internationalArrivalFlight: 'KQ486',
         kiaArrivalDate: '2026-11-20',
         zanzibarTravelDate: '2026-11-21',
+        zanzibarDepartureDate: '2026-11-25',
         customerName: profile.fullName,
         zanzibarHotel: 'Park Hyatt Zanzibar',
         bookingReference: 'ASHA-42',
@@ -121,7 +122,8 @@ const server = http.createServer(async (req, res) => {
       status: 'OPEN',
       internationalArrivalFlight: 'KQ486',
       kiaArrivalDate: '2026-11-20',
-      zanzibarTravelDate: '2026-11-21'
+      zanzibarTravelDate: '2026-11-21',
+      zanzibarDepartureDate: '2026-11-25'
     })
   }
 
@@ -132,6 +134,29 @@ const server = http.createServer(async (req, res) => {
   if (path === '/api/v1/customer/support/tickets' && req.method === 'POST') {
     const body = await readBody(req)
     return json(res, 200, { id: 3, subject: body.subject || 'Help', body: body.body || '', status: 'OPEN' })
+  }
+
+  if (path === '/api/v1/public/hotels') {
+    return json(res, 200, [
+      { id: 1, name: 'Park Hyatt Zanzibar', area: 'Stone Town', label: 'Park Hyatt Zanzibar — Stone Town', active: true, sortOrder: 10 },
+      { id: 2, name: 'Serena Hotel Zanzibar', area: 'Stone Town', label: 'Serena Hotel Zanzibar — Stone Town', active: true, sortOrder: 20 },
+      { id: 3, name: 'Zuri Zanzibar', area: 'Nungwi', label: 'Zuri Zanzibar — Nungwi', active: true, sortOrder: 30 },
+      { id: 4, name: 'Meliá Zanzibar', area: 'Kiwengwa', label: 'Meliá Zanzibar — Kiwengwa', active: true, sortOrder: 40 },
+      { id: 5, name: 'Baraza Resort & Spa', area: 'Bwejuu', label: 'Baraza Resort & Spa — Bwejuu', active: true, sortOrder: 50 }
+    ])
+  }
+
+  if (path === '/api/v1/hotels' && req.method === 'POST') {
+    const body = await readBody(req)
+    const name = String(body.name || '').trim() || 'Custom Hotel'
+    return json(res, 200, {
+      id: 99,
+      name,
+      area: null,
+      label: name,
+      active: true,
+      sortOrder: 900
+    })
   }
 
   if (path.startsWith('/api/v1/public/track/')) {

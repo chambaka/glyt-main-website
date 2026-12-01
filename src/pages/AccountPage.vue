@@ -1,23 +1,25 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { consumeReturnToBooking, hasBookingDraft } from '../bookingDraft'
+import { formatDate } from '../format'
 import { useSession } from '../composables/useSession'
+import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 
 const props = defineProps({
   t: { type: Object, required: true }
 })
 
+const emit = defineEmits(['navigate'])
+
 const {
   signedIn,
   profile,
   bookings,
-  tickets,
   register,
   login,
   logout,
   cancelBooking,
-  createTicket,
-  loadBookings,
-  loadTickets
+  loadBookings
 } = useSession()
 
 const authMode = ref('login')
@@ -27,11 +29,30 @@ const authForm = ref({
   email: '',
   phone: '',
   password: '',
-  nationality: '',
+  nationality: DEFAULT_NATIONALITY,
   passportNumber: ''
 })
-const ticketForm = ref({ subject: '', body: '' })
 const localError = ref('')
+const cancellingId = ref(null)
+
+const pendingBooking = computed(() => hasBookingDraft())
+const initials = computed(() => {
+  const name = profile.value?.fullName?.trim() || ''
+  if (!name) return '?'
+  const parts = name.split(/\s+/).filter(Boolean)
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+})
+
+function statusLabel(status) {
+  const key = String(status || '').toLowerCase()
+  return props.t.account.status?.[key] || status || '—'
+}
+
+function resumeBooking() {
+  consumeReturnToBooking()
+  emit('navigate', 'book')
+}
 
 async function submitAuth() {
   localError.value = ''
@@ -41,16 +62,9 @@ async function submitAuth() {
     } else {
       await login(authForm.value.email, authForm.value.password)
     }
-  } catch (err) {
-    localError.value = err.message || props.t.common.error
-  }
-}
-
-async function submitTicket() {
-  localError.value = ''
-  try {
-    await createTicket({ ...ticketForm.value })
-    ticketForm.value = { subject: '', body: '' }
+    if (consumeReturnToBooking() || hasBookingDraft()) {
+      emit('navigate', 'book')
+    }
   } catch (err) {
     localError.value = err.message || props.t.common.error
   }
@@ -58,16 +72,19 @@ async function submitTicket() {
 
 async function onCancel(id) {
   localError.value = ''
+  cancellingId.value = id
   try {
     await cancelBooking(id)
   } catch (err) {
     localError.value = err.message || props.t.common.error
+  } finally {
+    cancellingId.value = null
   }
 }
 
 async function refresh() {
   try {
-    await Promise.all([loadBookings(), loadTickets()])
+    await loadBookings()
   } catch (err) {
     localError.value = err.message || props.t.common.error
   }
@@ -81,9 +98,14 @@ if (signedIn.value) {
 <template>
   <section class="section account-page page-enter">
     <h2>{{ t.account.title }}</h2>
+    <p class="lead">{{ signedIn ? t.account.leadSignedIn : t.account.leadGuest }}</p>
     <p v-if="localError" class="err">{{ localError }}</p>
 
     <template v-if="!signedIn">
+      <div v-if="pendingBooking" class="account-gate book-resume-banner">
+        <h3>{{ t.book.needAccountTitle }}</h3>
+        <p class="muted">{{ t.book.quoteKept }}</p>
+      </div>
       <div class="auth-shell">
         <div class="auth-tabs" role="tablist">
           <button
@@ -113,7 +135,9 @@ if (signedIn.value) {
             <label>{{ t.account.phone }}</label>
             <input v-model="authForm.phone" required />
             <label>{{ t.account.nationality }}</label>
-            <input v-model="authForm.nationality" required />
+            <select v-model="authForm.nationality" required>
+              <option v-for="opt in NATIONALITY_OPTIONS" :key="opt.code" :value="opt.code">{{ opt.label }}</option>
+            </select>
             <label>{{ t.account.passport }}</label>
             <input v-model="authForm.passportNumber" required />
           </template>
@@ -159,51 +183,146 @@ if (signedIn.value) {
     </template>
 
     <template v-else>
-      <div class="auth-card profile-card">
-        <h3>{{ profile?.fullName }}</h3>
-        <p class="muted">{{ profile?.email }} · {{ profile?.phone }}</p>
-        <button class="auth-submit secondary" type="button" @click="logout()">{{ t.account.signOut }}</button>
+      <div class="account-profile">
+        <div class="account-avatar" aria-hidden="true">{{ initials }}</div>
+        <div class="account-profile-copy">
+          <h3>{{ profile?.fullName }}</h3>
+          <p class="muted">
+            <span>{{ profile?.email }}</span>
+            <span v-if="profile?.phone" class="account-sep">·</span>
+            <span v-if="profile?.phone">{{ profile.phone }}</span>
+          </p>
+        </div>
+        <button class="account-signout" type="button" @click="logout()">{{ t.account.signOut }}</button>
       </div>
 
-      <h3>{{ t.account.bookings }}</h3>
-      <p v-if="!bookings.length" class="muted">{{ t.account.noBookings }}</p>
-      <article v-for="booking in bookings" :key="booking.id" class="auth-card">
-        <h4>{{ booking.bookingNumber }} · {{ booking.status }}</h4>
-        <p class="muted">
-          {{ booking.internationalArrivalFlight }} · KIA {{ booking.kiaArrivalDate }} → ZNZ {{ booking.zanzibarTravelDate }}
-        </p>
-        <details>
-          <summary>{{ t.account.receipt }}</summary>
-          <ul class="receipt">
-            <li>{{ booking.customerName }}</li>
-            <li>{{ booking.zanzibarHotel || '—' }}</li>
-            <li>{{ booking.bookingReference || '—' }}</li>
-            <li>{{ booking.notes || '—' }}</li>
-          </ul>
-        </details>
-        <button
-          v-if="booking.status === 'OPEN'"
-          class="auth-submit secondary"
-          type="button"
-          @click="onCancel(booking.id)"
-        >
-          {{ t.account.cancel }}
-        </button>
-      </article>
+      <div v-if="pendingBooking" class="account-gate book-resume-banner">
+        <h3>{{ t.book.resumeTitle }}</h3>
+        <p class="muted">{{ t.book.resumeBody }}</p>
+        <button type="button" class="auth-submit" @click="resumeBooking">{{ t.book.resumeCta }}</button>
+      </div>
 
-      <h3>{{ t.account.support }}</h3>
-      <form class="auth-card" @submit.prevent="submitTicket">
-        <label>{{ t.contact.subject }}</label>
-        <input v-model="ticketForm.subject" required />
-        <label>{{ t.contact.message }}</label>
-        <textarea v-model="ticketForm.body" rows="3" required />
-        <button class="auth-submit" type="submit">{{ t.account.openTicket }}</button>
-      </form>
-      <p v-if="!tickets.length" class="muted">{{ t.account.noTickets }}</p>
-      <article v-for="ticket in tickets" :key="ticket.id" class="auth-card">
-        <h4>{{ ticket.subject }} · {{ ticket.status }}</h4>
-        <p class="muted">{{ ticket.body }}</p>
-      </article>
+      <div class="bookings-head">
+        <div>
+          <h3 class="bookings-title">{{ t.account.bookings }}</h3>
+          <p class="muted bookings-sub">
+            {{
+              bookings.length
+                ? t.account.bookingsCount.replace('{n}', String(bookings.length))
+                : t.account.noBookings
+            }}
+          </p>
+        </div>
+        <button type="button" class="auth-submit bookings-cta" @click="emit('navigate', 'book')">
+          {{ t.account.bookCta }}
+        </button>
+      </div>
+
+      <div v-if="!bookings.length" class="bookings-empty">
+        <p>{{ t.account.noBookingsBody }}</p>
+        <button type="button" class="auth-submit" @click="emit('navigate', 'book')">
+          {{ t.account.bookCta }}
+        </button>
+      </div>
+
+      <ul v-else class="booking-list">
+        <li v-for="booking in bookings" :key="booking.id" class="booking-item">
+          <header class="booking-item-top">
+            <div>
+              <p class="booking-number">{{ booking.bookingNumber }}</p>
+              <p v-if="booking.internationalArrivalFlight" class="booking-flight muted">
+                {{ booking.internationalArrivalFlight }}
+              </p>
+            </div>
+            <span class="booking-status" :data-status="String(booking.status || '').toLowerCase()">
+              {{ statusLabel(booking.status) }}
+            </span>
+          </header>
+
+          <div class="booking-journey" aria-label="Trip dates">
+            <div class="booking-leg">
+              <span class="booking-leg-label">{{ t.account.legKia }}</span>
+              <strong>{{ formatDate(booking.kiaArrivalDate) }}</strong>
+            </div>
+            <span class="booking-journey-arrow" aria-hidden="true" />
+            <div class="booking-leg">
+              <span class="booking-leg-label">{{ t.account.legZnz }}</span>
+              <strong>{{ formatDate(booking.zanzibarTravelDate) }}</strong>
+            </div>
+            <template v-if="booking.zanzibarDepartureDate">
+              <span class="booking-journey-arrow" aria-hidden="true" />
+              <div class="booking-leg">
+                <span class="booking-leg-label">{{ t.account.depart }}</span>
+                <strong>{{ formatDate(booking.zanzibarDepartureDate) }}</strong>
+              </div>
+            </template>
+          </div>
+
+          <p v-if="booking.zanzibarHotel" class="booking-hotel muted">
+            {{ booking.zanzibarHotel }}
+          </p>
+
+          <p v-if="booking.status === 'OPEN'" class="ok booking-next">
+            {{ t.account.openNext }}
+          </p>
+          <p v-else-if="booking.status === 'PENDING_PAYMENT'" class="muted booking-next">
+            {{ t.account.pendingPay }}
+          </p>
+
+          <details class="booking-details">
+            <summary>{{ t.account.receipt }}</summary>
+            <dl class="booking-receipt">
+              <div>
+                <dt>{{ t.account.fullName }}</dt>
+                <dd>{{ booking.customerName || '—' }}</dd>
+              </div>
+              <div v-if="booking.zanzibarHotel">
+                <dt>{{ t.book.hotel }}</dt>
+                <dd>{{ booking.zanzibarHotel }}</dd>
+              </div>
+              <div v-if="booking.zanzibarDepartureDate">
+                <dt>{{ t.account.depart }}</dt>
+                <dd>{{ formatDate(booking.zanzibarDepartureDate) }}</dd>
+              </div>
+              <div v-if="booking.bookingReference">
+                <dt>{{ t.book.reference }}</dt>
+                <dd>{{ booking.bookingReference }}</dd>
+              </div>
+              <div v-if="booking.notes">
+                <dt>{{ t.book.notes }}</dt>
+                <dd>{{ booking.notes }}</dd>
+              </div>
+            </dl>
+          </details>
+
+          <div v-if="booking.status === 'OPEN' || booking.status === 'PENDING_PAYMENT'" class="booking-actions">
+            <button
+              v-if="booking.status === 'OPEN'"
+              class="auth-submit secondary"
+              type="button"
+              @click="emit('navigate', 'track')"
+            >
+              {{ t.account.trackCta }}
+            </button>
+            <button
+              v-if="booking.status === 'PENDING_PAYMENT'"
+              class="auth-submit"
+              type="button"
+              @click="emit('navigate', 'book')"
+            >
+              {{ t.book.payStub }}
+            </button>
+            <button
+              class="auth-submit secondary"
+              type="button"
+              :disabled="cancellingId === booking.id"
+              @click="onCancel(booking.id)"
+            >
+              {{ cancellingId === booking.id ? t.account.cancelling : t.account.cancel }}
+            </button>
+          </div>
+        </li>
+      </ul>
     </template>
   </section>
 </template>

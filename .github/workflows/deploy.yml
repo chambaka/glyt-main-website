@@ -160,13 +160,21 @@ jobs:
           echo "Uploaded files verified."
 
           # ---------------------------------------------------
-          # CREATE DIRECTORIES
+          # CREATE DIRECTORIES (ensure deploy user owns APP_DIR)
           # ---------------------------------------------------
 
           echo "Creating deployment directories..."
 
+          DEPLOY_USER="$(id -un)"
+          DEPLOY_GROUP="$(id -gn)"
+
+          if [ ! -d "$APP_DIR" ] || [ ! -w "$APP_DIR" ]; then
+            echo "Preparing $APP_DIR for $DEPLOY_USER..."
+            sudo mkdir -p "$APP_DIR"
+            sudo chown -R "$DEPLOY_USER:$DEPLOY_GROUP" "$APP_DIR"
+          fi
+
           mkdir -p \
-            "$APP_DIR" \
             "$BACKUP_DIR" \
             "$RELEASES_DIR" \
             "$RELEASE_DIR"

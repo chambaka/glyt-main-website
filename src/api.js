@@ -29,16 +29,27 @@ export function authHeaders(json = true) {
 }
 
 export async function api(path, options = {}) {
-  const response = await fetch(path, options)
+  let response
+  try {
+    response = await fetch(path, options)
+  } catch {
+    throw new Error('Network error — check your connection and try again.')
+  }
   const text = await response.text()
   let body = null
   try {
     body = text ? JSON.parse(text) : null
   } catch {
-    body = { error: text || 'Unexpected response' }
+    body = null
   }
   if (!response.ok) {
-    throw new Error(body?.error || `Request failed (${response.status})`)
+    const message =
+      body?.error ||
+      body?.message ||
+      (response.status === 502 || response.status === 503
+        ? 'Service temporarily unavailable. Please try again.'
+        : `Request failed (${response.status})`)
+    throw new Error(message)
   }
   return body
 }

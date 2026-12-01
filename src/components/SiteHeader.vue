@@ -17,6 +17,10 @@ const links = [
     icon: 'M12 3l7 4v5c0 4.4-3 8.4-7 9.5C8 20.4 5 16.4 5 12V7l7-4zm0 5.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6z'
   },
   {
+    key: 'guide',
+    icon: 'M6 3.5h9.5A2.5 2.5 0 0118 6v14.2l-4.2-2.1L9.5 20.2 5.3 18.1V6A2.5 2.5 0 017.8 3.5H6zm2.2 4.2h7.2v1.6H8.2V7.7zm0 3.2h7.2v1.6H8.2v-1.6zm0 3.2h4.8v1.6H8.2v-1.6z'
+  },
+  {
     key: 'services',
     icon: 'M4 7.5A2.5 2.5 0 016.5 5h11A2.5 2.5 0 0120 7.5v9A2.5 2.5 0 0117.5 19h-11A2.5 2.5 0 014 16.5v-9zm3 .5h10v2H7V8zm0 4h6v2H7v-2z'
   },
@@ -31,6 +35,10 @@ const links = [
   {
     key: 'account',
     icon: 'M12 3.5a4.2 4.2 0 110 8.4 4.2 4.2 0 010-8.4zM5 19.2c0-3.2 3.1-5.2 7-5.2s7 2 7 5.2v.8H5v-.8z'
+  },
+  {
+    key: 'support',
+    icon: 'M4.5 5.5A2.5 2.5 0 017 3h10a2.5 2.5 0 012.5 2.5v7A2.5 2.5 0 0117 15h-4.2L9 18.2V15H7A2.5 2.5 0 014.5 12.5v-7zM8 7.2h8v1.6H8V7.2zm0 3.2h5.5v1.6H8v-1.6z'
   }
 ]
 
@@ -162,6 +170,7 @@ onUnmounted(() => {
       </button>
 
       <div class="drawer-meta">
+        <button type="button" @click="go('guide')">{{ t.nav.guide }}</button>
         <button type="button" @click="go('about')">{{ t.nav.about }}</button>
         <button type="button" @click="go('contact')">{{ t.nav.contact }}</button>
         <button type="button" @click="go('faq')">{{ t.nav.faq }}</button>

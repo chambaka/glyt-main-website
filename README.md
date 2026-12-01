@@ -1,6 +1,6 @@
 # GoLyt public website
 
-Traveller-facing marketing, booking, tracking, and account site for the Kilimanjaro → Zanzibar pilot.
+Traveller-facing marketing, booking, tracking, and account site for the Kilimanjaro → Zanzibar pilot: you fly KIA to Zanzibar; bags transfer separately via the airline under GoLyt custody.
 
 Officer operations stay in `glyt-app` (mobile) and `glyt-admin-ui` (console).
 
@@ -27,11 +27,20 @@ Required repository secrets (same as ops console): `VPS_HOST`, `VPS_USERNAME`, `
 One-time server setup:
 
 ```bash
+# App dir must be writable by the GitHub Actions SSH user (same as ops.golyt)
 sudo mkdir -p /var/www/golyt.co.tz
+sudo chown -R "$USER:$USER" /var/www/golyt.co.tz
+
 sudo cp deploy/nginx/golyt.co.tz.conf /etc/nginx/sites-available/golyt.co.tz
 sudo ln -sfn /etc/nginx/sites-available/golyt.co.tz /etc/nginx/sites-enabled/golyt.co.tz
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d golyt.co.tz -d www.golyt.co.tz
+```
+
+If deploy fails with `Permission denied` under `/var/www/golyt.co.tz`, fix ownership once:
+
+```bash
+sudo chown -R "$USER:$USER" /var/www/golyt.co.tz
 ```
 
 ## Phase 3 pages
