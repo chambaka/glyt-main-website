@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { api } from '../api'
 import { formatDateTime } from '../format'
+import { notify } from '../dialog'
 
 const props = defineProps({
   t: { type: Object, required: true }
@@ -10,14 +11,12 @@ const props = defineProps({
 const trackCode = ref('')
 const trackToken = ref('')
 const result = ref(null)
-const error = ref('')
 const loading = ref(false)
 
 async function loadTrack() {
-  error.value = ''
   result.value = null
   if (!trackCode.value.trim() || !trackToken.value.trim()) {
-    error.value = props.t.common.error
+    await notify.warn(props.t.common.error)
     return
   }
   loading.value = true
@@ -26,7 +25,7 @@ async function loadTrack() {
     const token = encodeURIComponent(trackToken.value.trim())
     result.value = await api(`/api/v1/public/track/${code}/${token}`)
   } catch (err) {
-    error.value = err.message
+    await notify.error(err.message || props.t.common.error)
   } finally {
     loading.value = false
   }
@@ -57,7 +56,6 @@ function openPrintable() {
       </div>
     </form>
 
-    <p v-if="error" class="err">{{ error }}</p>
 
     <div v-if="result" class="panel accent">
       <h3>{{ result.bagCode }}</h3>

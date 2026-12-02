@@ -11,6 +11,7 @@ import { airlineCodeFromFlight, airlineNameFromCode } from '../airlines'
 import DateField from '../components/DateField.vue'
 import { formatDateTime } from '../format'
 import { useSession } from '../composables/useSession'
+import { notify } from '../dialog'
 
 const props = defineProps({
   t: { type: Object, required: true },
@@ -57,10 +58,8 @@ const provider = ref(restored?.provider || 'CARD')
 const quote = ref(restored?.quote || null)
 const booking = ref(null)
 const payment = ref(null)
-const error = ref('')
 const busy = ref(false)
 const bookingForm = ref({ ...emptyForm(), ...(restored?.bookingForm || {}) })
-const resumeNotice = ref('')
 
 const intlFlights = ref([])
 const znzFlights = ref([])
@@ -161,7 +160,7 @@ async function onFlightSelect(field, corridor, value) {
     }
     bookingForm.value[field] = created.code
   } catch (err) {
-    error.value = err.message
+    await notify.error(err.message || props.t.common.error)
     bookingForm.value[field] = ''
   }
 }
@@ -189,7 +188,7 @@ async function onHotelSelect(value) {
     }
     bookingForm.value.zanzibarHotel = created.name
   } catch (err) {
-    error.value = err.message
+    await notify.error(err.message || props.t.common.error)
     bookingForm.value.zanzibarHotel = ''
   }
 }
@@ -224,11 +223,11 @@ async function refreshQuoteForSignedInUser() {
       body: JSON.stringify({ bagCount: bags })
     })
     step.value = 'travel'
-    resumeNotice.value = props.t.book.resumeReady
+    await notify.info(props.t.book.resumeReady, { title: props.t.book.resumeTitle || 'Welcome back' })
     persistDraft()
     return true
   } catch (err) {
-    error.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
     return false
   } finally {
     busy.value = false
@@ -275,7 +274,6 @@ function goSignIn() {
 }
 
 async function createQuote() {
-  error.value = ''
   quote.value = null
   booking.value = null
   payment.value = null
@@ -294,16 +292,15 @@ async function createQuote() {
     step.value = 'quote'
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err) {
-    error.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   } finally {
     busy.value = false
   }
 }
 
-function goTravel() {
-  error.value = ''
+async function goTravel() {
   if (!quote.value?.id) {
-    error.value = props.t.common.needQuote
+    await notify.warn(props.t.common.needQuote)
     return
   }
   step.value = 'travel'
@@ -335,10 +332,9 @@ function validateStayDates() {
 }
 
 async function createBooking() {
-  error.value = ''
   payment.value = null
   if (!quote.value?.id) {
-    error.value = props.t.common.needQuote
+    await notify.warn(props.t.common.needQuote)
     return
   }
   if (!props.signedIn) {
@@ -347,19 +343,19 @@ async function createBooking() {
   }
   const stayError = validateStayDates()
   if (stayError) {
-    error.value = stayError
+    await notify.warn(stayError)
     return
   }
   if (!bookingForm.value.zanzibarHotel?.trim()) {
-    error.value = props.t.book.hotelRequired
+    await notify.warn(props.t.book.hotelRequired)
     return
   }
   if (!termsAccepted.value) {
-    error.value = props.t.book.termsRequired
+    await notify.warn(props.t.book.termsRequired)
     return
   }
   if (!personalEffectsDeclared.value) {
-    error.value = props.t.book.personalEffectsRequired
+    await notify.warn(props.t.book.personalEffectsRequired)
     return
   }
   busy.value = true
@@ -376,16 +372,15 @@ async function createBooking() {
     step.value = 'confirm'
     clearBookingDraft()
   } catch (err) {
-    error.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   } finally {
     busy.value = false
   }
 }
 
 async function initiatePayment() {
-  error.value = ''
   if (!booking.value?.id || !quote.value?.id) {
-    error.value = props.t.common.error
+    await notify.error(props.t.common.error)
     return
   }
   busy.value = true
@@ -423,22 +418,19 @@ async function initiatePayment() {
     step.value = 'done'
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err) {
-    error.value = err.message
+    await notify.error(err.message || props.t.common.error)
   } finally {
     busy.value = false
   }
 }
 
 function goBack() {
-  error.value = ''
   if (step.value === 'quote') step.value = 'bags'
   else if (step.value === 'travel') step.value = 'quote'
   else if (step.value === 'confirm') step.value = 'travel'
 }
 
 function resetToBags() {
-  error.value = ''
-  resumeNotice.value = ''
   quote.value = null
   booking.value = null
   payment.value = null
@@ -467,8 +459,6 @@ function resetToBags() {
       </li>
     </ol>
 
-    <p v-if="resumeNotice" class="ok book-error">{{ resumeNotice }}</p>
-    <p v-if="error" class="err book-error">{{ error }}</p>
 
     <!-- Step 1: Bags -->
     <div v-if="step === 'bags'" class="book-panel">
@@ -477,7 +467,6 @@ function resetToBags() {
 
       <p v-if="pricingLoading" class="muted">{{ t.pricing.loading }}</p>
       <div v-else-if="pricingError" class="account-gate">
-        <p class="err">{{ pricingError }}</p>
         <button type="button" class="auth-submit" @click="emit('retry-pricing')">
           {{ t.book.retryPricing }}
         </button>

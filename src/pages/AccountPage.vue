@@ -4,6 +4,7 @@ import { consumeReturnToBooking, hasBookingDraft } from '../bookingDraft'
 import { formatDate } from '../format'
 import { useSession } from '../composables/useSession'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
+import { confirmDialog, notify } from '../dialog'
 
 const props = defineProps({
   t: { type: Object, required: true }
@@ -32,7 +33,6 @@ const authForm = ref({
   nationality: DEFAULT_NATIONALITY,
   passportNumber: ''
 })
-const localError = ref('')
 const cancellingId = ref(null)
 
 const pendingBooking = computed(() => hasBookingDraft())
@@ -55,10 +55,10 @@ function resumeBooking() {
 }
 
 async function submitAuth() {
-  localError.value = ''
   try {
     if (authMode.value === 'register') {
       await register({ ...authForm.value })
+      await notify.success('Your account is ready.', { title: 'Welcome' })
     } else {
       await login(authForm.value.email, authForm.value.password)
     }
@@ -66,17 +66,25 @@ async function submitAuth() {
       emit('navigate', 'book')
     }
   } catch (err) {
-    localError.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   }
 }
 
 async function onCancel(id) {
-  localError.value = ''
+  const ok = await confirmDialog({
+    title: 'Cancel booking',
+    message: 'Cancel this booking? This cannot be undone from the website.',
+    confirmLabel: 'Cancel booking',
+    cancelLabel: 'Keep booking',
+    tone: 'danger'
+  })
+  if (!ok) return
   cancellingId.value = id
   try {
     await cancelBooking(id)
+    await notify.success('Booking cancelled.')
   } catch (err) {
-    localError.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   } finally {
     cancellingId.value = null
   }
@@ -86,7 +94,7 @@ async function refresh() {
   try {
     await loadBookings()
   } catch (err) {
-    localError.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   }
 }
 
@@ -99,8 +107,6 @@ if (signedIn.value) {
   <section class="section account-page page-enter">
     <h2>{{ t.account.title }}</h2>
     <p class="lead">{{ signedIn ? t.account.leadSignedIn : t.account.leadGuest }}</p>
-    <p v-if="localError" class="err">{{ localError }}</p>
-
     <template v-if="!signedIn">
       <div v-if="pendingBooking" class="account-gate book-resume-banner">
         <h3>{{ t.book.needAccountTitle }}</h3>

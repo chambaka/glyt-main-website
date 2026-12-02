@@ -19,6 +19,8 @@ import TrackPage from './pages/TrackPage.vue'
 import AccountPage from './pages/AccountPage.vue'
 import SupportPage from './pages/SupportPage.vue'
 import PartnerPage from './pages/PartnerPage.vue'
+import AppDialogs from './components/AppDialogs.vue'
+import { notify } from './dialog'
 
 const i18n = createI18n(loadSavedLang())
 const lang = ref(i18n.lang)
@@ -65,6 +67,7 @@ async function loadPricing() {
   } catch (err) {
     pricing.value = null
     pricingError.value = err.message
+    await notify.error(err.message || t.value.common.error, { title: t.value.pricing?.title || 'Pricing' })
   } finally {
     pricingLoading.value = false
   }
@@ -89,6 +92,7 @@ onUnmounted(() => {
 
 <template>
   <div class="shell" :lang="lang">
+    <AppDialogs />
     <SiteHeader
       :page="page"
       :t="t"

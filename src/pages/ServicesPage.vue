@@ -11,7 +11,6 @@ defineProps({
   <section class="section page-enter">
     <h2>{{ t.services.title }}</h2>
     <p class="lead">{{ t.services.lead }}</p>
-    <p v-if="error" class="err">{{ error }}</p>
     <p v-if="loading" class="muted">{{ t.services.loading }}</p>
     <p v-else-if="!pricing" class="muted">{{ t.services.empty }}</p>
     <div v-else class="service-list">

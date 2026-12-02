@@ -5,6 +5,7 @@ import DateField from '../components/DateField.vue'
 import { usePartnerSession } from '../composables/usePartnerSession'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 import { partnerAuthHeaders } from '../partnerApi'
+import { notify } from '../dialog'
 
 defineProps({
   t: { type: Object, required: true }
@@ -24,7 +25,6 @@ const {
 
 const mode = ref('login')
 const panel = ref('bookings')
-const localError = ref('')
 const busy = ref(false)
 const showPassword = ref(false)
 const payment = ref(null)
@@ -75,29 +75,31 @@ onMounted(async () => {
 })
 
 async function submitAuth() {
-  localError.value = ''
   busy.value = true
   try {
     if (mode.value === 'register') {
       await register({ ...authForm.value })
       mode.value = 'login'
-      localError.value = 'Registration submitted. Wait for admin approval, then sign in.'
+      await notify.success(
+        'Registration submitted. Wait for admin approval, then sign in.',
+        { title: 'Request received' }
+      )
     } else {
       await login(authForm.value.email, authForm.value.password)
       panel.value = 'bookings'
+      await notify.success('Signed in to the partner portal.')
     }
   } catch (err) {
-    localError.value = err.message || 'Something went wrong.'
+    await notify.error(err.message || 'Something went wrong.')
   } finally {
     busy.value = false
   }
 }
 
 async function submitBooking() {
-  localError.value = ''
   payment.value = null
   if (!bookingForm.value.termsAccepted || !bookingForm.value.personalEffectsDeclared) {
-    localError.value = 'Accept terms and personal-effects declaration to continue.'
+    await notify.warn('Accept terms and personal-effects declaration to continue.')
     return
   }
   busy.value = true
@@ -127,8 +129,12 @@ async function submitBooking() {
     }
     panel.value = 'bookings'
     await loadBookings()
+    await notify.success(
+      `Payment ${payment.value?.status || 'started'} · ${payment.value?.currency || ''} ${payment.value?.amountMinor != null ? (payment.value.amountMinor / 100).toFixed(2) : ''}`.trim(),
+      { title: 'Booking created' }
+    )
   } catch (err) {
-    localError.value = err.message || 'Could not create booking.'
+    await notify.error(err.message || 'Could not create booking.')
   } finally {
     busy.value = false
   }
@@ -180,7 +186,6 @@ function signOut() {
             {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
-        <p v-if="localError" class="form-error">{{ localError }}</p>
         <button type="submit" :disabled="busy">
           {{ mode === 'register' ? 'Submit request' : 'Sign in' }}
         </button>
@@ -202,7 +207,6 @@ function signOut() {
         </div>
       </div>
 
-      <p v-if="localError" class="form-error">{{ localError }}</p>
       <p v-if="payment" class="muted">Payment {{ payment.status }} · {{ payment.currency }} {{ (payment.amountMinor / 100).toFixed(2) }}</p>
 
       <div v-if="panel === 'bookings'" class="cardish">

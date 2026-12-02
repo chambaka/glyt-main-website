@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useSession } from '../composables/useSession'
+import { notify } from '../dialog'
 
 const props = defineProps({
   t: { type: Object, required: true }
@@ -10,20 +11,16 @@ const emit = defineEmits(['navigate'])
 
 const { signedIn, tickets, createTicket, loadTickets } = useSession()
 const ticketForm = ref({ subject: '', body: '' })
-const localError = ref('')
-const sent = ref(false)
 const busy = ref(false)
 
 async function submitTicket() {
-  localError.value = ''
-  sent.value = false
   busy.value = true
   try {
     await createTicket({ ...ticketForm.value })
     ticketForm.value = { subject: '', body: '' }
-    sent.value = true
+    await notify.success(props.t.support.sent)
   } catch (err) {
-    localError.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   } finally {
     busy.value = false
   }
@@ -33,7 +30,7 @@ async function refresh() {
   try {
     await loadTickets()
   } catch (err) {
-    localError.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   }
 }
 
@@ -46,8 +43,6 @@ if (signedIn.value) {
   <section class="section support-page page-enter">
     <h2>{{ t.support.title }}</h2>
     <p class="lead">{{ t.support.lead }}</p>
-    <p v-if="localError" class="err">{{ localError }}</p>
-
     <template v-if="!signedIn">
       <div class="support-gate">
         <h3>{{ t.support.needAccountTitle }}</h3>
@@ -70,7 +65,6 @@ if (signedIn.value) {
           <button class="auth-submit" type="submit" :disabled="busy">
             {{ busy ? t.support.sending : t.support.openTicket }}
           </button>
-          <p v-if="sent" class="ok">{{ t.support.sent }}</p>
         </form>
 
         <div class="support-inbox">

@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useSession } from '../composables/useSession'
+import { notify } from '../dialog'
 
 const props = defineProps({
   t: { type: Object, required: true },
@@ -10,28 +11,24 @@ const props = defineProps({
 const { createTicket } = useSession()
 const subject = ref('')
 const body = ref('')
-const localError = ref('')
-const sent = ref(false)
 
 async function send() {
-  localError.value = ''
-  sent.value = false
   if (!subject.value.trim() || !body.value.trim()) {
-    localError.value = props.t.common.error
+    await notify.warn(props.t.common.error)
     return
   }
   if (!props.signedIn) {
     window.location.href = `mailto:${props.t.contact.email}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`
-    sent.value = true
+    await notify.success(props.t.contact.sent)
     return
   }
   try {
     await createTicket({ subject: subject.value.trim(), body: body.value.trim() })
     subject.value = ''
     body.value = ''
-    sent.value = true
+    await notify.success(props.t.contact.sent)
   } catch (err) {
-    localError.value = err.message || props.t.common.error
+    await notify.error(err.message || props.t.common.error)
   }
 }
 </script>
@@ -58,8 +55,6 @@ async function send() {
         <label>{{ t.contact.message }}</label>
         <textarea v-model="body" rows="4" required />
         <button type="submit">{{ t.contact.send }}</button>
-        <p v-if="localError" class="err">{{ localError }}</p>
-        <p v-if="sent" class="ok">{{ t.contact.sent }}</p>
       </form>
     </div>
   </section>

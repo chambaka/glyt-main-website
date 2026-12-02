@@ -13,7 +13,9 @@
   --line: #d4e4ef;
   --white: #ffffff;
   --ok: #1f7a4d;
+  --warn: #b86a12;
   --danger: #b42318;
+  --err: #b42318;
   --radius: 14px;
   --radius-lg: 18px;
   --shadow-soft: 0 16px 40px rgba(0, 32, 80, 0.08);
@@ -2496,4 +2498,82 @@ input:focus, select:focus, textarea:focus {
 
 @media (max-width: 420px) {
   .guide-flow { grid-template-columns: 1fr; }
+}
+
+/* Global notice / confirm dialogs */
+.site-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 32, 80, 0.48);
+  backdrop-filter: blur(5px);
+}
+.site-dialog-panel {
+  width: min(440px, calc(100vw - 32px));
+  padding: 22px 22px 18px;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid rgba(0, 32, 80, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 32, 80, 0.22);
+}
+.site-dialog-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.site-dialog-badge {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sky-soft);
+  color: var(--sky-deep);
+}
+.site-dialog-panel.tone-success .site-dialog-badge {
+  background: rgba(31, 122, 77, 0.12);
+  color: var(--ok);
+}
+.site-dialog-panel.tone-warn .site-dialog-badge {
+  background: rgba(184, 106, 18, 0.14);
+  color: var(--warn);
+}
+.site-dialog-panel.tone-error .site-dialog-badge,
+.site-dialog-panel.tone-danger .site-dialog-badge {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--danger);
+}
+.site-dialog-copy h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+.site-dialog-message {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.site-dialog-detail {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+.site-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.site-dialog-actions button.danger {
+  background: linear-gradient(180deg, #c63a31, #b42318);
+  border-color: transparent;
+  color: #fff;
 }
