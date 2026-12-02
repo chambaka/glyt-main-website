@@ -927,13 +927,35 @@ input:focus, select:focus, textarea:focus {
 .check-row {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  margin: 0.55rem 0;
-  font-weight: 500;
+  gap: 0.75rem;
+  margin: 0.35rem 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(0, 168, 232, 0.05);
+  border: 1px solid rgba(0, 168, 232, 0.12);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
 }
 
-.check-row input {
-  margin-top: 0.2rem;
+.check-row + .check-row {
+  margin-top: 8px;
+}
+
+.check-row input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.15rem 0 0;
+  flex: 0 0 auto;
+  accent-color: var(--sky-deep);
+  cursor: pointer;
+}
+
+.check-row span {
+  flex: 1;
+  min-width: 0;
 }
 
 .book-steps {

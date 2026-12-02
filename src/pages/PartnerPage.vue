@@ -320,11 +320,6 @@ function signOut() {
   display: flex;
   gap: 0.5rem;
 }
-.check-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
 .form-error {
   color: #b42318;
 }
