@@ -11,7 +11,7 @@ const emit = defineEmits(['navigate'])
   <section class="section page-enter">
     <h2>{{ t.pricing.title }}</h2>
     <p class="lead">{{ t.pricing.lead }}</p>
-    <p v-else-if="!pricing" class="muted">{{ t.pricing.empty }}</p>
+    <p v-if="!pricing" class="muted">{{ t.pricing.empty }}</p>
     <div v-else class="service-list">
       <article class="service-row">
         <div>

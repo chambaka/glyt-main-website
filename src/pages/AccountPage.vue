@@ -66,7 +66,9 @@ async function submitAuth() {
       emit('navigate', 'book')
     }
   } catch (err) {
-    await notify.error(err.message || props.t.common.error)
+    await notify.error(err.message || props.t.common.error, {
+      title: authMode.value === 'register' ? 'Registration failed' : 'Sign in failed'
+    })
   }
 }
 

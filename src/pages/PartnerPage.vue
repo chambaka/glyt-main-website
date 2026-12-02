@@ -90,7 +90,9 @@ async function submitAuth() {
       await notify.success('Signed in to the partner portal.')
     }
   } catch (err) {
-    await notify.error(err.message || 'Something went wrong.')
+    await notify.error(err.message || 'Something went wrong.', {
+      title: mode.value === 'register' ? 'Registration failed' : 'Sign in failed'
+    })
   } finally {
     busy.value = false
   }
