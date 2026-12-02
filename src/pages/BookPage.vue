@@ -64,6 +64,7 @@ const bookingForm = ref({ ...emptyForm(), ...(restored?.bookingForm || {}) })
 const intlFlights = ref([])
 const znzFlights = ref([])
 const hotels = ref([])
+const tourOperators = ref([])
 const ADD = '__add__'
 
 const stepOrder = ['bags', 'quote', 'travel', 'confirm', 'done']
@@ -118,20 +119,28 @@ function hotelLabel(row) {
   return row.label || (row.area ? `${row.name} — ${row.area}` : row.name) || ''
 }
 
+function operatorLabel(row) {
+  if (!row) return ''
+  return row.label || (row.area ? `${row.name} — ${row.area}` : row.name) || ''
+}
+
 async function loadFlights() {
   try {
-    const [intl, znz, hotelRows] = await Promise.all([
+    const [intl, znz, hotelRows, operatorRows] = await Promise.all([
       api('/api/v1/public/flights?corridor=INTERNATIONAL_ARRIVAL'),
       api('/api/v1/public/flights?corridor=ZNZ'),
-      api('/api/v1/public/hotels')
+      api('/api/v1/public/hotels'),
+      api('/api/v1/public/tour-operators')
     ])
     intlFlights.value = Array.isArray(intl) ? intl : []
     znzFlights.value = Array.isArray(znz) ? znz : []
     hotels.value = Array.isArray(hotelRows) ? hotelRows : []
+    tourOperators.value = Array.isArray(operatorRows) ? operatorRows : []
   } catch {
     intlFlights.value = []
     znzFlights.value = []
     hotels.value = []
+    tourOperators.value = []
   }
 }
 
@@ -190,6 +199,34 @@ async function onHotelSelect(value) {
   } catch (err) {
     await notify.error(err.message || props.t.common.error)
     bookingForm.value.zanzibarHotel = ''
+  }
+}
+
+async function onOperatorSelect(value) {
+  if (value !== ADD) {
+    bookingForm.value.tourOperator = value
+    return
+  }
+  const entered = window.prompt(props.t.book.addOperatorPrompt, '')
+  if (!entered || !entered.trim()) {
+    bookingForm.value.tourOperator = ''
+    return
+  }
+  try {
+    const created = await api('/api/v1/tour-operators', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ name: entered.trim() })
+    })
+    if (!tourOperators.value.some((row) => row.name === created.name)) {
+      tourOperators.value = [...tourOperators.value, created].sort(
+        (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.name.localeCompare(b.name)
+      )
+    }
+    bookingForm.value.tourOperator = created.name
+  } catch (err) {
+    await notify.error(err.message || props.t.common.error)
+    bookingForm.value.tourOperator = ''
   }
 }
 
@@ -608,7 +645,20 @@ function resetToBags() {
         <fieldset class="travel-group">
           <legend>{{ t.book.extrasGroup }}</legend>
           <label>{{ t.book.operator }}</label>
-          <input v-model="bookingForm.tourOperator" />
+          <select
+            :value="bookingForm.tourOperator"
+            @change="onOperatorSelect($event.target.value)"
+          >
+            <option value="">{{ t.book.operatorPlaceholder }}</option>
+            <option
+              v-if="bookingForm.tourOperator && !tourOperators.some((row) => row.name === bookingForm.tourOperator)"
+              :value="bookingForm.tourOperator"
+            >
+              {{ bookingForm.tourOperator }}
+            </option>
+            <option v-for="row in tourOperators" :key="row.id" :value="row.name">{{ operatorLabel(row) }}</option>
+            <option :value="ADD">{{ t.book.addOperatorOption }}</option>
+          </select>
           <label>{{ t.book.reference }}</label>
           <input v-model="bookingForm.bookingReference" />
           <label>{{ t.book.notes }}</label>
