@@ -221,8 +221,13 @@ if (signedIn.value) {
             }}
           </p>
         </div>
-        <button type="button" class="auth-submit bookings-cta" @click="emit('navigate', 'book')">
-          {{ t.account.bookCta }}
+        <button
+          v-if="bookings.length"
+          type="button"
+          class="auth-submit bookings-cta"
+          @click="emit('navigate', 'book')"
+        >
+          {{ t.account.bookAnotherCta }}
         </button>
       </div>
 
