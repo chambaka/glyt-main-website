@@ -31,12 +31,6 @@ function readHashQuery() {
   return new URLSearchParams(query)
 }
 
-function normalizeChannel(value) {
-  const next = String(value || '').trim().toUpperCase()
-  if (next === 'PARTNER' || next === 'WALK_IN' || next === 'INDIVIDUAL') return next
-  return 'INDIVIDUAL'
-}
-
 const emptyForm = () => ({
   internationalArrivalFlight: '',
   kiaArrivalDate: '',
@@ -51,7 +45,8 @@ const emptyForm = () => ({
 
 const restored = loadBookingDraft()
 const hashQuery = readHashQuery()
-const channel = ref(normalizeChannel(hashQuery.get('channel') || restored?.channel || 'INDIVIDUAL'))
+/** Public website bookings are always retail Individual. WALK_IN = KIA desk; PARTNER = #/partner. */
+const channel = 'INDIVIDUAL'
 const acquisitionSource = ref((hashQuery.get('utm_source') || 'direct').trim() || 'direct')
 const referralCode = ref((hashQuery.get('ref') || '').trim())
 const termsAccepted = ref(false)
@@ -71,17 +66,6 @@ const intlFlights = ref([])
 const znzFlights = ref([])
 const hotels = ref([])
 const ADD = '__add__'
-
-function selectChannel(next) {
-  channel.value = normalizeChannel(next)
-  const params = new URLSearchParams()
-  params.set('channel', channel.value)
-  if (acquisitionSource.value && acquisitionSource.value !== 'direct') {
-    params.set('utm_source', acquisitionSource.value)
-  }
-  if (referralCode.value) params.set('ref', referralCode.value)
-  window.location.hash = `/book?${params.toString()}`
-}
 
 const stepOrder = ['bags', 'quote', 'travel', 'confirm', 'done']
 
@@ -216,7 +200,7 @@ function persistDraft() {
     bagCount: bagCount.value,
     provider: provider.value,
     quote: quote.value,
-    channel: channel.value,
+    channel,
     bookingForm: { ...bookingForm.value }
   })
 }
@@ -253,7 +237,6 @@ async function refreshQuoteForSignedInUser() {
 
 function syncAcquisitionFromHash() {
   const query = readHashQuery()
-  if (query.has('channel')) channel.value = normalizeChannel(query.get('channel'))
   if (query.has('utm_source')) {
     acquisitionSource.value = (query.get('utm_source') || 'direct').trim() || 'direct'
   }
@@ -384,7 +367,7 @@ async function createBooking() {
     booking.value = await saveBooking({
       quotationId: quote.value.id,
       ...bookingForm.value,
-      channel: channel.value,
+      channel,
       acquisitionSource: acquisitionSource.value || 'direct',
       referralCode: referralCode.value || null,
       termsAccepted: true,
@@ -473,37 +456,6 @@ function resetToBags() {
       <p class="lead">{{ t.book.lead }}</p>
       <p class="muted book-welcome-body">{{ t.book.welcomeBody }}</p>
     </header>
-      <div class="book-channels">
-        <p class="book-channel-title">{{ t.book.channelTitle }}</p>
-        <p class="muted">{{ t.book.channelHint }}</p>
-        <div class="book-channel-actions" role="group" :aria-label="t.book.channelTitle">
-          <button
-            type="button"
-            class="book-channel"
-            :class="{ active: channel === 'INDIVIDUAL' }"
-            @click="selectChannel('INDIVIDUAL')"
-          >
-            {{ t.book.channelIndividual }}
-          </button>
-          <button
-            type="button"
-            class="book-channel"
-            :class="{ active: channel === 'PARTNER' }"
-            @click="selectChannel('PARTNER')"
-          >
-            {{ t.book.channelPartner }}
-          </button>
-          <button
-            type="button"
-            class="book-channel"
-            :class="{ active: channel === 'WALK_IN' }"
-            @click="selectChannel('WALK_IN')"
-          >
-            {{ t.book.channelWalkIn }}
-          </button>
-        </div>
-      </div>
-
     <ol class="book-steps" aria-label="Booking progress">
       <li
         v-for="item in stepMeta"
@@ -675,7 +627,7 @@ function resetToBags() {
         </fieldset>
 
         <fieldset class="travel-group">
-          <legend>{{ t.book.channelTitle }}</legend>
+          <legend>{{ t.book.declarationsTitle }}</legend>
           <label class="check-row">
             <input v-model="termsAccepted" type="checkbox" required />
             <span>{{ t.book.termsAccept }}</span>

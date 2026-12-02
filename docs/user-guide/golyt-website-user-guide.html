@@ -331,7 +331,7 @@
         approved partners book at wholesale on <code style="background:rgba(255,255,255,0.15);color:#fff">#/partner</code>.
       </p>
       <ul class="cover-parts">
-        <li><b>01–05</b> Travellers — browse, channels, book &amp; pay, track, account</li>
+        <li><b>01–05</b> Travellers — browse, paths, book &amp; pay, track, account</li>
         <li><b>06–08</b> Partners — register, wholesale book &amp; pay, KIA arrival</li>
       </ul>
     </div>
@@ -347,7 +347,7 @@
     <p>
       GoLyt transfers luggage from <strong>Kilimanjaro International Airport (KIA)</strong> to your
       <strong>Zanzibar hotel</strong>. Travellers use Book / Track / Account. Travel partners use
-      <code>#/partner</code> after Admin approval for wholesale rates.
+      <code>#/partner</code> after Admin approval for Configuration wholesale rates.
     </p>
     <div class="two-col">
       <div class="info-card">
@@ -372,7 +372,7 @@
     <div class="toc-card">
       <h3>Contents</h3>
       <ul class="toc-list">
-        <li><span class="num">01–05</span> Traveller: browse · channels · book &amp; pay · track · account / FAQ</li>
+        <li><span class="num">01–05</span> Traveller: browse · paths · book &amp; pay · track · account / FAQ</li>
         <li><span class="num">06</span> Partner: register and login</li>
         <li><span class="num">07</span> Partner: book and pay at wholesale</li>
         <li><span class="num">08</span> Partner: KIA arrival, referral vs portal, checklist</li>
@@ -432,7 +432,7 @@
     <div class="kicker">Traveller · Public website</div>
     <h2>Services</h2>
     <p>
-      Service catalogue for the hotel luggage transfer corridor — what is included (custody, seal,
+      Service overview for the hotel luggage transfer corridor — what is included (custody, seal,
       flight movement, hotel delivery) and what is not (live GPS tracking).
     </p>
     <div class="shot medium"><img src="screenshots/public/customer-03-services.png" alt="Services" /></div>
@@ -440,9 +440,10 @@
 
     <h2>Pricing</h2>
     <p>
-      Retail list price for the seeded catalog item is <strong>USD 89.00 per bag</strong>
-      (KIA–Zanzibar hotel transfer). Approved travel partners see a different wholesale rate only after
-      signing in at the partner portal — a public referral link does not unlock wholesale.
+      Retail price is <strong>USD 89.00 per bag</strong> from Ops → Configuration → Pricing
+      (KIA–Zanzibar hotel transfer). Quotes are bag count × retail — there is no public service catalog.
+      Approved travel partners see wholesale only after signing in at the partner portal —
+      a public referral link does not unlock wholesale.
     </p>
     <div class="shot medium"><img src="screenshots/public/customer-04-pricing.png" alt="Pricing" /></div>
     <p class="caption">Figure B4 — Pricing</p>
@@ -455,7 +456,7 @@
   <section class="part-divider">
     <div class="letter">02</div>
     <h2>Channels</h2>
-    <p>Individual, Partner info, Walk-in, and referral — how each path starts a booking.</p>
+    <p>Website Book is Individual only. Partners use #/partner; walk-ins use the KIA desk.</p>
   </section>
 
   <section class="page">
@@ -463,23 +464,17 @@
     <h2>Channel selector</h2>
     <div class="pill-row">
       <span class="pill">Individual</span>
-      <span class="pill">Partner</span>
-      <span class="pill">Walk-in</span>
+      <span class="pill">Partner portal</span>
+      <span class="pill">KIA walk-in</span>
       <span class="pill">Referral</span>
     </div>
     <table class="grid">
       <tr><th>Entry</th><th>How</th><th>Channel</th><th>Who pays</th></tr>
       <tr>
-        <td><strong>Individual</strong></td>
-        <td>Home → Book, or <code>#/book?channel=INDIVIDUAL</code></td>
+        <td><strong>Website</strong></td>
+        <td>Home → Book (<code>#/book</code>)</td>
         <td><code>INDIVIDUAL</code></td>
         <td>You (Card/CRDB or mobile money)</td>
-      </tr>
-      <tr>
-        <td><strong>Walk-in link</strong></td>
-        <td><code>#/book?channel=WALK_IN</code> (desk QR / promo)</td>
-        <td><code>WALK_IN</code></td>
-        <td>You</td>
       </tr>
       <tr>
         <td><strong>Partner portal</strong></td>
@@ -490,24 +485,15 @@
       <tr>
         <td><strong>KIA desk</strong></td>
         <td>Officer creates booking on the phone app</td>
-        <td>Default <code>WALK_IN</code></td>
+        <td><code>WALK_IN</code></td>
         <td>You at the desk</td>
       </tr>
     </table>
     <div class="callout">
-      <strong>Referral links</strong> use <code>?ref=CODE</code> (demo: <code>GOLYT-REF</code>). Referral stores
-      attribution on a <em>retail</em> booking — it does <strong>not</strong> unlock partner wholesale pricing.
+      <strong>Referral links</strong> use <code>#/book?ref=CODE</code> (demo: <code>GOLYT-REF</code>). Referral stores
+      attribution on a retail <code>INDIVIDUAL</code> booking — it does <strong>not</strong> unlock wholesale.
+      The public Book page has no channel picker; walk-ups are booked at the KIA desk only.
     </div>
-    <table class="grid">
-      <tr><th>Link pattern</th><th>Effect</th></tr>
-      <tr><td><code>?ref=GOLYT-REF</code> (or other approved code)</td><td>Stores referral on retail booking; no wholesale rate</td></tr>
-      <tr><td><code>?channel=WALK_IN</code> on book URL</td><td>Sets acquisition channel Walk-in</td></tr>
-      <tr><td><code>?channel=INDIVIDUAL</code></td><td>Default retail traveller path</td></tr>
-    </table>
-    <p class="muted">
-      The Book page Partner option is a retail CTA / info path for travellers. Wholesale booking happens only
-      when an approved partner logs into <code>#/partner</code>.
-    </p>
   </section>
 
   <section class="part-divider">
@@ -521,8 +507,8 @@
     <h2>Create your booking</h2>
     <ol>
       <li><strong>Sign in or register</strong> on Account if needed (name, email, phone, passport, nationality, password).</li>
-      <li>Open <strong>Book</strong>. Choose channel: Individual, Partner (info), or arrive via walk-in / referral link.</li>
-      <li>Complete the <strong>quote</strong>: service, bag count, travel dates / flight context as prompted.</li>
+      <li>Open <strong>Book</strong> (<code>#/book</code>). Channel is always <code>INDIVIDUAL</code>.</li>
+      <li>Complete the <strong>quote</strong>: bag count, travel dates / flight context as prompted.</li>
       <li>Enter <strong>travel and hotel</strong> destination details — hotel name is used later for ZNZ delivery.</li>
       <li>Accept <strong>terms</strong>.</li>
       <li>Submit to create a booking in <code>PENDING_PAYMENT</code>.</li>
@@ -664,7 +650,7 @@
     <h2>Wholesale booking for your travellers</h2>
     <p>
       The partner portal is on the same public website at <code>#/partner</code>. After Admin approves your
-      organisation, you book at your <strong>contracted wholesale rate</strong> (demo: USD 70.00 per bag vs retail USD 89.00).
+      organisation, you book at the global <strong>Configuration wholesale rate</strong> (demo: USD 70.00 per bag vs retail USD 89.00).
       You pay the GoLyt service fee once via PSP. Travellers arrive at KIA with an <code>OPEN</code> booking —
       officers must not collect another fee.
     </p>
@@ -709,14 +695,14 @@
     <ol>
       <li>Open the GoLyt website and navigate to <code>#/partner</code>.</li>
       <li>Complete self-registration: legal name, country, contact person, email, password.</li>
-      <li>Status is <code>PENDING</code> until an Admin sets you to <strong>APPROVED</strong>, wholesale rate, currency, and referral code if needed.</li>
+      <li>Status is <code>PENDING</code> until an Admin sets you to <strong>APPROVED</strong> (optional referral code). Wholesale fee is under Ops → Configuration → Pricing.</li>
       <li>Alternatively, Admin creates the partner under Ops → Partners and shares credentials.</li>
       <li>Sign in at <code>#/partner</code> with email/password.</li>
     </ol>
     <table class="grid">
       <tr><th>Partner status</th><th>Meaning</th><th>What you can do</th></tr>
       <tr><td><code>PENDING</code></td><td>Registration received</td><td>Wait for Admin approval</td></tr>
-      <tr><td><code>APPROVED</code></td><td>Active contracted partner</td><td>Login, book, pay at wholesale</td></tr>
+      <tr><td><code>APPROVED</code></td><td>Active wholesale partner</td><td>Login, book, pay at Configuration wholesale</td></tr>
       <tr><td><code>DISABLED</code></td><td>Deactivated by Admin</td><td>Cannot book — contact GoLyt</td></tr>
     </table>
     <div class="callout">
@@ -741,14 +727,14 @@
     <ol>
       <li>Sign in at <code>#/partner</code>.</li>
       <li>Create a booking for the traveller’s trip: bag count, travel dates / flights as prompted, <strong>Zanzibar hotel</strong>.</li>
-      <li>Review the quote — it uses your <strong>contracted wholesale rate</strong> (demo USD 70), not retail USD 89.</li>
+      <li>Review the quote — bag count × <strong>Configuration wholesale rate</strong> (demo USD 70), not retail USD 89.</li>
       <li>Channel is forced to <code>PARTNER</code> for reporting and KIA desk behaviour.</li>
       <li>Accept terms and create the booking → <code>PENDING_PAYMENT</code>.</li>
       <li>Initiate PSP payment (next section).</li>
     </ol>
     <div class="screen-desc">
       <strong>Screen (text callout):</strong> Partner booking form mirrors traveller Book fields but prices from the
-      partner’s wholesale contract. Confirm hotel spelling carefully — ZNZ delivery uses this field.
+      Configuration wholesale (global). Confirm hotel spelling carefully — ZNZ delivery uses this field.
     </div>
     <div class="callout warn">
       Public Book with a referral code is still <strong>retail</strong>. Only bookings created while logged into

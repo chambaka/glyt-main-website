@@ -25,11 +25,7 @@ const messages = {
       support: 'Leave luggage with GoLyt officers at Kilimanjaro, travel light to Zanzibar, and track every custody update until you collect.',
       ctaBook: 'Book a service',
       ctaTrack: 'Track a bag',
-      ctaGuide: 'Traveller guide',
-      channelTitle: 'How are you booking?',
-      channelIndividual: 'Individual',
-      channelPartner: 'Partner',
-      channelWalkIn: 'Walk-in'
+      ctaGuide: 'Traveller guide'
     },
     journey: {
       title: 'Two journeys, one arrival',
@@ -299,11 +295,7 @@ const messages = {
       resumeBody: 'You have a saved quote waiting. Continue to add travel details and create your booking.',
       resumeCta: 'Continue booking',
       resumeReady: 'Welcome back — your quote is ready. Add travel details to create the booking.',
-      channelTitle: 'Booking channel',
-      channelIndividual: 'Individual',
-      channelPartner: 'Partner',
-      channelWalkIn: 'Walk-in',
-      channelHint: 'Choose how you found GoLyt. Partners and walk-ins can continue with the same quote flow.',
+      declarationsTitle: 'Terms & declaration',
       termsAccept: 'I accept the GoLyt terms of service',
       personalEffects: 'I declare bags contain personal effects only (no prohibited items)',
       termsRequired: 'Accept the terms to continue.',
@@ -411,11 +403,7 @@ const messages = {
       support: 'Kabidhi mizigo kwa maafisa wa GoLyt Kilimanjaro, safiri mwepesi Zanzibar, na fuatilia kila sasisho la ulinzi mpaka uichukue.',
       ctaBook: 'Weka nafasi',
       ctaTrack: 'Fuatilia mzigo',
-      ctaGuide: 'Mwongozo wa msafiri',
-      channelTitle: 'Unahifadhi vipi?',
-      channelIndividual: 'Mtu binafsi',
-      channelPartner: 'Mshirika',
-      channelWalkIn: 'Dawati'
+      ctaGuide: 'Mwongozo wa msafiri'
     },
     journey: {
       title: 'Safari mbili, kufika moja',
@@ -685,11 +673,7 @@ const messages = {
       resumeBody: 'Una nukuu iliyohifadhiwa. Endelea kuongeza maelezo ya safari na unda uhifadhi.',
       resumeCta: 'Endelea uhifadhi',
       resumeReady: 'Karibu tena — nukuu yako iko tayari. Ongeza maelezo ya safari ili kuunda uhifadhi.',
-      channelTitle: 'Njia ya uhifadhi',
-      channelIndividual: 'Mtu binafsi',
-      channelPartner: 'Mshirika',
-      channelWalkIn: 'Dawati',
-      channelHint: 'Chagua jinsi ulivyofikia GoLyt. Washirika na dawati wanaweza kuendelea na nukuu ileile.',
+      declarationsTitle: 'Masharti na tamko',
       termsAccept: 'Ninakubali masharti ya huduma ya GoLyt',
       personalEffects: 'Ninatamka mizigo ina vitu binafsi tu (hakuna marufuku)',
       termsRequired: 'Kubali masharti ili kuendelea.',

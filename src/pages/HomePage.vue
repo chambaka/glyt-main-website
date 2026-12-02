@@ -78,14 +78,6 @@ const emit = defineEmits(['navigate'])
         <button class="ghost" type="button" @click="emit('navigate', 'track')">{{ t.hero.ctaTrack }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.hero.ctaGuide }}</button>
       </div>
-      <div class="hero-channels reveal delay-4">
-        <p class="hero-channel-title">{{ t.hero.channelTitle }}</p>
-        <div class="hero-channel-actions">
-          <a class="hero-channel" href="#/book?channel=INDIVIDUAL">{{ t.hero.channelIndividual }}</a>
-          <a class="hero-channel" href="#/book?channel=PARTNER">{{ t.hero.channelPartner }}</a>
-          <a class="hero-channel" href="#/book?channel=WALK_IN">{{ t.hero.channelWalkIn }}</a>
-        </div>
-      </div>
     </div>
   </section>
 
