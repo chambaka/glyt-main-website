@@ -212,7 +212,7 @@ const messages = {
       title: 'Book with GoLyt',
       lead: 'You fly KIA → Zanzibar. Bags transfer separately via the airline, with bag tracking on a private link. We’ll quote first, then take your travel details.',
       welcome: 'You’re in the right place.',
-      welcomeBody: 'Pay GoLyt online, hand bags to officers at Kilimanjaro, travel light to Zanzibar, track custody, and receive delivery at your hotel. No app needed.',
+      welcomeBody: 'Pay GoLyt online, hand bags to officers at Kilimanjaro, travel light to Zanzibar, track custody, and receive delivery at your hotel.',
       steps: {
         bags: 'Bags',
         quote: 'Quote',
@@ -590,7 +590,7 @@ const messages = {
       title: 'Weka nafasi na GoLyt',
       lead: 'Wewe uruke KIA → Zanzibar. Mizigo inahamishwa tofauti kupitia shirika la ndege, na ufuatiliaji wa mzigo kwa kiungo cha faragha. Tutakupa nukuu kwanza, kisha maelezo ya safari.',
       welcome: 'Uko mahali sahihi.',
-      welcomeBody: 'Lipa GoLyt mtandaoni, kabidhi mizigo kwa maafisa Kilimanjaro, safiri mwepesi Zanzibar, fuatilia ulinzi, na pokea mizigo hotelini. Hakuna programu.',
+      welcomeBody: 'Lipa GoLyt mtandaoni, kabidhi mizigo kwa maafisa Kilimanjaro, safiri mwepesi Zanzibar, fuatilia ulinzi, na pokea mizigo hotelini.',
       steps: {
         bags: 'Mizigo',
         quote: 'Nukuu',
