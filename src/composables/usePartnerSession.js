@@ -39,6 +39,20 @@ export function usePartnerSession() {
     return body
   }
 
+  async function forgotPassword(email) {
+    return api('/api/v1/partner-portal/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    })
+  }
+
+  async function resetPassword(token, password) {
+    return api('/api/v1/partner-portal/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({ token, password })
+    })
+  }
+
   async function loadMe() {
     if (!token.value) return null
     try {
@@ -84,6 +98,8 @@ export function usePartnerSession() {
     signedIn,
     register,
     login,
+    forgotPassword,
+    resetPassword,
     loadMe,
     loadBookings,
     createBooking,

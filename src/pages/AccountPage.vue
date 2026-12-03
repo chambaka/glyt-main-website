@@ -1,10 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { consumeReturnToBooking, hasBookingDraft } from '../bookingDraft'
 import { formatDate } from '../format'
 import { useSession } from '../composables/useSession'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 import { confirmDialog, notify } from '../dialog'
+import { evaluatePassword } from '../passwordPolicy'
 
 const props = defineProps({
   t: { type: Object, required: true }
@@ -18,6 +19,8 @@ const {
   bookings,
   register,
   login,
+  forgotPassword,
+  resetPassword,
   logout,
   cancelBooking,
   loadBookings
@@ -25,6 +28,13 @@ const {
 
 const authMode = ref('login')
 const showPassword = ref(false)
+const showForgot = ref(false)
+const forgotStep = ref('request') // request | code | password
+const forgotBusy = ref(false)
+const forgotEmail = ref('')
+const resetCode = ref('')
+const resetPasswordValue = ref('')
+const showResetPassword = ref(false)
 const authForm = ref({
   fullName: '',
   email: '',
@@ -34,6 +44,18 @@ const authForm = ref({
   passportNumber: ''
 })
 const cancellingId = ref(null)
+
+const resetEval = computed(() =>
+  evaluatePassword(resetPasswordValue.value, {
+    email: (forgotEmail.value || authForm.value.email || '').trim(),
+    name: ''
+  })
+)
+
+watch(authMode, () => {
+  showForgot.value = false
+  forgotStep.value = 'request'
+})
 
 const pendingBooking = computed(() => hasBookingDraft())
 const initials = computed(() => {
@@ -69,6 +91,64 @@ async function submitAuth() {
     await notify.error(err.message || props.t.common.error, {
       title: authMode.value === 'register' ? 'Registration failed' : 'Sign in failed'
     })
+  }
+}
+
+function openForgot() {
+  showForgot.value = !showForgot.value
+  if (showForgot.value) {
+    forgotStep.value = 'request'
+    forgotEmail.value = authForm.value.email
+    resetCode.value = ''
+    resetPasswordValue.value = ''
+  }
+}
+
+async function sendResetEmail() {
+  forgotBusy.value = true
+  try {
+    const body = await forgotPassword((forgotEmail.value || authForm.value.email).trim())
+    const showToken = import.meta.env.DEV && body.resetToken
+    await notify.success(
+      showToken
+        ? `${body.message}\n\nLocal email code: ${body.resetToken}`
+        : body.message,
+      { title: props.t.account.forgotEmailTitle }
+    )
+    forgotStep.value = 'code'
+  } catch (err) {
+    await notify.error(err.message || props.t.common.error, { title: props.t.account.forgotEmailTitle })
+  } finally {
+    forgotBusy.value = false
+  }
+}
+
+function continueWithCode() {
+  const code = resetCode.value.trim()
+  if (!code) {
+    notify.warn(props.t.account.emailCodeRequired, { title: props.t.account.emailCode })
+    return
+  }
+  forgotStep.value = 'password'
+}
+
+async function applyReset() {
+  if (!resetEval.value.valid) {
+    await notify.warn(resetEval.value.firstError, { title: props.t.account.passwordRequirements })
+    return
+  }
+  forgotBusy.value = true
+  try {
+    const body = await resetPassword(resetCode.value.trim(), resetPasswordValue.value)
+    await notify.success(body.message, { title: props.t.account.passwordUpdated })
+    showForgot.value = false
+    forgotStep.value = 'request'
+    authForm.value.password = ''
+    authMode.value = 'login'
+  } catch (err) {
+    await notify.error(err.message || props.t.common.error, { title: props.t.account.passwordUpdated })
+  } finally {
+    forgotBusy.value = false
   }
 }
 
@@ -183,9 +263,102 @@ if (signedIn.value) {
             </button>
           </div>
 
-          <button class="auth-submit" type="submit">
-            {{ authMode === 'register' ? t.account.createAccount : t.account.signIn }}
-          </button>
+          <div class="auth-actions-row">
+            <button class="auth-submit" type="submit">
+              {{ authMode === 'register' ? t.account.createAccount : t.account.signIn }}
+            </button>
+            <button
+              v-if="authMode === 'login'"
+              class="forgot-link"
+              type="button"
+              @click="openForgot"
+            >
+              {{ t.account.forgotPassword }}
+            </button>
+          </div>
+
+          <div v-if="authMode === 'login' && showForgot" class="forgot-panel">
+            <template v-if="forgotStep === 'request'">
+              <label>{{ t.account.forgotEmail }}</label>
+              <input v-model="forgotEmail" type="email" :placeholder="authForm.email" />
+              <p class="muted tiny">{{ t.account.forgotHint }}</p>
+              <button class="auth-submit secondary" type="button" :disabled="forgotBusy" @click="sendResetEmail">
+                {{ forgotBusy ? t.account.sendingCode : t.account.sendEmailCode }}
+              </button>
+            </template>
+            <template v-else-if="forgotStep === 'code'">
+              <label>{{ t.account.emailCode }}</label>
+              <input
+                v-model="resetCode"
+                type="text"
+                inputmode="text"
+                autocomplete="one-time-code"
+                maxlength="8"
+                :placeholder="t.account.emailCodePlaceholder"
+              />
+              <p class="muted tiny">{{ t.account.emailCodeHint }}</p>
+              <div class="auth-actions-row">
+                <button class="auth-submit" type="button" @click="continueWithCode">
+                  {{ t.account.continueToPassword }}
+                </button>
+                <button class="forgot-link" type="button" :disabled="forgotBusy" @click="sendResetEmail">
+                  {{ t.account.resendEmail }}
+                </button>
+              </div>
+            </template>
+            <template v-else>
+              <label>{{ t.account.newPassword }}</label>
+              <div class="password-field">
+                <input
+                  v-model="resetPasswordValue"
+                  :type="showResetPassword ? 'text' : 'password'"
+                  autocomplete="new-password"
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  :aria-label="showResetPassword ? t.account.hidePassword : t.account.showPassword"
+                  :aria-pressed="showResetPassword"
+                  @click="showResetPassword = !showResetPassword"
+                >
+                  <svg v-if="!showResetPassword" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 5c5.2 0 9.3 3.4 10.5 7-1.2 3.6-5.3 7-10.5 7S2.7 15.6 1.5 12C2.7 8.4 6.8 5 12 5zm0 2.2c-3.9 0-7.1 2.5-8.2 4.8 1.1 2.3 4.3 4.8 8.2 4.8s7.1-2.5 8.2-4.8C19.1 9.7 15.9 7.2 12 7.2zm0 1.6a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zm0 1.7a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3.3 3.3a1 1 0 011.4 0l16 16a1 1 0 01-1.4 1.4l-2.5-2.5C14.9 19 13.5 19.2 12 19.2c-5.2 0-9.3-3.4-10.5-7 0.5-1.5 1.5-2.9 2.8-4L3.3 4.7a1 1 0 010-1.4zM12 6.8c1.1 0 2.1.2 3 .6l-1.6 1.6a3.2 3.2 0 00-3.2 3.2l-1.6 1.6A5.2 5.2 0 0112 6.8zm8.7 1.5c1.1 1 1.9 2.2 2.3 3.7-1.2 3.6-5.3 7-10.5 7-.9 0-1.8-.1-2.6-.3l1.7-1.7c.3 0 .6.1.9.1a5.2 5.2 0 005.2-5.2c0-.3 0-.6-.1-.9l3.1-3.1z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul class="pwd-rules" aria-label="Password requirements">
+                <li
+                  v-for="rule in resetEval.rules"
+                  :key="rule.id"
+                  :class="{ met: rule.met }"
+                >
+                  {{ rule.label }}
+                </li>
+              </ul>
+              <div class="auth-actions-row">
+                <button
+                  class="auth-submit"
+                  type="button"
+                  :disabled="forgotBusy || !resetEval.valid"
+                  @click="applyReset"
+                >
+                  {{ forgotBusy ? t.account.savingPassword : t.account.setNewPassword }}
+                </button>
+                <button class="forgot-link" type="button" @click="forgotStep = 'code'">
+                  {{ t.account.backToCode }}
+                </button>
+              </div>
+            </template>
+          </div>
         </form>
       </div>
     </template>

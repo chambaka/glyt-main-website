@@ -39,6 +39,20 @@ export function useSession() {
     return body
   }
 
+  async function forgotPassword(email) {
+    return api('/api/v1/customer/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    })
+  }
+
+  async function resetPassword(token, password) {
+    return api('/api/v1/customer/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({ token, password })
+    })
+  }
+
   async function loadMe() {
     if (!token.value) return null
     try {
@@ -124,6 +138,8 @@ export function useSession() {
     signedIn,
     register,
     login,
+    forgotPassword,
+    resetPassword,
     loadMe,
     loadBookings,
     loadTickets,

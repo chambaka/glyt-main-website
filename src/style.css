@@ -1943,6 +1943,70 @@ input:focus, select:focus, textarea:focus {
   display: block;
 }
 
+.auth-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+
+.forgot-link {
+  border: 0;
+  background: transparent;
+  color: var(--sky-deep);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.forgot-link:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.forgot-panel {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 32, 80, 0.1);
+}
+
+.forgot-panel .tiny {
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0.75rem;
+}
+
+.pwd-rules {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.pwd-rules li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.pwd-rules li::before {
+  content: "○";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+.pwd-rules li.met {
+  color: var(--ok);
+}
+
+.pwd-rules li.met::before {
+  content: "●";
+  color: var(--ok);
+}
+
 .password-toggle:hover {
   color: var(--navy) !important;
   background: var(--mist) !important;

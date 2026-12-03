@@ -1,11 +1,12 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import DateField from '../components/DateField.vue'
 import { usePartnerSession } from '../composables/usePartnerSession'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 import { partnerAuthHeaders } from '../partnerApi'
 import { notify } from '../dialog'
+import { evaluatePassword } from '../passwordPolicy'
 
 defineProps({
   t: { type: Object, required: true }
@@ -17,6 +18,8 @@ const {
   bookings,
   register,
   login,
+  forgotPassword,
+  resetPassword,
   logout,
   loadMe,
   loadBookings,
@@ -27,6 +30,13 @@ const mode = ref('login')
 const panel = ref('bookings')
 const busy = ref(false)
 const showPassword = ref(false)
+const showForgot = ref(false)
+const forgotStep = ref('request')
+const forgotBusy = ref(false)
+const forgotEmail = ref('')
+const resetCode = ref('')
+const resetPasswordValue = ref('')
+const showResetPassword = ref(false)
 const payment = ref(null)
 
 const authForm = ref({
@@ -37,6 +47,18 @@ const authForm = ref({
   phone: '',
   registrationDetails: '',
   password: ''
+})
+
+const resetEval = computed(() =>
+  evaluatePassword(resetPasswordValue.value, {
+    email: (forgotEmail.value || authForm.value.email || '').trim(),
+    name: authForm.value.legalName || ''
+  })
+)
+
+watch(mode, () => {
+  showForgot.value = false
+  forgotStep.value = 'request'
 })
 
 const bookingForm = ref({
@@ -95,6 +117,63 @@ async function submitAuth() {
     })
   } finally {
     busy.value = false
+  }
+}
+
+function openForgot() {
+  showForgot.value = !showForgot.value
+  if (showForgot.value) {
+    forgotStep.value = 'request'
+    forgotEmail.value = authForm.value.email
+    resetCode.value = ''
+    resetPasswordValue.value = ''
+  }
+}
+
+async function sendResetEmail() {
+  forgotBusy.value = true
+  try {
+    const body = await forgotPassword((forgotEmail.value || authForm.value.email).trim())
+    const showToken = import.meta.env.DEV && body.resetToken
+    await notify.success(
+      showToken
+        ? `${body.message}\n\nLocal email code: ${body.resetToken}`
+        : body.message,
+      { title: 'Email reset' }
+    )
+    forgotStep.value = 'code'
+  } catch (err) {
+    await notify.error(err.message || 'Could not send reset email.', { title: 'Email reset' })
+  } finally {
+    forgotBusy.value = false
+  }
+}
+
+function continueWithCode() {
+  if (!resetCode.value.trim()) {
+    notify.warn('Enter the email code to continue.', { title: 'Email code' })
+    return
+  }
+  forgotStep.value = 'password'
+}
+
+async function applyReset() {
+  if (!resetEval.value.valid) {
+    await notify.warn(resetEval.value.firstError, { title: 'Password requirements' })
+    return
+  }
+  forgotBusy.value = true
+  try {
+    const body = await resetPassword(resetCode.value.trim(), resetPasswordValue.value)
+    await notify.success(body.message, { title: 'Password updated' })
+    showForgot.value = false
+    forgotStep.value = 'request'
+    authForm.value.password = ''
+    mode.value = 'login'
+  } catch (err) {
+    await notify.error(err.message || 'Could not update password.', { title: 'Password updated' })
+  } finally {
+    forgotBusy.value = false
   }
 }
 
@@ -188,9 +267,78 @@ function signOut() {
             {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
-        <button type="submit" :disabled="busy">
-          {{ mode === 'register' ? 'Submit request' : 'Sign in' }}
-        </button>
+        <div class="auth-actions-row">
+          <button type="submit" :disabled="busy">
+            {{ mode === 'register' ? 'Submit request' : 'Sign in' }}
+          </button>
+          <button
+            v-if="mode === 'login'"
+            class="forgot-link"
+            type="button"
+            @click="openForgot"
+          >
+            Forgot password
+          </button>
+        </div>
+
+        <div v-if="mode === 'login' && showForgot" class="forgot-panel">
+          <template v-if="forgotStep === 'request'">
+            <label>Email for reset</label>
+            <input v-model="forgotEmail" type="email" :placeholder="authForm.email" />
+            <p class="muted tiny">We send a short code to this email address.</p>
+            <button class="ghost" type="button" :disabled="forgotBusy" @click="sendResetEmail">
+              {{ forgotBusy ? 'Sending…' : 'Send email code' }}
+            </button>
+          </template>
+          <template v-else-if="forgotStep === 'code'">
+            <label>Email code</label>
+            <input
+              v-model="resetCode"
+              type="text"
+              inputmode="text"
+              autocomplete="one-time-code"
+              maxlength="8"
+              placeholder="5-character code"
+            />
+            <p class="muted tiny">Enter the code from your email, then set a new password.</p>
+            <div class="auth-actions-row">
+              <button type="button" @click="continueWithCode">Continue</button>
+              <button class="forgot-link" type="button" :disabled="forgotBusy" @click="sendResetEmail">
+                Resend email
+              </button>
+            </div>
+          </template>
+          <template v-else>
+            <label>New password</label>
+            <div class="pwd-row">
+              <input
+                v-model="resetPasswordValue"
+                :type="showResetPassword ? 'text' : 'password'"
+                autocomplete="new-password"
+              />
+              <button class="ghost" type="button" @click="showResetPassword = !showResetPassword">
+                {{ showResetPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+            <ul class="pwd-rules" aria-label="Password requirements">
+              <li
+                v-for="rule in resetEval.rules"
+                :key="rule.id"
+                :class="{ met: rule.met }"
+              >
+                {{ rule.label }}
+              </li>
+            </ul>
+            <div class="auth-actions-row">
+              <button type="button" :disabled="forgotBusy || !resetEval.valid" @click="applyReset">
+                {{ forgotBusy ? 'Saving…' : 'Set new password' }}
+              </button>
+              <button class="forgot-link" type="button" @click="forgotStep = 'code'">
+                Back to email code
+              </button>
+            </div>
+          </template>
+        </div>
       </form>
       <p class="muted tiny">Demo: partner@golyt.co.tz / Golyt#2026</p>
     </div>
