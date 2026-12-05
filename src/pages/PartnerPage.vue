@@ -324,7 +324,10 @@ function signOut() {
 <template>
   <section class="section partner-page page-enter">
     <h2>Business Partner portal</h2>
-    <p class="muted">Business Partner bookings for tour operators and hotels. Travellers referred with your code book retail on the public flow.</p>
+    <p class="muted">
+      Book guests who arrive at Kilimanjaro, safari travel-light, and receive luggage at their Zanzibar hotel — at your wholesale rate.
+      Referred travellers still book retail on the public site with your code.
+    </p>
 
     <div v-if="!signedIn" class="partner-auth cardish">
       <div class="partner-tabs" role="tablist">
@@ -578,7 +581,7 @@ function signOut() {
       </div>
 
       <form v-else-if="panel === 'create'" class="travel-form cardish" @submit.prevent="submitBooking">
-        <h3>Book for a traveller</h3>
+        <h3>Book for a traveller (JRO → ZNZ hotel delivery)</h3>
         <label>Traveller full name</label>
         <input v-model="bookingForm.travellerFullName" required />
         <label>Traveller email</label>

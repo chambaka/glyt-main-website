@@ -25,67 +25,20 @@ function trackFromHome() {
 </script>
 
 <template>
-  <section class="hero-bleed">
+  <section class="hero-bleed hero-photo">
     <div class="hero-visual" aria-hidden="true">
-      <svg class="hero-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
-            <stop offset="0%" stop-color="#9fd4f0" />
-            <stop offset="38%" stop-color="#c9e7f7" />
-            <stop offset="68%" stop-color="#eaf5fb" />
-            <stop offset="100%" stop-color="#f7fbfd" />
-          </linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4ec0ef" />
-            <stop offset="40%" stop-color="#00a5e8" />
-            <stop offset="100%" stop-color="#062b4f" />
-          </linearGradient>
-          <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#14365c" />
-            <stop offset="55%" stop-color="#0a2748" />
-            <stop offset="100%" stop-color="#062b4f" />
-          </linearGradient>
-          <radialGradient id="sunGlow" cx="78%" cy="28%" r="18%">
-            <stop offset="0%" stop-color="#fff4c8" stop-opacity="0.95" />
-            <stop offset="45%" stop-color="#ffe39a" stop-opacity="0.35" />
-            <stop offset="100%" stop-color="#ffe39a" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1440" height="900" fill="url(#sky)" />
-        <circle fill="url(#sunGlow)" cx="1120" cy="250" r="220" />
-        <circle class="sun" cx="1120" cy="250" r="42" fill="#fff6d2" />
-        <path d="M820 560 L900 390 L970 560 Z" fill="#f3f8fb" opacity="0.9" />
-        <path d="M900 390 L938 485 L900 468 L862 485 Z" fill="#ffffff" />
-        <path d="M0 560 C160 528 300 548 460 534 C640 518 760 548 930 530 C1100 512 1260 540 1440 520 L1440 620 L0 620 Z" fill="url(#ridge)" />
-        <path d="M0 600 C240 640 480 580 720 620 C960 660 1200 610 1440 645 L1440 900 L0 900 Z" fill="url(#sea)" />
-        <path class="wave wave-a" d="M0 690 C200 670 360 720 560 700 C760 680 940 730 1140 710 C1280 698 1360 715 1440 705" fill="none" stroke="#b9e6f8" stroke-width="2.5" opacity="0.4" />
-        <path class="wave wave-b" d="M0 750 C180 735 340 775 520 755 C740 730 920 780 1120 760 C1280 746 1360 765 1440 755" fill="none" stroke="#dff3fb" stroke-width="2" opacity="0.28" />
-
-        <g class="route route-you" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7">
-          <path d="M700 530 C860 500 1000 515 1160 500 C1260 490 1320 485 1380 492" />
-        </g>
-        <g class="route route-bags" fill="none" stroke="#00a5e8" stroke-width="2.5" stroke-dasharray="7 9" opacity="0.85">
-          <path d="M700 560 C840 590 980 575 1140 585 C1260 592 1320 600 1380 595" />
-        </g>
-
-        <g class="pin pin-start" transform="translate(700 515)">
-          <path d="M0-28c-12 0-22 9.5-22 21.5 0 15 17 29.5 20.5 32.5 1.2 1 3.3 1 4.5 0C6.5 23 24 8.5 24-6.5 24-18.5 12-28 0-28z" fill="#062b4f" />
-          <circle cy="-8" r="7.5" fill="#00a5e8" />
-        </g>
-        <g class="pin pin-end" transform="translate(1380 470)">
-          <path d="M0-28c-12 0-22 9.5-22 21.5 0 15 17 29.5 20.5 32.5 1.2 1 3.3 1 4.5 0C6.5 23 24 8.5 24-6.5 24-18.5 12-28 0-28z" fill="#062b4f" />
-          <circle cy="-8" r="7.5" fill="#00a5e8" />
-        </g>
-        <g class="bag-marker" transform="translate(1040 575)">
-          <rect x="-10" y="-8" width="20" height="16" rx="3" fill="#062b4f" />
-          <rect x="-5" y="-12" width="10" height="5" rx="1.5" fill="#00a5e8" />
-        </g>
-      </svg>
+      <img
+        class="hero-photo-img"
+        src="/images/hero-safari.jpg"
+        alt=""
+        width="1920"
+        height="1280"
+      />
       <div class="hero-veil" />
     </div>
 
     <div class="hero-content">
-      <img class="hero-logo reveal" src="/golyt-logo.png" :alt="t.brand" width="280" height="120" />
+      <p class="hero-kicker reveal">{{ t.tagline }}</p>
       <h1 class="reveal delay-1">{{ t.hero.headline }}</h1>
       <p class="hero-support reveal delay-2">{{ t.hero.support }}</p>
       <p v-if="t.hero.priceLine" class="hero-price reveal delay-2">{{ t.hero.priceLine }}</p>
@@ -108,9 +61,10 @@ function trackFromHome() {
             <strong>{{ t.hero.channels.individual.title }}</strong>
             <span>{{ t.hero.channels.individual.body }}</span>
           </button>
-          <button type="button" class="channel-option" @click="emit('navigate', 'partner')">
+          <button type="button" class="channel-option channel-option--partner" @click="emit('navigate', 'partner')">
             <strong>{{ t.hero.channels.businessPartner.title }}</strong>
             <span>{{ t.hero.channels.businessPartner.body }}</span>
+            <span v-if="t.hero.channels.businessPartner.cta" class="channel-cta">{{ t.hero.channels.businessPartner.cta }}</span>
           </button>
           <button type="button" class="channel-option" @click="goHash('/book?channel=walk-in')">
             <strong>{{ t.hero.channels.walkIn.title }}</strong>
@@ -145,8 +99,11 @@ function trackFromHome() {
     <div class="home-price-block">
       <p class="home-price-amount">{{ t.homePricing.amount }}</p>
       <p class="home-price-per">{{ t.homePricing.per }}</p>
-      <p class="muted">{{ t.homePricing.allowance }}</p>
-      <p class="muted">{{ t.homePricing.excess }}</p>
+      <p class="home-price-note">{{ t.homePricing.note || `${t.homePricing.allowance} · ${t.homePricing.excess}` }}</p>
+      <ul class="home-price-facts">
+        <li>{{ t.homePricing.allowance }}</li>
+        <li>{{ t.homePricing.excess }}</li>
+      </ul>
       <div class="actions" style="margin-top: 1rem">
         <button type="button" @click="emit('navigate', 'book')">{{ t.homePricing.cta }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'pricing')">{{ t.nav.pricing }}</button>
@@ -157,6 +114,11 @@ function trackFromHome() {
   <section v-if="t.homeTrack" class="section narrow home-track">
     <h2>{{ t.homeTrack.title }}</h2>
     <p class="lead">{{ t.homeTrack.lead }}</p>
+    <ol v-if="t.track.milestones?.length" class="home-milestones">
+      <li v-for="(label, index) in t.track.milestones" :key="label">
+        <span>{{ index + 1 }}</span>{{ label }}
+      </li>
+    </ol>
     <form class="home-track-form" @submit.prevent="trackFromHome">
       <label class="sr-only" for="home-track-code">{{ t.track.code }}</label>
       <input
@@ -174,11 +136,34 @@ function trackFromHome() {
 </template>
 
 <style scoped>
-.hero-price {
-  margin: 0.35rem 0 0;
+.hero-photo .hero-visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.hero-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky, #00a5e8);
+}
+.hero-price {
+  margin: 0.5rem 0 0;
+  font-weight: 800;
+  font-size: 1.15rem;
   color: var(--navy, #062b4f);
+  background: rgba(255, 255, 255, 0.88);
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
 }
 .trust-strip {
   display: flex;
@@ -208,7 +193,7 @@ function trackFromHome() {
 }
 .channel-select {
   margin-top: 1.75rem;
-  max-width: 40rem;
+  max-width: 44rem;
 }
 .channel-select-title {
   margin: 0 0 0.75rem;
@@ -237,6 +222,11 @@ function trackFromHome() {
   cursor: pointer;
   box-shadow: none;
 }
+.channel-option--partner {
+  border-color: rgba(0, 165, 232, 0.45);
+  background: linear-gradient(135deg, rgba(0, 165, 232, 0.14), rgba(255, 255, 255, 0.95));
+  box-shadow: 0 8px 20px rgba(6, 43, 79, 0.08);
+}
 .channel-option strong {
   font-size: 1rem;
   color: var(--navy, #062b4f);
@@ -246,28 +236,55 @@ function trackFromHome() {
   line-height: 1.4;
   color: #3d5368;
 }
+.channel-cta {
+  margin-top: 0.35rem !important;
+  font-weight: 700 !important;
+  color: var(--sky-deep, #008fc9) !important;
+}
 .channel-option:hover {
   border-color: rgba(0, 165, 232, 0.45);
   background: #fff;
 }
 .home-price-block {
   text-align: center;
-  padding: 1.5rem 1rem;
+  padding: 1.75rem 1.25rem;
+  border: 1px solid rgba(0, 165, 232, 0.28);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, rgba(223, 243, 251, 0.65));
 }
 .home-price-amount {
   margin: 0;
-  font-size: 3rem;
+  font-size: 3.5rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--navy, #062b4f);
+  line-height: 1;
 }
 .home-price-per {
-  margin: 0.15rem 0 0.75rem;
+  margin: 0.25rem 0 0.5rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.85rem;
   color: var(--sky-deep, #008fc9);
+}
+.home-price-note {
+  margin: 0 auto 0.75rem;
+  max-width: 28rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy, #062b4f);
+}
+.home-price-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  font-weight: 600;
+  color: #3d5368;
 }
 .home-track-form {
   display: flex;
@@ -277,6 +294,30 @@ function trackFromHome() {
 }
 .home-track-form input {
   flex: 1 1 12rem;
+}
+.home-milestones {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.home-milestones li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy, #062b4f);
+}
+.home-milestones span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(0, 165, 232, 0.16);
+  font-size: 0.72rem;
 }
 .linkish {
   background: none;

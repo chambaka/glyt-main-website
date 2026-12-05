@@ -94,8 +94,8 @@ function openPrintable() {
       <h4>{{ t.track.pickup }}</h4>
       <p>{{ result.pickup?.name }}</p>
       <p class="muted">{{ result.pickup?.place }}</p>
-      <p class="muted">{{ result.pickup?.hours }}</p>
-      <p v-if="result.pickup?.phone"><a :href="`tel:${result.pickup.phone}`">{{ result.pickup.phone }}</a></p>
+      <p v-if="result.pickup?.hours" class="muted">{{ result.pickup.hours }}</p>
+      <p v-if="result.pickup?.phone" class="muted"><a :href="`tel:${result.pickup.phone}`">{{ result.pickup.phone }}</a></p>
     </div>
 
     <div class="track-extras">
