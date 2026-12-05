@@ -153,17 +153,18 @@ function trackFromHome() {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--sky, #00a5e8);
+  color: #7dd3f5;
 }
 .hero-price {
   margin: 0.5rem 0 0;
   font-weight: 800;
   font-size: 1.15rem;
   color: var(--navy, #062b4f);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.96);
   display: inline-block;
   padding: 0.4rem 0.75rem;
   border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(6, 43, 79, 0.22);
 }
 .trust-strip {
   display: flex;
@@ -179,7 +180,7 @@ function trackFromHome() {
   padding-left: 1.1rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #3d5368;
+  color: rgba(255, 255, 255, 0.92);
 }
 .trust-strip li::before {
   content: '';
@@ -189,7 +190,7 @@ function trackFromHome() {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--sky, #00a5e8);
+  background: #7dd3f5;
 }
 .channel-select {
   margin-top: 1.75rem;
@@ -201,7 +202,7 @@ function trackFromHome() {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #3d5368;
+  color: rgba(255, 255, 255, 0.88);
 }
 .channel-options {
   display: grid;
@@ -215,17 +216,17 @@ function trackFromHome() {
   width: 100%;
   text-align: left;
   padding: 0.85rem 1rem;
-  border: 1px solid rgba(6, 43, 79, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 12px;
-  background: color-mix(in srgb, #fff 88%, transparent);
+  background: rgba(255, 255, 255, 0.96);
   color: inherit;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: 0 10px 28px rgba(6, 43, 79, 0.2);
 }
 .channel-option--partner {
-  border-color: rgba(0, 165, 232, 0.45);
-  background: linear-gradient(135deg, rgba(0, 165, 232, 0.14), rgba(255, 255, 255, 0.95));
-  box-shadow: 0 8px 20px rgba(6, 43, 79, 0.08);
+  border-color: rgba(0, 165, 232, 0.65);
+  background: linear-gradient(135deg, rgba(223, 243, 251, 0.98), rgba(255, 255, 255, 0.98));
+  box-shadow: 0 12px 28px rgba(6, 43, 79, 0.22);
 }
 .channel-option strong {
   font-size: 1rem;
@@ -289,11 +290,20 @@ function trackFromHome() {
 .home-track-form {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
   gap: 0.65rem;
-  max-width: 28rem;
+  max-width: 32rem;
 }
 .home-track-form input {
   flex: 1 1 12rem;
+  border-radius: 12px;
+  border: 1px solid var(--line, #d4e4ef);
+  padding: 13px 16px;
+  min-height: 48px;
+}
+.home-track-form button[type='submit'] {
+  flex: 0 0 auto;
+  min-height: 48px;
 }
 .home-milestones {
   list-style: none;

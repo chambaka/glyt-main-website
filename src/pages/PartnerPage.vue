@@ -323,19 +323,38 @@ function signOut() {
 
 <template>
   <section class="section partner-page page-enter">
-    <h2>Business Partner portal</h2>
-    <p class="muted">
-      Book guests who arrive at Kilimanjaro, safari travel-light, and receive luggage at their Zanzibar hotel — at your wholesale rate.
-      Referred travellers still book retail on the public site with your code.
-    </p>
+    <header class="partner-hero">
+      <p class="partner-kicker">Wholesale · Tour operators &amp; hotels</p>
+      <h2>Business Partner portal</h2>
+      <p class="lead">
+        Book guests who arrive at Kilimanjaro, safari travel-light, and receive luggage at their Zanzibar hotel — at your wholesale rate.
+        Referred travellers still book retail on the public site with your code.
+      </p>
+    </header>
 
-    <div v-if="!signedIn" class="partner-auth cardish">
-      <div class="partner-tabs" role="tablist">
-        <button type="button" :class="{ active: mode === 'login' }" @click="mode = 'login'">Sign in</button>
-        <button type="button" :class="{ active: mode === 'register' }" @click="mode = 'register'">Request access</button>
+    <div v-if="!signedIn" class="auth-shell partner-auth">
+      <div class="auth-tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="mode === 'login'"
+          :class="{ on: mode === 'login' }"
+          @click="mode = 'login'"
+        >
+          Sign in
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="mode === 'register'"
+          :class="{ on: mode === 'register' }"
+          @click="mode = 'register'"
+        >
+          Request access
+        </button>
       </div>
 
-      <form class="travel-form" @submit.prevent="submitAuth">
+      <form class="auth-card" @submit.prevent="submitAuth">
         <template v-if="mode === 'register'">
           <label>Legal name</label>
           <input v-model="authForm.legalName" required />
@@ -343,28 +362,48 @@ function signOut() {
           <input v-model="authForm.country" required />
           <label>Contact person</label>
           <input v-model="authForm.contactPerson" required />
+          <label>Phone</label>
+          <input v-model="authForm.phone" type="tel" required />
           <label>Registration details</label>
           <textarea v-model="authForm.registrationDetails" rows="3" />
         </template>
+
         <label>Email</label>
         <input v-model="authForm.email" type="email" required autocomplete="username" />
-        <label>Phone</label>
-        <input v-if="mode === 'register'" v-model="authForm.phone" type="tel" required />
+
         <label>Password</label>
-        <div class="pwd-row">
+        <div class="password-field">
           <input
             v-model="authForm.password"
             :type="showPassword ? 'text' : 'password'"
             required
-            autocomplete="current-password"
+            :autocomplete="mode === 'register' ? 'new-password' : 'current-password'"
           />
-          <button class="ghost" type="button" @click="showPassword = !showPassword">
-            {{ showPassword ? 'Hide' : 'Show' }}
+          <button
+            class="password-toggle"
+            type="button"
+            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+            :aria-pressed="showPassword"
+            @click="showPassword = !showPassword"
+          >
+            <svg v-if="!showPassword" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 5c5.2 0 9.3 3.4 10.5 7-1.2 3.6-5.3 7-10.5 7S2.7 15.6 1.5 12C2.7 8.4 6.8 5 12 5zm0 2.2c-3.9 0-7.1 2.5-8.2 4.8 1.1 2.3 4.3 4.8 8.2 4.8s7.1-2.5 8.2-4.8C19.1 9.7 15.9 7.2 12 7.2zm0 1.6a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zm0 1.7a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"
+                fill="currentColor"
+              />
+            </svg>
+            <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3.3 3.3a1 1 0 011.4 0l16 16a1 1 0 01-1.4 1.4l-2.5-2.5C14.9 19 13.5 19.2 12 19.2c-5.2 0-9.3-3.4-10.5-7 0.5-1.5 1.5-2.9 2.8-4L3.3 4.7a1 1 0 010-1.4zM12 6.8c1.1 0 2.1.2 3 .6l-1.6 1.6a3.2 3.2 0 00-3.2 3.2l-1.6 1.6A5.2 5.2 0 0112 6.8zm8.7 1.5c1.1 1 1.9 2.2 2.3 3.7-1.2 3.6-5.3 7-10.5 7-.9 0-1.8-.1-2.6-.3l1.7-1.7c.3 0 .6.1.9.1a5.2 5.2 0 005.2-5.2c0-.3 0-.6-.1-.9l3.1-3.1z"
+                fill="currentColor"
+              />
+            </svg>
           </button>
         </div>
+
         <div class="auth-actions-row">
-          <button type="submit" :disabled="busy">
-            {{ mode === 'register' ? 'Submit request' : 'Sign in' }}
+          <button class="auth-submit" type="submit" :disabled="busy">
+            {{ busy ? 'Please wait…' : mode === 'register' ? 'Submit request' : 'Sign in' }}
           </button>
           <button
             v-if="mode === 'login'"
@@ -381,7 +420,7 @@ function signOut() {
             <label>Email for reset</label>
             <input v-model="forgotEmail" type="email" :placeholder="authForm.email" />
             <p class="muted tiny">We send a short code to this email address.</p>
-            <button class="ghost" type="button" :disabled="forgotBusy" @click="sendResetEmail">
+            <button class="auth-submit secondary" type="button" :disabled="forgotBusy" @click="sendResetEmail">
               {{ forgotBusy ? 'Sending…' : 'Send email code' }}
             </button>
           </template>
@@ -397,7 +436,7 @@ function signOut() {
             />
             <p class="muted tiny">Enter the code from your email, then set a new password.</p>
             <div class="auth-actions-row">
-              <button type="button" @click="continueWithCode">Continue</button>
+              <button class="auth-submit" type="button" @click="continueWithCode">Continue</button>
               <button class="forgot-link" type="button" :disabled="forgotBusy" @click="sendResetEmail">
                 Resend email
               </button>
@@ -405,14 +444,31 @@ function signOut() {
           </template>
           <template v-else>
             <label>New password</label>
-            <div class="pwd-row">
+            <div class="password-field">
               <input
                 v-model="resetPasswordValue"
                 :type="showResetPassword ? 'text' : 'password'"
                 autocomplete="new-password"
               />
-              <button class="ghost" type="button" @click="showResetPassword = !showResetPassword">
-                {{ showResetPassword ? 'Hide' : 'Show' }}
+              <button
+                class="password-toggle"
+                type="button"
+                :aria-label="showResetPassword ? 'Hide password' : 'Show password'"
+                :aria-pressed="showResetPassword"
+                @click="showResetPassword = !showResetPassword"
+              >
+                <svg v-if="!showResetPassword" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 5c5.2 0 9.3 3.4 10.5 7-1.2 3.6-5.3 7-10.5 7S2.7 15.6 1.5 12C2.7 8.4 6.8 5 12 5zm0 2.2c-3.9 0-7.1 2.5-8.2 4.8 1.1 2.3 4.3 4.8 8.2 4.8s7.1-2.5 8.2-4.8C19.1 9.7 15.9 7.2 12 7.2zm0 1.6a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zm0 1.7a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3.3 3.3a1 1 0 011.4 0l16 16a1 1 0 01-1.4 1.4l-2.5-2.5C14.9 19 13.5 19.2 12 19.2c-5.2 0-9.3-3.4-10.5-7 0.5-1.5 1.5-2.9 2.8-4L3.3 4.7a1 1 0 010-1.4zM12 6.8c1.1 0 2.1.2 3 .6l-1.6 1.6a3.2 3.2 0 00-3.2 3.2l-1.6 1.6A5.2 5.2 0 0112 6.8zm8.7 1.5c1.1 1 1.9 2.2 2.3 3.7-1.2 3.6-5.3 7-10.5 7-.9 0-1.8-.1-2.6-.3l1.7-1.7c.3 0 .6.1.9.1a5.2 5.2 0 005.2-5.2c0-.3 0-.6-.1-.9l3.1-3.1z"
+                    fill="currentColor"
+                  />
+                </svg>
               </button>
             </div>
             <ul class="pwd-rules" aria-label="Password requirements">
@@ -425,7 +481,7 @@ function signOut() {
               </li>
             </ul>
             <div class="auth-actions-row">
-              <button type="button" :disabled="forgotBusy || !resetEval.valid" @click="applyReset">
+              <button class="auth-submit" type="button" :disabled="forgotBusy || !resetEval.valid" @click="applyReset">
                 {{ forgotBusy ? 'Saving…' : 'Set new password' }}
               </button>
               <button class="forgot-link" type="button" @click="forgotStep = 'code'">
@@ -435,7 +491,7 @@ function signOut() {
           </template>
         </div>
       </form>
-      <p class="muted tiny">Demo: partner@golyt.co.tz / Golyt#2026</p>
+      <p class="partner-demo muted tiny">Demo: partner@golyt.co.tz / Golyt#2026</p>
     </div>
 
     <div v-else class="partner-dash" :style="headerStyle">
@@ -661,23 +717,33 @@ function signOut() {
 
 <style scoped>
 .partner-page {
-  max-width: 920px;
+  max-width: 720px;
 }
-.partner-auth,
+.partner-hero {
+  margin-bottom: 0.5rem;
+}
+.partner-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky-deep, #008fc9);
+}
+.partner-auth {
+  margin-top: 1rem;
+}
+.partner-demo {
+  margin: 0.35rem 0 0;
+  text-align: center;
+}
 .cardish {
   margin-top: 1.25rem;
-  padding: 1.25rem;
-  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, canvas 92%, transparent);
-}
-.partner-tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.partner-tabs button.active {
-  font-weight: 700;
+  padding: 1.35rem 1.25rem;
+  border-radius: var(--radius-lg, 18px);
+  background: var(--card-bg, #fff);
+  border: var(--card-border, 1px solid rgba(0, 165, 232, 0.14));
+  box-shadow: var(--shadow-card, 0 14px 32px rgba(6, 43, 79, 0.06));
 }
 .partner-summary {
   display: flex;
@@ -703,7 +769,7 @@ function signOut() {
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 0.35rem 0.75rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-bottom: 1px solid rgba(212, 228, 239, 0.95);
 }
 .kpi-grid {
   display: grid;
@@ -715,11 +781,13 @@ function signOut() {
   display: grid;
   gap: 0.25rem;
   padding: 0.85rem;
-  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-  border-radius: 10px;
+  border: 1px solid rgba(0, 165, 232, 0.16);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, rgba(223, 243, 251, 0.45));
 }
 .kpi strong {
   font-size: 1.35rem;
+  color: var(--navy, #062b4f);
 }
 .settings-grid {
   display: grid;
@@ -728,10 +796,6 @@ function signOut() {
 }
 .settings-grid dd {
   margin: 0.15rem 0 0;
-}
-.pwd-row {
-  display: flex;
-  gap: 0.5rem;
 }
 .form-error {
   color: #b42318;
@@ -742,7 +806,7 @@ function signOut() {
 .wholesale-preview {
   margin: 0.75rem 0 1rem;
   padding: 0.85rem 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(0, 165, 232, 0.28);
   background: rgba(0, 165, 232, 0.08);
 }
