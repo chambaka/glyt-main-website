@@ -10,6 +10,9 @@ import {
 const token = ref(getPartnerToken())
 const partner = ref(null)
 const bookings = ref([])
+const dashboard = ref(null)
+const customers = ref([])
+const payments = ref([])
 
 export function usePartnerSession() {
   const signedIn = computed(() => Boolean(token.value))
@@ -61,6 +64,9 @@ export function usePartnerSession() {
     } catch {
       token.value = ''
       partner.value = null
+      dashboard.value = null
+      customers.value = []
+      payments.value = []
       clearPartnerAuth()
       return null
     }
@@ -72,6 +78,37 @@ export function usePartnerSession() {
       return
     }
     bookings.value = await api('/api/v1/partner-portal/bookings', { headers: partnerAuthHeaders(false) })
+  }
+
+  async function loadDashboard() {
+    if (!token.value) {
+      dashboard.value = null
+      return null
+    }
+    dashboard.value = await api('/api/v1/partner-portal/dashboard', {
+      headers: partnerAuthHeaders(false)
+    })
+    return dashboard.value
+  }
+
+  async function loadCustomers() {
+    if (!token.value) {
+      customers.value = []
+      return
+    }
+    customers.value = await api('/api/v1/partner-portal/customers', {
+      headers: partnerAuthHeaders(false)
+    })
+  }
+
+  async function loadPayments() {
+    if (!token.value) {
+      payments.value = []
+      return
+    }
+    payments.value = await api('/api/v1/partner-portal/payments', {
+      headers: partnerAuthHeaders(false)
+    })
   }
 
   async function createBooking(payload) {
@@ -88,6 +125,9 @@ export function usePartnerSession() {
     token.value = ''
     partner.value = null
     bookings.value = []
+    dashboard.value = null
+    customers.value = []
+    payments.value = []
     clearPartnerAuth()
   }
 
@@ -95,6 +135,9 @@ export function usePartnerSession() {
     token,
     partner,
     bookings,
+    dashboard,
+    customers,
+    payments,
     signedIn,
     register,
     login,
@@ -102,6 +145,9 @@ export function usePartnerSession() {
     resetPassword,
     loadMe,
     loadBookings,
+    loadDashboard,
+    loadCustomers,
+    loadPayments,
     createBooking,
     logout
   }

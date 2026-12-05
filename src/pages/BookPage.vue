@@ -46,14 +46,22 @@ const emptyForm = () => ({
 
 const restored = loadBookingDraft()
 const hashQuery = readHashQuery()
-/** Public website bookings are always retail Individual. WALK_IN = KIA desk; PARTNER = #/partner. */
-const channel = 'INDIVIDUAL'
+/** Public website: INDIVIDUAL retail, or WALK_IN via ?channel=walk-in. PARTNER = #/partner. */
+function channelFromQuery(query) {
+  const raw = (query.get('channel') || '').trim().toLowerCase()
+  if (raw === 'walk-in' || raw === 'walk_in' || raw === 'walkin') return 'WALK_IN'
+  return 'INDIVIDUAL'
+}
+const channel = channelFromQuery(hashQuery)
 const acquisitionSource = ref((hashQuery.get('utm_source') || 'direct').trim() || 'direct')
 const referralCode = ref((hashQuery.get('ref') || '').trim())
 const termsAccepted = ref(false)
 const personalEffectsDeclared = ref(false)
 const step = ref(restored?.step === 'service' || restored?.step === 'bags' ? 'bags' : (restored?.step || 'bags'))
 const bagCount = ref(restored?.bagCount || 1)
+const estimatedWeightKgPerBag = ref(
+  restored?.estimatedWeightKgPerBag != null ? Number(restored.estimatedWeightKgPerBag) : null
+)
 const provider = ref(restored?.provider || 'CARD')
 const quote = ref(restored?.quote || null)
 const booking = ref(null)
@@ -77,16 +85,60 @@ const stepMeta = computed(() => [
   { key: 'done', label: props.t.book.steps.done }
 ])
 
+function moneyLabel(minor, currency) {
+  if (minor == null) return ''
+  return `${currency || 'USD'} ${(Number(minor) / 100).toLocaleString()}`
+}
+
+function quotePayload(row) {
+  if (!row) return null
+  if (row.payload && typeof row.payload === 'object') return row.payload
+  if (typeof row.payloadJson === 'string' && row.payloadJson.trim()) {
+    try {
+      return JSON.parse(row.payloadJson)
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
 const quoteTotal = computed(() => {
   if (!quote.value?.totalAmountMinor) return ''
-  return `${quote.value.currency} ${(quote.value.totalAmountMinor / 100).toLocaleString()}`
+  return moneyLabel(quote.value.totalAmountMinor, quote.value.currency)
+})
+
+const quoteLines = computed(() => {
+  const row = quote.value
+  if (!row) return null
+  const payload = quotePayload(row) || {}
+  const base = row.baseAmountMinor ?? payload.baseAmountMinor
+  const excess = row.excessAmountMinor ?? payload.excessAmountMinor
+  const total = row.totalAmountMinor ?? payload.totalAmountMinor
+  if (base == null && excess == null) return null
+  const currency = row.currency || payload.currency || 'USD'
+  return {
+    base: base != null ? moneyLabel(base, currency) : '',
+    excess: excess != null ? moneyLabel(excess, currency) : '',
+    total: total != null ? moneyLabel(total, currency) : quoteTotal.value
+  }
 })
 
 const retailPriceLabel = computed(() => {
   const row = props.pricing
   if (!row?.amountMinor) return ''
-  return `${row.currency} ${(row.amountMinor / 100).toLocaleString()}`
+  return moneyLabel(row.amountMinor, row.currency)
 })
+
+function quoteBody() {
+  const bags = Math.max(1, Number(bagCount.value) || 1)
+  const body = { bagCount: bags }
+  const weight = Number(estimatedWeightKgPerBag.value)
+  if (Number.isFinite(weight) && weight > 0) {
+    body.estimatedWeightKgPerBag = weight
+  }
+  return body
+}
 
 function stepIndex(key) {
   return stepOrder.indexOf(key)
@@ -234,6 +286,7 @@ function persistDraft() {
   saveBookingDraft({
     step: step.value,
     bagCount: bagCount.value,
+    estimatedWeightKgPerBag: estimatedWeightKgPerBag.value,
     provider: provider.value,
     quote: quote.value,
     channel,
@@ -242,7 +295,7 @@ function persistDraft() {
 }
 
 watch(
-  [step, bagCount, provider, quote, bookingForm],
+  [step, bagCount, estimatedWeightKgPerBag, provider, quote, bookingForm],
   () => {
     persistDraft()
   },
@@ -250,14 +303,13 @@ watch(
 )
 
 async function refreshQuoteForSignedInUser() {
-  const bags = Math.max(1, Number(bagCount.value) || 1)
   if (!props.signedIn) return false
   busy.value = true
   try {
     quote.value = await api('/api/v1/customer/quotations', {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ bagCount: bags })
+      body: JSON.stringify(quoteBody())
     })
     step.value = 'travel'
     await notify.info(props.t.book.resumeReady, { title: props.t.book.resumeTitle || 'Welcome back' })
@@ -317,6 +369,7 @@ async function createQuote() {
 
   const bags = Math.max(1, Number(bagCount.value) || 1)
   bagCount.value = bags
+  const body = quoteBody()
 
   busy.value = true
   try {
@@ -324,7 +377,7 @@ async function createQuote() {
     quote.value = await api(path, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ bagCount: bags })
+      body: JSON.stringify(body)
     })
     step.value = 'quote'
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -397,12 +450,15 @@ async function createBooking() {
   }
   busy.value = true
   try {
+    const weight = Number(estimatedWeightKgPerBag.value)
     booking.value = await saveBooking({
       quotationId: quote.value.id,
       ...bookingForm.value,
       channel,
       acquisitionSource: acquisitionSource.value || 'direct',
       referralCode: referralCode.value || null,
+      estimatedBagCount: bagCount.value,
+      estimatedWeightKgPerBag: Number.isFinite(weight) && weight > 0 ? weight : null,
       termsAccepted: true,
       personalEffectsDeclared: true
     })
@@ -528,6 +584,21 @@ function resetToBags() {
           </div>
         </div>
 
+        <div class="bag-row">
+          <div>
+            <label>{{ t.book.estimatedWeight }}</label>
+            <p class="muted bag-hint">{{ t.book.estimatedWeightHint }}</p>
+          </div>
+          <input
+            v-model.number="estimatedWeightKgPerBag"
+            class="weight-input"
+            type="number"
+            min="0"
+            step="0.1"
+            :placeholder="t.book.estimatedWeightPlaceholder"
+          />
+        </div>
+
         <div class="book-actions">
           <button
             type="button"
@@ -548,7 +619,21 @@ function resetToBags() {
 
       <div v-if="quote" class="quote-card">
         <p class="quote-eyebrow">{{ t.book.quoteReady }}</p>
-        <p class="quote-total">{{ quoteTotal }}</p>
+        <p class="quote-total">{{ quoteLines?.total || quoteTotal }}</p>
+        <dl v-if="quoteLines" class="quote-meta quote-lines">
+          <div v-if="quoteLines.base">
+            <dt>{{ t.book.quoteBase }}</dt>
+            <dd>{{ quoteLines.base }}</dd>
+          </div>
+          <div v-if="quoteLines.excess">
+            <dt>{{ t.book.quoteExcess }}</dt>
+            <dd>{{ quoteLines.excess }}</dd>
+          </div>
+          <div>
+            <dt>{{ t.book.quoteTotalLine }}</dt>
+            <dd>{{ quoteLines.total }}</dd>
+          </div>
+        </dl>
         <dl class="quote-meta">
           <div>
             <dt>{{ t.book.product }}</dt>
@@ -783,5 +868,16 @@ function resetToBags() {
   display: grid;
   gap: 0.65rem;
   color: inherit;
+}
+.weight-input {
+  width: 7rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--navy, #002050);
+}
+.quote-lines {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 }
 </style>

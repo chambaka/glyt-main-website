@@ -5,6 +5,11 @@ defineProps({
   t: { type: Object, required: true }
 })
 const emit = defineEmits(['navigate'])
+
+function goHash(path) {
+  window.location.hash = path.startsWith('/') ? path : `/${path}`
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -78,6 +83,24 @@ const emit = defineEmits(['navigate'])
         <button class="ghost" type="button" @click="emit('navigate', 'track')">{{ t.hero.ctaTrack }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.hero.ctaGuide }}</button>
       </div>
+
+      <div class="channel-select reveal delay-3">
+        <p class="channel-select-title">{{ t.hero.channels.title }}</p>
+        <div class="channel-options">
+          <button type="button" class="channel-option" @click="goHash('/book')">
+            <strong>{{ t.hero.channels.individual.title }}</strong>
+            <span>{{ t.hero.channels.individual.body }}</span>
+          </button>
+          <button type="button" class="channel-option" @click="emit('navigate', 'partner')">
+            <strong>{{ t.hero.channels.businessPartner.title }}</strong>
+            <span>{{ t.hero.channels.businessPartner.body }}</span>
+          </button>
+          <button type="button" class="channel-option" @click="goHash('/book?channel=walk-in')">
+            <strong>{{ t.hero.channels.walkIn.title }}</strong>
+            <span>{{ t.hero.channels.walkIn.body }}</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -100,3 +123,55 @@ const emit = defineEmits(['navigate'])
     </div>
   </section>
 </template>
+
+<style scoped>
+.channel-select {
+  margin-top: 1.75rem;
+  max-width: 40rem;
+}
+.channel-select-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3d5368;
+}
+.channel-options {
+  display: grid;
+  gap: 0.65rem;
+}
+.channel-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(0, 32, 80, 0.14);
+  border-radius: 12px;
+  background: color-mix(in srgb, #fff 88%, transparent);
+  color: inherit;
+  cursor: pointer;
+  box-shadow: none;
+}
+.channel-option strong {
+  font-size: 1rem;
+  color: var(--navy, #002050);
+}
+.channel-option span {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #3d5368;
+}
+.channel-option:hover {
+  border-color: rgba(0, 168, 232, 0.45);
+  background: #fff;
+}
+@media (min-width: 720px) {
+  .channel-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>

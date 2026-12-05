@@ -23,9 +23,24 @@ const messages = {
     hero: {
       headline: 'You fly to Zanzibar. Bags go by airline.',
       support: 'Leave luggage with GoLyt officers at Kilimanjaro, travel light to Zanzibar, and track every custody update until you collect.',
-      ctaBook: 'Book a service',
+      ctaBook: 'Book Luggage Transfer',
       ctaTrack: 'Track a bag',
-      ctaGuide: 'Traveller guide'
+      ctaGuide: 'Traveller guide',
+      channels: {
+        title: 'How are you booking?',
+        individual: {
+          title: 'Individual',
+          body: 'Book online at the retail rate for your trip.'
+        },
+        businessPartner: {
+          title: 'Business Partner',
+          body: 'Tour operators and hotels — sign in to the partner portal.'
+        },
+        walkIn: {
+          title: 'Walk-in',
+          body: 'Arriving at KIA without a booking? Start the walk-in flow.'
+        }
+      }
     },
     journey: {
       title: 'Two journeys, one arrival',
@@ -233,11 +248,17 @@ const messages = {
       product: 'Product',
       bags: 'Number of bags',
       bagHint: 'Count bags you will leave at KIA for separate airline transfer.',
+      estimatedWeight: 'Estimated weight per bag (kg)',
+      estimatedWeightHint: 'Optional. Used to estimate excess weight above the allowance.',
+      estimatedWeightPlaceholder: 'e.g. 23',
       perBag: 'per bag',
       continueQuote: 'Continue to quote',
       quote: 'Get quote',
       quoteReady: 'Quote ready',
       quoteSummary: 'Quote summary',
+      quoteBase: 'Base',
+      quoteExcess: 'Excess weight',
+      quoteTotalLine: 'Total',
       expires: 'Valid until',
       changeSelection: 'Change bag count',
       continueTravel: 'Continue with this quote',
@@ -353,7 +374,7 @@ const messages = {
       bookingsCount: '{n} bookings',
       noBookings: 'No bookings yet.',
       noBookingsBody: 'When you book and pay for a GoLyt service, your trip details will show up here.',
-      bookCta: 'Book a service',
+      bookCta: 'Book Luggage Transfer',
       bookAnotherCta: 'Book another',
       cancel: 'Cancel booking',
       cancelling: 'Cancelling…',
@@ -423,9 +444,24 @@ const messages = {
     hero: {
       headline: 'Wewe uruke Zanzibar. Mizigo inaenda kwa ndege.',
       support: 'Kabidhi mizigo kwa maafisa wa GoLyt Kilimanjaro, safiri mwepesi Zanzibar, na fuatilia kila sasisho la ulinzi mpaka uichukue.',
-      ctaBook: 'Weka nafasi',
+      ctaBook: 'Book Luggage Transfer',
       ctaTrack: 'Fuatilia mzigo',
-      ctaGuide: 'Mwongozo wa msafiri'
+      ctaGuide: 'Mwongozo wa msafiri',
+      channels: {
+        title: 'Unaweka nafasi vipi?',
+        individual: {
+          title: 'Mtu binafsi',
+          body: 'Weka nafasi mtandaoni kwa bei ya rejareja.'
+        },
+        businessPartner: {
+          title: 'Business Partner',
+          body: 'Waendeshaji utalii na hoteli — ingia kwenye lango la washirika.'
+        },
+        walkIn: {
+          title: 'Walk-in',
+          body: 'Umefika KIA bila uhifadhi? Anza mtiririko wa walk-in.'
+        }
+      }
     },
     journey: {
       title: 'Safari mbili, kufika moja',
@@ -633,11 +669,17 @@ const messages = {
       product: 'Bidhaa',
       bags: 'Idadi ya mizigo',
       bagHint: 'Hesabu mizigo utakayoacha KIA ili ihamishwe tofauti kupitia shirika la ndege.',
+      estimatedWeight: 'Uzito unaokadiriwa kwa mzigo (kg)',
+      estimatedWeightHint: 'Si lazima. Hutumika kukadiria uzito wa ziada juu ya kiwango kinachoruhusiwa.',
+      estimatedWeightPlaceholder: 'mf. 23',
       perBag: 'kwa mzigo',
       continueQuote: 'Endelea kupata nukuu',
       quote: 'Pata nukuu',
       quoteReady: 'Nukuu iko tayari',
       quoteSummary: 'Muhtasari wa nukuu',
+      quoteBase: 'Msingi',
+      quoteExcess: 'Uzito wa ziada',
+      quoteTotalLine: 'Jumla',
       expires: 'Inatumika hadi',
       changeSelection: 'Badilisha idadi ya mizigo',
       continueTravel: 'Endelea na nukuu hii',
@@ -753,7 +795,7 @@ const messages = {
       bookingsCount: 'Uhifadhi {n}',
       noBookings: 'Hakuna uhifadhi bado.',
       noBookingsBody: 'Ukipanga na kulipia huduma ya GoLyt, maelezo ya safari yataonekana hapa.',
-      bookCta: 'Weka nafasi',
+      bookCta: 'Book Luggage Transfer',
       bookAnotherCta: 'Weka nafasi nyingine',
       cancel: 'Ghairi uhifadhi',
       cancelling: 'Inaghairi…',

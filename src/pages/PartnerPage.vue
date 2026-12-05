@@ -16,6 +16,9 @@ const {
   signedIn,
   partner,
   bookings,
+  dashboard,
+  customers,
+  payments,
   register,
   login,
   forgotPassword,
@@ -23,11 +26,14 @@ const {
   logout,
   loadMe,
   loadBookings,
+  loadDashboard,
+  loadCustomers,
+  loadPayments,
   createBooking
 } = usePartnerSession()
 
 const mode = ref('login')
-const panel = ref('bookings')
+const panel = ref('dashboard')
 const busy = ref(false)
 const showPassword = ref(false)
 const showForgot = ref(false)
@@ -38,6 +44,7 @@ const resetCode = ref('')
 const resetPasswordValue = ref('')
 const showResetPassword = ref(false)
 const payment = ref(null)
+const trackCode = ref('')
 
 const authForm = ref({
   legalName: '',
@@ -68,6 +75,7 @@ const bookingForm = ref({
   travellerNationality: DEFAULT_NATIONALITY,
   travellerPassportNumber: '',
   bagCount: 1,
+  estimatedWeightKgPerBag: null,
   internationalArrivalFlight: '',
   kiaArrivalDate: '',
   zanzibarTravelDate: '',
@@ -79,20 +87,57 @@ const bookingForm = ref({
   notes: '',
   countryOfResidence: '',
   termsAccepted: false,
-  personalEffectsDeclared: false
+  personalEffectsDeclared: false,
+  packageMode: 'INCLUDED',
+  guestFacingAmountMinor: null
 })
 
 const wholesaleHint = computed(() => {
   const rate = partner.value?.wholesaleRateMinor
-  if (rate == null) return 'Wholesale rate pending assignment.'
+  if (rate == null) return 'Business Partner rate pending assignment.'
   const currency = partner.value?.currency || 'USD'
-  return `${currency} ${(Number(rate) / 100).toFixed(2)} per bag`
+  return `Business Partner rate: ${currency} ${(Number(rate) / 100).toFixed(2)} per bag`
+})
+
+const partnerTitle = computed(
+  () => partner.value?.displayName || partner.value?.legalName || 'Partner portal'
+)
+
+const headerStyle = computed(() => {
+  const color = partner.value?.brandPrimary
+  if (!color) return undefined
+  return { borderTopColor: color, borderTopWidth: '4px', borderTopStyle: 'solid' }
+})
+
+const navItems = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'bookings', label: 'Bookings' },
+  { id: 'create', label: 'Create' },
+  { id: 'customers', label: 'Customers' },
+  { id: 'tracking', label: 'Tracking' },
+  { id: 'revenue', label: 'Revenue' },
+  { id: 'settings', label: 'Settings' }
+]
+
+async function refreshPanel(name) {
+  if (!signedIn.value) return
+  if (name === 'dashboard') await loadDashboard()
+  if (name === 'bookings') await loadBookings()
+  if (name === 'customers') await loadCustomers()
+  if (name === 'revenue') await loadPayments()
+}
+
+watch(panel, (name) => {
+  refreshPanel(name)
 })
 
 onMounted(async () => {
   if (signedIn.value) {
     await loadMe()
-    if (signedIn.value) await loadBookings()
+    if (signedIn.value) {
+      await refreshPanel(panel.value)
+      if (panel.value !== 'bookings') await loadBookings()
+    }
   }
 })
 
@@ -108,7 +153,8 @@ async function submitAuth() {
       )
     } else {
       await login(authForm.value.email, authForm.value.password)
-      panel.value = 'bookings'
+      panel.value = 'dashboard'
+      await loadDashboard()
       await notify.success('Signed in to the partner portal.')
     }
   } catch (err) {
@@ -177,6 +223,11 @@ async function applyReset() {
   }
 }
 
+function money(amountMinor, currency = 'USD') {
+  if (amountMinor == null) return '—'
+  return `${currency} ${(Number(amountMinor) / 100).toFixed(2)}`
+}
+
 async function submitBooking() {
   payment.value = null
   if (!bookingForm.value.termsAccepted || !bookingForm.value.personalEffectsDeclared) {
@@ -185,9 +236,17 @@ async function submitBooking() {
   }
   busy.value = true
   try {
+    const weight = Number(bookingForm.value.estimatedWeightKgPerBag)
+    const guestFacingRaw = bookingForm.value.guestFacingAmountMinor
+    const guestFacing =
+      guestFacingRaw === '' || guestFacingRaw == null ? null : Number(guestFacingRaw)
     const booking = await createBooking({
       ...bookingForm.value,
-      estimatedBagCount: bookingForm.value.bagCount
+      estimatedBagCount: bookingForm.value.bagCount,
+      estimatedWeightKgPerBag: Number.isFinite(weight) && weight > 0 ? weight : null,
+      guestFacingAmountMinor: Number.isFinite(guestFacing) ? guestFacing : null,
+      guestFacingCurrency:
+        Number.isFinite(guestFacing) ? partner.value?.currency || 'USD' : null
     })
     payment.value = await api('/api/v1/payments/initiate', {
       method: 'POST',
@@ -210,6 +269,7 @@ async function submitBooking() {
     }
     panel.value = 'bookings'
     await loadBookings()
+    await loadDashboard()
     await notify.success(
       `Payment ${payment.value?.status || 'started'} · ${payment.value?.currency || ''} ${payment.value?.amountMinor != null ? (payment.value.amountMinor / 100).toFixed(2) : ''}`.trim(),
       { title: 'Booking created' }
@@ -221,18 +281,23 @@ async function submitBooking() {
   }
 }
 
+function openTracking() {
+  const code = trackCode.value.trim()
+  window.location.hash = code ? `#/track/${encodeURIComponent(code)}` : '#/track'
+}
+
 function signOut() {
   logout()
   mode.value = 'login'
-  panel.value = 'bookings'
+  panel.value = 'dashboard'
   payment.value = null
 }
 </script>
 
 <template>
   <section class="section partner-page page-enter">
-    <h2>Partner portal</h2>
-    <p class="muted">Wholesale bookings for tour operators and hotels. Travellers referred with your code book retail on the public flow.</p>
+    <h2>Business Partner portal</h2>
+    <p class="muted">Business Partner bookings for tour operators and hotels. Travellers referred with your code book retail on the public flow.</p>
 
     <div v-if="!signedIn" class="partner-auth cardish">
       <div class="partner-tabs" role="tablist">
@@ -343,23 +408,52 @@ function signOut() {
       <p class="muted tiny">Demo: partner@golyt.co.tz / Golyt#2026</p>
     </div>
 
-    <div v-else class="partner-dash">
+    <div v-else class="partner-dash" :style="headerStyle">
       <div class="partner-summary">
         <div>
-          <strong>{{ partner?.legalName }}</strong>
+          <strong>{{ partnerTitle }}</strong>
           <p class="muted">{{ partner?.email }} · referral <code>{{ partner?.referralCode }}</code></p>
           <p class="muted">{{ wholesaleHint }}</p>
         </div>
         <div class="partner-actions">
-          <button type="button" :class="{ ghost: panel !== 'bookings' }" @click="panel = 'bookings'">Bookings</button>
-          <button type="button" :class="{ ghost: panel !== 'create' }" @click="panel = 'create'">New booking</button>
+          <button
+            v-for="item in navItems"
+            :key="item.id"
+            type="button"
+            :class="{ ghost: panel !== item.id }"
+            @click="panel = item.id"
+          >
+            {{ item.label }}
+          </button>
           <button class="ghost" type="button" @click="signOut">Sign out</button>
         </div>
       </div>
 
       <p v-if="payment" class="muted">Payment {{ payment.status }} · {{ payment.currency }} {{ (payment.amountMinor / 100).toFixed(2) }}</p>
 
-      <div v-if="panel === 'bookings'" class="cardish">
+      <div v-if="panel === 'dashboard'" class="cardish">
+        <h3>Dashboard</h3>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="muted tiny">Bookings</span>
+            <strong>{{ dashboard?.bookingCount ?? '—' }}</strong>
+          </div>
+          <div class="kpi">
+            <span class="muted tiny">Paid bookings</span>
+            <strong>{{ dashboard?.paidBookingCount ?? '—' }}</strong>
+          </div>
+          <div class="kpi">
+            <span class="muted tiny">Bag estimate</span>
+            <strong>{{ dashboard?.bagEstimate ?? '—' }}</strong>
+          </div>
+          <div class="kpi">
+            <span class="muted tiny">Total paid</span>
+            <strong>{{ money(dashboard?.totalPaidMinor, partner?.currency || 'USD') }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div v-else-if="panel === 'bookings'" class="cardish">
         <h3>Your bookings</h3>
         <p v-if="!bookings.length" class="muted">No partner bookings yet.</p>
         <ul v-else class="partner-booking-list">
@@ -372,7 +466,65 @@ function signOut() {
         </ul>
       </div>
 
-      <form v-else class="travel-form cardish" @submit.prevent="submitBooking">
+      <div v-else-if="panel === 'customers'" class="cardish">
+        <h3>Customers</h3>
+        <p v-if="!customers.length" class="muted">No travellers on partner bookings yet.</p>
+        <ul v-else class="partner-booking-list">
+          <li v-for="row in customers" :key="row.id">
+            <strong>{{ row.name }}</strong>
+            <span>{{ row.email }}</span>
+            <span>{{ row.phone }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div v-else-if="panel === 'tracking'" class="cardish">
+        <h3>Tracking</h3>
+        <p class="muted">Open public bag tracking for a guest (bag code optional).</p>
+        <label>Bag code</label>
+        <input v-model="trackCode" placeholder="Optional bag code" />
+        <div class="auth-actions-row">
+          <button type="button" @click="openTracking">Open tracking</button>
+          <a class="forgot-link" href="#/track">Go to #/track</a>
+        </div>
+      </div>
+
+      <div v-else-if="panel === 'revenue'" class="cardish">
+        <h3>Revenue</h3>
+        <p v-if="!payments.length" class="muted">No payments recorded yet.</p>
+        <ul v-else class="partner-booking-list">
+          <li v-for="row in payments" :key="row.id">
+            <strong>{{ row.bookingNumber || `#${row.id}` }}</strong>
+            <span>{{ row.status }}</span>
+            <span>{{ money(row.amountMinor, row.currency) }}</span>
+            <span>{{ row.paidAt || row.createdAt }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div v-else-if="panel === 'settings'" class="cardish">
+        <h3>Settings</h3>
+        <dl class="settings-grid">
+          <div>
+            <dt class="muted tiny">Display name</dt>
+            <dd>{{ partner?.displayName || partner?.legalName || '—' }}</dd>
+          </div>
+          <div>
+            <dt class="muted tiny">Email</dt>
+            <dd>{{ partner?.email || '—' }}</dd>
+          </div>
+          <div>
+            <dt class="muted tiny">Referral code</dt>
+            <dd><code>{{ partner?.referralCode || '—' }}</code></dd>
+          </div>
+          <div>
+            <dt class="muted tiny">Wholesale rate</dt>
+            <dd>{{ money(partner?.wholesaleRateMinor, partner?.currency || 'USD') }} per bag</dd>
+          </div>
+        </dl>
+      </div>
+
+      <form v-else-if="panel === 'create'" class="travel-form cardish" @submit.prevent="submitBooking">
         <h3>Book for a traveller</h3>
         <label>Traveller full name</label>
         <input v-model="bookingForm.travellerFullName" required />
@@ -389,6 +541,28 @@ function signOut() {
 
         <label>Bags</label>
         <input v-model.number="bookingForm.bagCount" type="number" min="1" required />
+        <label>Estimated weight per bag (kg)</label>
+        <input
+          v-model.number="bookingForm.estimatedWeightKgPerBag"
+          type="number"
+          min="0"
+          step="0.1"
+          placeholder="e.g. 23"
+        />
+
+        <label>Package mode</label>
+        <select v-model="bookingForm.packageMode">
+          <option value="INCLUDED">Included in package</option>
+          <option value="OPTIONAL_UPGRADE">Optional upgrade</option>
+        </select>
+        <label>Guest-facing amount (minor units, optional)</label>
+        <input
+          v-model.number="bookingForm.guestFacingAmountMinor"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="e.g. 9900"
+        />
 
         <label>International arrival flight</label>
         <input v-model="bookingForm.internationalArrivalFlight" required />
@@ -412,7 +586,7 @@ function signOut() {
           Personal effects only
         </label>
 
-        <button type="submit" :disabled="busy">Create &amp; pay wholesale</button>
+        <button type="submit" :disabled="busy">Create &amp; pay Business Partner rate</button>
       </form>
     </div>
   </section>
@@ -463,6 +637,30 @@ function signOut() {
   gap: 0.35rem 0.75rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+.kpi {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 10px;
+}
+.kpi strong {
+  font-size: 1.35rem;
+}
+.settings-grid {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.75rem 0 0;
+}
+.settings-grid dd {
+  margin: 0.15rem 0 0;
 }
 .pwd-row {
   display: flex;
