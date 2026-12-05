@@ -59,7 +59,7 @@ const messages = {
       title: 'How it works',
       lead: 'Book, leave bags at KIA, fly to Zanzibar yourself, track custody updates, then collect when ready.',
       steps: [
-        { title: 'Book', body: 'Choose a service and share your KIA arrival and Zanzibar onward flight.' },
+        { title: 'Book', body: 'Enter bag count (and optional estimated weight), then share your KIA arrival and Zanzibar onward flight.' },
         { title: 'Leave bags at KIA', body: 'Officers label, photograph, and seal bags into GoLyt custody at Kilimanjaro intake.' },
         { title: 'You fly; track bags', body: 'You take the passenger flight to Zanzibar. Bags transfer separately via the airline while bag tracking shows sealed custody events.' },
         { title: 'Collect in Zanzibar', body: 'When tracking shows ready, collect with ID at the Zanzibar pickup desk.' }
@@ -82,7 +82,7 @@ const messages = {
         { id: 'guide-tips', n: '05', label: 'Tips' }
       ],
       flow: [
-        { title: 'Quote', body: 'Service + bags' },
+        { title: 'Quote', body: 'Bags + optional kg' },
         { title: 'Travel', body: 'Flights + hotel' },
         { title: 'Pay', body: 'Card (CRDB) / mobile money' },
         { title: 'KIA', body: 'Hand over bags' },
@@ -93,15 +93,16 @@ const messages = {
         {
           id: 'guide-need',
           title: 'What you need',
-          lead: 'Have these ready before you open Book.',
+          lead: 'Have these ready before you open Book Luggage Transfer.',
           bullets: [
             'Email and mobile number',
             'Passport details for your account',
             'International arrival flight into KIA',
             'Zanzibar hotel name (required for delivery)',
+            'Bag count and approximate total weight (excess above 20 kg is charged per kg)',
             'Card (CRDB online) or mobile money to pay online'
           ],
-          note: 'The amount you pay online is the GoLyt service fee. Airline cargo paperwork is handled by GoLyt Finance — you do not upload those documents.'
+          note: 'The amount you pay online is the GoLyt service fee (retail rate + any excess). Airline cargo paperwork is handled by GoLyt Finance — you do not upload those documents. Business Partners book via the partner portal; walk-ins use the KIA desk.'
         },
         {
           id: 'guide-book',
@@ -109,13 +110,13 @@ const messages = {
           lead: 'Bags are accepted at KIA only after payment succeeds.',
           steps: [
             'Register or sign in on Account.',
-            'Open Book, choose the transfer service and bag count, then get a quote (valid 48 hours).',
+            'Open Book Luggage Transfer, enter bag count and optional estimated weight, then get a quote (valid 48 hours). Excess above 20 kg uses the published per-kg rate.',
             'Enter travel details and your Zanzibar hotel.',
             'Confirm the booking — status stays awaiting payment until you pay.',
             'Pay by card (CRDB online) or mobile money. When payment succeeds, the booking opens for officers.',
             'Save your booking number and any confirmation email.'
           ],
-          note: 'Unpaid bookings cannot have bags registered. Finish Pay from Book or later from Account.'
+          note: 'Unpaid bookings cannot have bags registered. Finish Pay from Book or later from Account. Extra bags or overweight at KIA may create an intake top-up before officers can receive bags.'
         },
         {
           id: 'guide-kia',
@@ -480,7 +481,7 @@ const messages = {
       title: 'Jinsi inavyofanya kazi',
       lead: 'Weka nafasi, kabidhi mizigo KIA, ruka Zanzibar mwenyewe, fuatilia sasisho za ulinzi, kisha chukua mizigo ikishakuwa tayari.',
       steps: [
-        { title: 'Weka nafasi', body: 'Chagua huduma na toa maelezo ya kuwasili KIA na ndege yako ya Zanzibar.' },
+        { title: 'Weka nafasi', body: 'Weka idadi ya mizigo (na uzito unaokadiriwa ikiwa unajua), kisha toa maelezo ya kuwasili KIA na ndege yako ya Zanzibar.' },
         { title: 'Kabidhi mizigo KIA', body: 'Maafisa huweka lebo, picha, na mihuri — mizigo inaingia ulinzi wa GoLyt Kilimanjaro.' },
         { title: 'Wewe uruke; fuatilia mizigo', body: 'Unachukua ndege ya abiria kwenda Zanzibar. Mizigo inahamishwa tofauti kupitia shirika la ndege huku ufuatiliaji ukionyesha matukio ya ulinzi.' },
         { title: 'Chukua Zanzibar', body: 'Ufuatiliaji ukionyesha tayari, chukua kwa kitambulisho kwenye dawati la Zanzibar.' }
@@ -503,7 +504,7 @@ const messages = {
         { id: 'guide-tips', n: '05', label: 'Vidokezo' }
       ],
       flow: [
-        { title: 'Nukuu', body: 'Huduma + mizigo' },
+        { title: 'Nukuu', body: 'Mizigo + kg hiari' },
         { title: 'Safari', body: 'Ndege + hoteli' },
         { title: 'Lipa', body: 'Kadi (CRDB) / pesa za simu' },
         { title: 'KIA', body: 'Kabidhi mizigo' },
@@ -514,15 +515,16 @@ const messages = {
         {
           id: 'guide-need',
           title: 'Unachohitaji',
-          lead: 'Jiandae kabla ya kufungua Weka nafasi.',
+          lead: 'Jiandae kabla ya kufungua Book Luggage Transfer.',
           bullets: [
             'Barua pepe na namba ya simu',
             'Maelezo ya pasipoti kwa akaunti yako',
             'Ndege ya kimataifa inayowasili KIA',
             'Jina la hoteli Zanzibar (inahitajika kwa uwasilishaji)',
+            'Idadi ya mizigo na uzito wa jumla unaokadiriwa (uzito zaidi ya kg 20 hulipishwa kwa kila kilo)',
             'Kadi (CRDB mtandaoni) au pesa za simu kulipa mtandaoni'
           ],
-          note: 'Kiasi unacholipa mtandaoni ni ada ya huduma ya GoLyt. Nyaraka za shehena ya ndege zinashughulikiwa na Fedha ya GoLyt — huwezi kupakia hati hizo.'
+          note: 'Kiasi unacholipa mtandaoni ni ada ya huduma ya GoLyt (bei ya rejareja + ziada yoyote). Nyaraka za shehena ya ndege zinashughulikiwa na Fedha ya GoLyt — huwezi kupakia hati hizo. Washirika wa biashara hutumia portal ya washirika; walk-in hutumia dawati la KIA.'
         },
         {
           id: 'guide-book',
@@ -530,13 +532,13 @@ const messages = {
           lead: 'Mizigo inapokelewa KIA tu baada ya malipo kufanikiwa.',
           steps: [
             'Jisajili au ingia Akaunti.',
-            'Fungua Weka nafasi, chagua huduma na idadi ya mizigo, kisha pata nukuu (inaisha baada ya saa 48).',
+            'Fungua Book Luggage Transfer, weka idadi ya mizigo na uzito unaokadiriwa (hiari), kisha pata nukuu (inaisha baada ya saa 48). Uzito zaidi ya kg 20 hutumia bei ya ziada kwa kilo.',
             'Weka maelezo ya safari na hoteli yako Zanzibar.',
             'Thibitisha uhifadhi — hali inabaki kusubiri malipo hadi ulipe.',
             'Lipa kwa kadi (CRDB mtandaoni) au pesa za simu. Malipo yakifaulu, uhifadhi hufunguliwa kwa maafisa.',
             'Hifadhi namba ya uhifadhi na barua pepe ya uthibitisho.'
           ],
-          note: 'Uhifadhi usiolipwa hauwezi kupokea mizigo. Maliza Lipa kutoka Weka nafasi au baadaye kutoka Akaunti.'
+          note: 'Uhifadhi usiolipwa hauwezi kupokea mizigo. Maliza Lipa kutoka Weka nafasi au baadaye kutoka Akaunti. Mizigo ya ziada au uzito mkubwa KIA inaweza kuunda malipo ya nyongeza kabla ya mapokezi.'
         },
         {
           id: 'guide-kia',

@@ -1,6 +1,8 @@
 # GoLyt Website User Guide
 
-Combined traveller + partner portal walkthrough for the public GoLyt website.
+Combined traveller + partner portal walkthrough for the public GoLyt website (BRD V3).
+
+Covers Book Luggage Transfer (retail + optional excess kg), Individual / Business Partner / Walk-in channels, and the partner portal dashboard at the Business Partner rate (default USD 75.65).
 
 ## Deliverables
 

@@ -108,7 +108,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <div class="site-dialog-actions">
           <button
             v-if="dialogState.mode === 'confirm'"
-            class="ghost"
+            class="site-dialog-btn secondary"
             type="button"
             @click="closeDialog(false)"
           >
@@ -116,7 +116,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           </button>
           <button
             type="button"
-            :class="{ danger: dialogState.tone === 'danger' || dialogState.tone === 'error' }"
+            class="site-dialog-btn"
+            :class="{
+              danger: dialogState.tone === 'danger' || dialogState.tone === 'error',
+              primary: dialogState.tone !== 'danger' && dialogState.tone !== 'error'
+            }"
             @click="closeDialog(true)"
           >
             {{ dialogState.confirmLabel }}
