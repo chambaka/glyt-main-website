@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { api } from '../api'
 import { formatDateTime } from '../format'
 import { notify } from '../dialog'
@@ -7,11 +7,26 @@ import { notify } from '../dialog'
 const props = defineProps({
   t: { type: Object, required: true }
 })
+const emit = defineEmits(['navigate'])
 
 const trackCode = ref('')
 const trackToken = ref('')
 const result = ref(null)
 const loading = ref(false)
+
+function readHashQuery() {
+  const raw = (window.location.hash || '').replace(/^#\/?/, '')
+  const query = raw.includes('?') ? raw.slice(raw.indexOf('?') + 1) : ''
+  return new URLSearchParams(query)
+}
+
+onMounted(() => {
+  const q = readHashQuery()
+  const code = (q.get('code') || '').trim()
+  const token = (q.get('token') || '').trim()
+  if (code) trackCode.value = code
+  if (token) trackToken.value = token
+})
 
 async function loadTrack() {
   result.value = null
@@ -47,7 +62,7 @@ function openPrintable() {
 
     <form class="panel" @submit.prevent="loadTrack">
       <label>{{ t.track.code }}</label>
-      <input v-model="trackCode" placeholder="BG-000001" required />
+      <input v-model="trackCode" placeholder="BG-000123" required />
       <label>{{ t.track.token }}</label>
       <input v-model="trackToken" required />
       <div class="actions solid">
@@ -56,6 +71,12 @@ function openPrintable() {
       </div>
     </form>
 
+    <ol v-if="t.track.milestones?.length" class="milestone-legend panel">
+      <li v-for="(label, index) in t.track.milestones" :key="label">
+        <span class="milestone-n">{{ index + 1 }}</span>
+        {{ label }}
+      </li>
+    </ol>
 
     <div v-if="result" class="panel accent">
       <h3>{{ result.bagCode }}</h3>
@@ -76,5 +97,68 @@ function openPrintable() {
       <p class="muted">{{ result.pickup?.hours }}</p>
       <p v-if="result.pickup?.phone"><a :href="`tel:${result.pickup.phone}`">{{ result.pickup.phone }}</a></p>
     </div>
+
+    <div class="track-extras">
+      <div class="panel stub">
+        <h3>{{ t.track.itineraryTitle }}</h3>
+        <p class="muted">{{ t.track.itineraryBody }}</p>
+        <p>{{ t.track.itineraryStub }}</p>
+      </div>
+      <div class="panel stub">
+        <h3>{{ t.track.notificationsTitle }}</h3>
+        <p class="muted">{{ t.track.notificationsBody }}</p>
+        <p>{{ t.track.notificationsStub }}</p>
+      </div>
+    </div>
+
+    <p class="track-support">
+      <button type="button" class="ghost" @click="emit('navigate', 'support')">
+        {{ t.track.supportCta }}
+      </button>
+    </p>
   </section>
 </template>
+
+<style scoped>
+.milestone-legend {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.milestone-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy, #062b4f);
+}
+.milestone-n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(0, 165, 232, 0.16);
+  color: var(--navy, #062b4f);
+  font-size: 0.75rem;
+}
+.track-extras {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 720px) {
+  .track-extras {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.stub {
+  background: color-mix(in srgb, var(--mist, #e8f4fa) 55%, #fff);
+}
+.track-support {
+  margin-top: 1.25rem;
+}
+</style>

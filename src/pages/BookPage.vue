@@ -57,7 +57,13 @@ const acquisitionSource = ref((hashQuery.get('utm_source') || 'direct').trim() |
 const referralCode = ref((hashQuery.get('ref') || '').trim())
 const termsAccepted = ref(false)
 const personalEffectsDeclared = ref(false)
-const step = ref(restored?.step === 'service' || restored?.step === 'bags' ? 'bags' : (restored?.step || 'bags'))
+function initialStep() {
+  const raw = restored?.step === 'service' ? 'bags' : (restored?.step || 'bags')
+  // Legacy drafts had quote before travel; new flow is Journey → Guest → Baggage → Payment.
+  if (raw === 'quote' && !restored?.bookingForm?.zanzibarHotel) return 'travel'
+  return raw
+}
+const step = ref(initialStep())
 const bagCount = ref(restored?.bagCount || 1)
 const estimatedWeightKgPerBag = ref(
   restored?.estimatedWeightKgPerBag != null ? Number(restored.estimatedWeightKgPerBag) : null
@@ -75,12 +81,12 @@ const hotels = ref([])
 const tourOperators = ref([])
 const ADD = '__add__'
 
-const stepOrder = ['bags', 'quote', 'travel', 'confirm', 'done']
+const stepOrder = ['bags', 'travel', 'quote', 'confirm', 'done']
 
 const stepMeta = computed(() => [
   { key: 'bags', label: props.t.book.steps.bags },
-  { key: 'quote', label: props.t.book.steps.quote },
   { key: 'travel', label: props.t.book.steps.travel },
+  { key: 'quote', label: props.t.book.steps.quote },
   { key: 'confirm', label: props.t.book.steps.confirm },
   { key: 'done', label: props.t.book.steps.done }
 ])
@@ -379,7 +385,7 @@ async function createQuote() {
       headers: authHeaders(),
       body: JSON.stringify(body)
     })
-    step.value = 'quote'
+    step.value = 'travel'
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err) {
     await notify.error(err.message || props.t.common.error)
@@ -388,13 +394,35 @@ async function createQuote() {
   }
 }
 
-async function goTravel() {
+async function goBaggageReview() {
   if (!quote.value?.id) {
     await notify.warn(props.t.common.needQuote)
     return
   }
-  step.value = 'travel'
+  const stayError = validateStayDates()
+  if (stayError) {
+    await notify.warn(stayError)
+    return
+  }
+  if (!bookingForm.value.zanzibarHotel?.trim()) {
+    await notify.warn(props.t.book.hotelRequired)
+    return
+  }
+  if (!props.signedIn) {
+    step.value = 'travel'
+    return
+  }
+  if (!termsAccepted.value) {
+    await notify.warn(props.t.book.termsRequired)
+    return
+  }
+  if (!personalEffectsDeclared.value) {
+    await notify.warn(props.t.book.personalEffectsRequired)
+    return
+  }
+  step.value = 'quote'
   persistDraft()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function parseIsoDate(value) {
@@ -518,9 +546,9 @@ async function initiatePayment() {
 }
 
 function goBack() {
-  if (step.value === 'quote') step.value = 'bags'
-  else if (step.value === 'travel') step.value = 'quote'
-  else if (step.value === 'confirm') step.value = 'travel'
+  if (step.value === 'travel') step.value = 'bags'
+  else if (step.value === 'quote') step.value = 'travel'
+  else if (step.value === 'confirm') step.value = 'quote'
 }
 
 function resetToBags() {
@@ -555,6 +583,7 @@ function resetToBags() {
 
     <!-- Step 1: Bags -->
     <div v-if="step === 'bags'" class="book-panel">
+      <p v-if="t.book.corridor" class="corridor-chip">{{ t.book.corridor }}</p>
       <h3>{{ t.book.stepBagsTitle }}</h3>
       <p class="muted">{{ t.book.stepBagsLead }}</p>
 
@@ -652,7 +681,7 @@ function resetToBags() {
 
       <div class="book-actions split-actions">
         <button type="button" class="auth-submit secondary" @click="resetToBags">{{ t.book.changeSelection }}</button>
-        <button type="button" class="auth-submit" @click="goTravel">{{ t.book.continueTravel }}</button>
+        <button type="button" class="auth-submit" :disabled="busy" @click="createBooking">{{ busy ? t.book.creating : t.book.continueTravel }}</button>
       </div>
     </div>
 
@@ -676,7 +705,7 @@ function resetToBags() {
         <button type="button" class="auth-submit" @click="goSignIn">{{ t.book.signInCta }}</button>
       </div>
 
-      <form v-else class="travel-form" @submit.prevent="createBooking">
+      <form v-else class="travel-form" @submit.prevent="goBaggageReview">
         <fieldset class="travel-group">
           <legend>{{ t.book.arrivalGroup }}</legend>
           <label>{{ t.book.flight }}</label>
@@ -873,11 +902,24 @@ function resetToBags() {
   width: 7rem;
   text-align: right;
   font-weight: 700;
-  color: var(--navy, #002050);
+  color: var(--navy, #062b4f);
 }
 .quote-lines {
   margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.corridor-chip {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(0, 165, 232, 0.12);
+  color: var(--navy, #062b4f);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 </style>

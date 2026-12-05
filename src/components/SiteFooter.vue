@@ -4,9 +4,8 @@ defineProps({
 })
 const emit = defineEmits(['navigate'])
 
-const explore = ['how', 'guide', 'services', 'pricing']
-const travel = ['book', 'track', 'account', 'partner', 'support']
-const company = ['about', 'contact', 'faq', 'terms', 'privacy']
+const discover = ['how', 'guide', 'services', 'pricing', 'about', 'book']
+const support = ['track', 'account', 'partner', 'support', 'faq', 'contact']
 </script>
 
 <template>
@@ -29,10 +28,10 @@ const company = ['about', 'contact', 'faq', 'terms', 'privacy']
 
       <div class="footer-cols">
         <div class="footer-col">
-          <h3>{{ t.footer.explore }}</h3>
+          <h3>{{ t.footer.discover || t.footer.explore }}</h3>
           <div class="footer-links">
             <button
-              v-for="key in explore"
+              v-for="key in discover"
               :key="key"
               type="button"
               @click="emit('navigate', key)"
@@ -43,24 +42,10 @@ const company = ['about', 'contact', 'faq', 'terms', 'privacy']
         </div>
 
         <div class="footer-col">
-          <h3>{{ t.footer.travel }}</h3>
+          <h3>{{ t.footer.support || t.footer.travel }}</h3>
           <div class="footer-links">
             <button
-              v-for="key in travel"
-              :key="key"
-              type="button"
-              @click="emit('navigate', key)"
-            >
-              {{ t.nav[key] }}
-            </button>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h3>{{ t.footer.company }}</h3>
-          <div class="footer-links">
-            <button
-              v-for="key in company"
+              v-for="key in support"
               :key="key"
               type="button"
               @click="emit('navigate', key)"

@@ -10,7 +10,7 @@ const messages = {
       pricing: 'Pricing',
       about: 'About',
       contact: 'Contact',
-      faq: 'FAQs',
+      faq: 'Safety & FAQs',
       book: 'Book',
       track: 'Track',
       account: 'Account',
@@ -19,13 +19,21 @@ const messages = {
       terms: 'Terms',
       privacy: 'Privacy'
     },
-    lang: 'SW',
+    lang: 'DE',
     hero: {
-      headline: 'You fly to Zanzibar. Bags go by airline.',
-      support: 'Leave luggage with GoLyt officers at Kilimanjaro, travel light to Zanzibar, and track every custody update until you collect.',
-      ctaBook: 'Book Luggage Transfer',
-      ctaTrack: 'Track a bag',
+      headline: 'Enjoy the journey. We\'ll handle the luggage.',
+      support: 'From safari mornings to Zanzibar beaches — leave bags at Kilimanjaro (JRO), travel light, and follow every custody update until hotel delivery.',
+      ctaBook: 'Book Your Transfer',
+      ctaTrack: 'Track My Bag',
       ctaGuide: 'Traveller guide',
+      priceLine: 'From $89 per bag · Up to 20 kg',
+      trust: {
+        secure: 'Secure handling',
+        tracking: 'Verified tracking',
+        hotel: 'Hotel delivery'
+      },
+      trackPlaceholder: 'e.g. BG-000123',
+      trackCta: 'Track My Bag',
       channels: {
         title: 'How are you booking?',
         individual: {
@@ -43,26 +51,26 @@ const messages = {
       }
     },
     journey: {
-      title: 'Two journeys, one arrival',
-      lead: 'The corridor is clear: you take the passenger flight from KIA to Zanzibar; GoLyt moves your bags separately through the airline — and bag tracking shows each custody step on a private link.',
-      vs: 'and',
-      youKicker: 'Passenger',
-      youTitle: 'You travel',
-      youBody: 'Fly from Kilimanjaro International Airport (KIA) to Zanzibar yourself — free of the bags in GoLyt custody.',
-      youPath: 'KIA → your Zanzibar flight → hotel',
-      bagsKicker: 'Luggage',
-      bagsTitle: 'Bags transfer separately',
-      bagsBody: 'Officers seal your luggage and hand it to the airline. Follow bag tracking status from intake to Zanzibar storage until you collect.',
-      bagsPath: 'KIA intake → airline handover → ZNZ storage → desk'
+      title: 'One trip. Two destinations.',
+      lead: 'Explore the northern circuit, then unwind on the islands — while GoLyt moves your bags JRO → ZNZ hotel under sealed custody.',
+      vs: 'then',
+      youKicker: 'Safari',
+      youTitle: 'Explore the safari',
+      youBody: 'Travel light through the parks. Hand bags to GoLyt at Kilimanjaro (JRO) before your Zanzibar flight.',
+      youPath: 'Safari → JRO intake → your Zanzibar flight',
+      bagsKicker: 'Zanzibar',
+      bagsTitle: 'Unwind in Zanzibar',
+      bagsBody: 'Bags transfer separately via the airline and arrive at your hotel — so beach days start unburdened.',
+      bagsPath: 'JRO → airline → ZNZ → hotel delivery'
     },
     how: {
       title: 'How it works',
-      lead: 'Book, leave bags at KIA, fly to Zanzibar yourself, track custody updates, then collect when ready.',
+      lead: 'Book online, leave bags at JRO, fly light to Zanzibar, track custody, then receive delivery at your hotel.',
       steps: [
-        { title: 'Book', body: 'Enter bag count (and optional estimated weight), then share your KIA arrival and Zanzibar onward flight.' },
-        { title: 'Leave bags at KIA', body: 'Officers label, photograph, and seal bags into GoLyt custody at Kilimanjaro intake.' },
-        { title: 'You fly; track bags', body: 'You take the passenger flight to Zanzibar. Bags transfer separately via the airline while bag tracking shows sealed custody events.' },
-        { title: 'Collect in Zanzibar', body: 'When tracking shows ready, collect with ID at the Zanzibar pickup desk.' }
+        { title: 'Book & pay', body: 'Choose bags, get a clear quote, share your JRO arrival and Zanzibar hotel, then pay online.' },
+        { title: 'Leave bags at JRO', body: 'Officers label, photograph, and seal bags into GoLyt custody at Kilimanjaro (JRO).' },
+        { title: 'You fly; we transfer', body: 'You take the passenger flight to Zanzibar. Bags move separately via the airline with verified tracking.' },
+        { title: 'Hotel delivery', body: 'When tracking shows ready, bags are delivered to the hotel on your booking.' }
       ],
       guideCta: 'Read the full traveller guide'
     },
@@ -102,7 +110,7 @@ const messages = {
             'Bag count and approximate total weight (excess above 20 kg is charged per kg)',
             'Card (CRDB online) or mobile money to pay online'
           ],
-          note: 'The amount you pay online is the GoLyt service fee (retail rate + any excess). Airline cargo paperwork is handled by GoLyt Finance — you do not upload those documents. Business Partners book via the partner portal; walk-ins use the KIA desk.'
+          note: 'The amount you pay online is the GoLyt service fee (retail rate + any excess). Airline transfer paperwork is handled by GoLyt Finance — you do not upload those documents. Business Partners book via the partner portal; walk-ins use the JRO desk.'
         },
         {
           id: 'guide-book',
@@ -158,22 +166,37 @@ const messages = {
       empty: 'Product details will appear when the API is reachable.',
       loading: 'Loading product…'
     },
+    homePricing: {
+      title: 'Simple pricing',
+      amount: '$89',
+      per: 'Per bag',
+      allowance: 'Up to 20 kg included',
+      excess: 'Excess $4 / kg',
+      cta: 'Book Your Transfer'
+    },
+    homeTrack: {
+      title: 'Track your bag',
+      lead: 'Enter your bag number to follow custody updates.',
+      placeholder: 'e.g. BG-000123',
+      cta: 'Track My Bag',
+      tokenHint: 'Have a tracking token? Open full Track.'
+    },
     pricing: {
       title: 'Pricing',
-      lead: 'Transparent quotes before you commit. Amounts shown are the configured retail price.',
+      lead: 'From $89 per bag · up to 20 kg. Excess weight is $4 per kg. Quotes are transparent before you pay.',
       per: 'per bag',
-      note: 'Final charge follows your quotation. Card is the primary method; mobile money is also available.',
+      note: 'Final charge follows your quotation. Card (CRDB) is primary; mobile money is also available.',
       empty: 'Retail pricing is not available yet. Please check back shortly.',
       loading: 'Loading pricing…'
     },
     about: {
       title: 'About GoLyt',
-      lead: 'Built for travellers who fly KIA to Zanzibar while luggage transfers separately — with bag tracking on every custody step.',
-      body: 'GoLyt’s Kilimanjaro → Zanzibar pilot keeps you on the passenger flight and your bags in sealed custody: intake at KIA, airline handover, Zanzibar storage, then verified collection. Bag tracking gives you a private status timeline — not live GPS. This site is for travellers; officers use the ops app and console.',
+      lead: 'Freedom to explore — GoLyt handles luggage so you can go light from safari to the coast.',
+      body: 'GoLyt’s JRO → ZNZ hotel pilot keeps you on the passenger flight and your bags in sealed custody: intake at Kilimanjaro, airline handover, then verified hotel delivery in Zanzibar. Bag tracking gives you a private status timeline — not live GPS. This site is for travellers; officers use the ops app and console.',
       values: [
-        { title: 'Split journeys', body: 'You fly light. Bags move separately through the airline under GoLyt custody.' },
-        { title: 'Bag tracking', body: 'Follow sealed custody events on a private track link from intake to ready for collection.' },
-        { title: 'Clear updates', body: 'Status timelines and pickup details — no live maps, no GPS.' }
+        { title: 'Travel light', body: 'Freedom and convenience: you fly light while bags move separately under GoLyt custody.' },
+        { title: 'Verified tracking', body: 'Follow sealed custody events on a private track link from intake to hotel delivery.' },
+        { title: 'Peace of mind', body: 'Clear status timelines and hotel delivery details — no live maps, no GPS.' }
       ]
     },
     contact: {
@@ -193,24 +216,25 @@ const messages = {
       sent: 'Message sent.'
     },
     faq: {
-      title: 'FAQs',
+      title: 'Safety & FAQs',
       items: [
-        { q: 'Do my bags fly with me?', a: 'No. You travel KIA → Zanzibar on the passenger flight. Bags are sealed at Kilimanjaro and transferred separately through the airline under GoLyt custody.' },
-        { q: 'Can I track my bags?', a: 'Yes. Bag tracking is included: use your bag code and private token on this site to see the custody timeline and pickup details.' },
-        { q: 'Where do bags go?', a: 'Kilimanjaro intake → sealed custody → airline handover → Zanzibar storage → collection.' },
-        { q: 'Do I need a mobile app?', a: 'No for the pilot. Book and use bag tracking on this website with your private track link. Officers use a separate ops app.' },
-        { q: 'Is there live GPS tracking?', a: 'No. Bag tracking is status-based custody events on a private link — not live maps or GPS.' },
-        { q: 'How do I pay?', a: 'Pay the GoLyt service fee by card (CRDB Bank online payments — Visa / Mastercard and other accepted cards) or mobile money. Cargo costs are handled separately by GoLyt Finance.' },
-        { q: 'Who can collect?', a: 'The named traveller with ID verification at the pickup desk.' }
+        { q: 'Do my bags fly with me?', a: 'No. You travel JRO → Zanzibar on the passenger flight. Bags are sealed at Kilimanjaro and transferred separately through the airline under GoLyt custody.' },
+        { q: 'Can I track my bags?', a: 'Yes. Use your bag number (and private token when provided) to see the five custody milestones through hotel delivery.' },
+        { q: 'Where do bags go?', a: 'JRO intake → sealed custody → airline handover → received in Zanzibar → in transit to hotel → delivered at hotel.' },
+        { q: 'Is handling secure?', a: 'Yes. Officers photograph and seal each bag. Prohibited items are refused at intake. Only verified handover completes delivery.' },
+        { q: 'Do I need a mobile app?', a: 'No for the pilot. Book and track on this website. Officers use a separate ops app.' },
+        { q: 'Is there live GPS tracking?', a: 'No. Tracking is status-based custody events on a private link — not live maps or GPS.' },
+        { q: 'How do I pay?', a: 'Pay the GoLyt service fee by card (CRDB Bank online — Visa / Mastercard and other accepted cards) or mobile money. Airline transfer costs are handled by GoLyt Finance.' },
+        { q: 'Who receives the bags?', a: 'Delivery is to the Zanzibar hotel on your booking, with identity checks as required by officers.' }
       ]
     },
     terms: {
       title: 'Terms of use',
       body: [
-        'GoLyt provides luggage storage and transfer services under sealed custody procedures.',
-        'Bookings are confirmed when travel details are accepted and, once payments are live, when payment succeeds.',
+        'GoLyt provides sealed luggage transfer for travellers who want freedom and convenience on the JRO → ZNZ corridor.',
+        'Bookings are confirmed when travel details are accepted and payment succeeds.',
         'Prohibited items must not be presented. Officers may refuse bags that fail intake checks.',
-        'Collection requires identity verification matching the booking.',
+        'Hotel delivery requires identity verification matching the booking where applicable.',
         'These pilot terms may be updated as the service expands.'
       ]
     },
@@ -226,34 +250,35 @@ const messages = {
     },
     book: {
       title: 'Book with GoLyt',
-      lead: 'You fly KIA → Zanzibar. Bags transfer separately via the airline, with bag tracking on a private link. We’ll quote first, then take your travel details.',
+      lead: 'Airline-style booking for the JRO → ZNZ hotel corridor. Journey, guest details, baggage quote, then payment.',
       welcome: 'You’re in the right place.',
-      welcomeBody: 'Pay GoLyt online, hand bags to officers at Kilimanjaro, travel light to Zanzibar, track custody, and receive delivery at your hotel.',
+      welcomeBody: 'Pay GoLyt online, hand bags to officers at Kilimanjaro (JRO), travel light to Zanzibar, track custody, and receive delivery at your hotel.',
+      corridor: 'JRO → ZNZ hotel',
       steps: {
-        bags: 'Bags',
-        quote: 'Quote',
-        travel: 'Travel',
-        confirm: 'Confirm',
+        bags: 'Journey',
+        quote: 'Baggage',
+        travel: 'Guest',
+        confirm: 'Payment',
         done: 'Done'
       },
-      stepBagsTitle: 'How many bags?',
-      stepBagsLead: 'Choose how many bags you will leave in custody at KIA for the corridor transfer.',
-      stepQuoteTitle: 'Your quote',
-      stepQuoteLead: 'Transparent total before you share travel details.',
-      stepTravelTitle: 'Your journey',
-      stepTravelLead: 'Your KIA arrival, Zanzibar flight, and hotel — you travel; bags move separately with the airline and finish at your hotel.',
-      stepConfirmTitle: 'Confirm & pay',
-      stepConfirmLead: 'Pay GoLyt’s service fee now. Airline cargo payment is handled by GoLyt Finance before dispatch.',
+      stepBagsTitle: 'Your journey',
+      stepBagsLead: 'Kilimanjaro (JRO) to Zanzibar hotel. How many bags will you leave in custody?',
+      stepQuoteTitle: 'Baggage quote',
+      stepQuoteLead: 'Transparent total for your bags before guest details.',
+      stepTravelTitle: 'Guest details',
+      stepTravelLead: 'Your JRO arrival, Zanzibar flight, and hotel — you travel light; bags finish at your hotel.',
+      stepConfirmTitle: 'Payment',
+      stepConfirmLead: 'Pay GoLyt’s service fee now. Airline transfer payment is handled by GoLyt Finance before dispatch.',
       stepDoneTitle: 'You’re booked',
       stepDoneLead: 'Payment confirmed. Here is what happens next on the corridor.',
       product: 'Product',
       bags: 'Number of bags',
-      bagHint: 'Count bags you will leave at KIA for separate airline transfer.',
+      bagHint: 'Count bags you will leave at JRO for separate airline transfer.',
       estimatedWeight: 'Estimated weight per bag (kg)',
       estimatedWeightHint: 'Optional. Used to estimate excess weight above the allowance.',
       estimatedWeightPlaceholder: 'e.g. 23',
       perBag: 'per bag',
-      continueQuote: 'Continue to quote',
+      continueQuote: 'Continue to guest details',
       quote: 'Get quote',
       quoteReady: 'Quote ready',
       quoteSummary: 'Quote summary',
@@ -262,13 +287,13 @@ const messages = {
       quoteTotalLine: 'Total',
       expires: 'Valid until',
       changeSelection: 'Change bag count',
-      continueTravel: 'Continue with this quote',
+      continueTravel: 'Confirm baggage & continue to payment',
       travel: 'Travel details',
-      arrivalGroup: 'Kilimanjaro arrival',
+      arrivalGroup: 'JRO arrival',
       znzGroup: 'Zanzibar onward',
       extrasGroup: 'Optional details',
       flight: 'International arrival flight',
-      kiaDate: 'KIA arrival date',
+      kiaDate: 'JRO arrival date',
       znzDate: 'Zanzibar arrival date',
       znzDeparture: 'Zanzibar departure date',
       bagTravelHint:
@@ -300,11 +325,11 @@ const messages = {
       mobileMoney: 'Mobile money',
       card: 'Card (CRDB)',
       payStub: 'Pay now',
-      payNote: 'Most travellers pay by card via CRDB Bank online payments. This is GoLyt’s service fee — cargo payment is completed later by Finance before bags fly.',
+      payNote: 'Most travellers pay by card via CRDB Bank online payments. This is GoLyt’s service fee — airline transfer payment is completed later by Finance before bags fly.',
       bookingReady: 'Booking created',
       bookingReadyBody: 'Your trip is reserved. Complete payment to confirm and open the booking for KIA officers.',
       paidReady: 'Payment confirmed',
-      nextKia: 'At KIA, hand your bags to a GoLyt officer. They will seal them and prepare the Finance shipment.',
+      nextKia: 'At JRO, hand your bags to a GoLyt officer. They will seal them and prepare the Finance shipment.',
       nextTrack: 'After intake you receive a private tracking link for each bag.',
       nextHotel: 'In Zanzibar, bags are delivered to the hotel on your booking — not a pickup desk.',
       viewAccount: 'View my bookings',
@@ -328,14 +353,28 @@ const messages = {
     },
     track: {
       title: 'Bag tracking',
-      lead: 'Follow sealed custody updates for bags transferring separately via the airline to your hotel. Enter the bag code and private token from your GoLyt message or officer.',
-      code: 'Bag code',
+      lead: 'Follow sealed custody updates for bags transferring JRO → ZNZ hotel. Enter your bag number (and token from your GoLyt message or officer).',
+      code: 'Bag number',
       token: 'Tracking token',
-      submit: 'Show status',
+      submit: 'Track My Bag',
       updated: 'Last updated',
-      pickup: 'Pickup',
+      pickup: 'Delivery',
       timeline: 'Custody timeline',
-      openPage: 'Open printable track page'
+      openPage: 'Open printable track page',
+      supportCta: 'Need assistance? Contact GoLyt support',
+      itineraryTitle: 'Itinerary',
+      itineraryBody: 'Flight and hotel details appear here when linked to your booking.',
+      itineraryStub: 'Itinerary details will show once your bag is linked to a paid booking.',
+      notificationsTitle: 'Notifications',
+      notificationsBody: 'Custody alerts for this bag.',
+      notificationsStub: 'Email and SMS alerts are enabled for booked trips. Check your inbox for custody updates.',
+      milestones: [
+        'Dropped at Kilimanjaro (JRO)',
+        'Departed JRO → ZNZ',
+        'Received in Zanzibar',
+        'In transit to hotel',
+        'Delivered at hotel'
+      ]
     },
     account: {
       title: 'Your account',
@@ -380,7 +419,7 @@ const messages = {
       cancel: 'Cancel booking',
       cancelling: 'Cancelling…',
       depart: 'Depart',
-      legKia: 'KIA',
+      legKia: 'JRO',
       legZnz: 'ZNZ arrive',
       receipt: 'Trip details',
       openNext: 'Paid and open for KIA officers. Hand bags at Kilimanjaro — tracking links arrive after intake; delivery is to your hotel.',
@@ -409,11 +448,10 @@ const messages = {
       noTickets: 'No tickets yet.'
     },
     footer: {
-      rights: 'GoLyt pilot · You fly KIA → Zanzibar · Bags via airline · Bag tracking',
+      rights: 'GoLyt · Go light. Explore more. · JRO → ZNZ hotel',
       ops: 'Officers use the GoLyt ops app and console.',
-      explore: 'Explore',
-      travel: 'Travel',
-      company: 'Company'
+      discover: 'Discover',
+      support: 'Support'
     },
     common: {
       select: 'Select…',
@@ -421,432 +459,471 @@ const messages = {
       needQuote: 'Get a quote first.'
     }
   },
-  sw: {
+  de: {
     brand: 'GoLyt',
-    tagline: 'Nenda mwepesi. Chunguza zaidi.',
+    tagline: 'Leicht reisen. Mehr entdecken.',
     nav: {
-      home: 'Nyumbani',
-      how: 'Jinsi inavyofanya kazi',
-      guide: 'Mwongozo',
-      services: 'Huduma',
-      pricing: 'Bei',
-      about: 'Kuhusu',
-      contact: 'Mawasiliano',
-      faq: 'Maswali',
-      book: 'Weka nafasi',
-      track: 'Fuatilia',
-      account: 'Akaunti',
-      partner: 'Washirika',
-      support: 'Msaada',
-      terms: 'Masharti',
-      privacy: 'Faragha'
+      home: 'Start',
+      how: 'So funktioniert’s',
+      guide: 'Reiseführer',
+      services: 'Leistungen',
+      pricing: 'Preise',
+      about: 'Über uns',
+      contact: 'Kontakt',
+      faq: 'Sicherheit & FAQ',
+      book: 'Buchen',
+      track: 'Sendungsverfolgung',
+      account: 'Konto',
+      partner: 'Partner',
+      support: 'Support',
+      terms: 'AGB',
+      privacy: 'Datenschutz'
     },
     lang: 'EN',
     hero: {
-      headline: 'Wewe uruke Zanzibar. Mizigo inaenda kwa ndege.',
-      support: 'Kabidhi mizigo kwa maafisa wa GoLyt Kilimanjaro, safiri mwepesi Zanzibar, na fuatilia kila sasisho la ulinzi mpaka uichukue.',
-      ctaBook: 'Book Luggage Transfer',
-      ctaTrack: 'Fuatilia mzigo',
-      ctaGuide: 'Mwongozo wa msafiri',
+      headline: 'Genießen Sie die Reise. Wir kümmern uns ums Gepäck.',
+      support: 'Von der Safari bis zum Strand — Gepäck am Kilimanjaro (JRO) abgeben, leicht weiterfliegen und jede Statusmeldung bis zur Hotelzustellung verfolgen.',
+      ctaBook: 'Transfer buchen',
+      ctaTrack: 'Gepäck verfolgen',
+      ctaGuide: 'Reiseführer',
+      priceLine: 'Ab 89 $ pro Gepäckstück · Bis 20 kg',
+      trust: {
+        secure: 'Sichere Handhabung',
+        tracking: 'Verifizierte Verfolgung',
+        hotel: 'Hotelzustellung'
+      },
+      trackPlaceholder: 'z. B. BG-000123',
+      trackCta: 'Gepäck verfolgen',
       channels: {
-        title: 'Unaweka nafasi vipi?',
+        title: 'Wie möchten Sie buchen?',
         individual: {
-          title: 'Mtu binafsi',
-          body: 'Weka nafasi mtandaoni kwa bei ya rejareja.'
+          title: 'Privat',
+          body: 'Online zum Endkundenpreis für Ihre Reise buchen.'
         },
         businessPartner: {
-          title: 'Business Partner',
-          body: 'Waendeshaji utalii na hoteli — ingia kwenye lango la washirika.'
+          title: 'Geschäftspartner',
+          body: 'Reiseveranstalter und Hotels — im Partnerportal anmelden.'
         },
         walkIn: {
-          title: 'Walk-in',
-          body: 'Umefika KIA bila uhifadhi? Anza mtiririko wa walk-in.'
+          title: 'Vor Ort',
+          body: 'Ohne Buchung am JRO angekommen? Walk-in starten.'
         }
       }
     },
     journey: {
-      title: 'Safari mbili, kufika moja',
-      lead: 'Korido ni wazi: wewe unachukua ndege ya abiria kutoka KIA hadi Zanzibar; GoLyt huhamisha mizigo yako tofauti kupitia shirika la ndege — na ufuatiliaji wa mzigo unaonyesha kila hatua ya ulinzi kwenye kiungo cha faragha.',
-      vs: 'na',
-      youKicker: 'Abiria',
-      youTitle: 'Wewe unasafiri',
-      youBody: 'Ruka kutoka Uwanja wa Ndege wa Kimataifa wa Kilimanjaro (KIA) kwenda Zanzibar mwenyewe — bila mizigo iliyo katika ulinzi wa GoLyt.',
-      youPath: 'KIA → ndege yako ya Zanzibar → hoteli',
-      bagsKicker: 'Mizigo',
-      bagsTitle: 'Mizigo inahamishwa tofauti',
-      bagsBody: 'Maafisa hufunga mizigo na kuikabidhi kwa shirika la ndege. Fuatilia hali ya mzigo kutoka mapokezi hadi uhifadhi Zanzibar mpaka uichukue.',
-      bagsPath: 'Mapokezi KIA → uhamisho wa ndege → uhifadhi ZNZ → dawati'
+      title: 'Eine Reise. Zwei Ziele.',
+      lead: 'Safari im Norden, dann Entspannung auf den Inseln — GoLyt bringt Ihr Gepäck JRO → ZNZ Hotel unter versiegelter Aufsicht.',
+      vs: 'dann',
+      youKicker: 'Safari',
+      youTitle: 'Safari entdecken',
+      youBody: 'Leicht durch die Parks reisen. Gepäck vor dem Flug nach Sansibar am Kilimanjaro (JRO) bei GoLyt abgeben.',
+      youPath: 'Safari → JRO Annahme → Ihr Sansibar-Flug',
+      bagsKicker: 'Sansibar',
+      bagsTitle: 'In Sansibar entspannen',
+      bagsBody: 'Gepäck fliegt separat mit der Airline und kommt im Hotel an — Strandtage ohne Ballast.',
+      bagsPath: 'JRO → Airline → ZNZ → Hotelzustellung'
     },
     how: {
-      title: 'Jinsi inavyofanya kazi',
-      lead: 'Weka nafasi, kabidhi mizigo KIA, ruka Zanzibar mwenyewe, fuatilia sasisho za ulinzi, kisha chukua mizigo ikishakuwa tayari.',
+      title: 'So funktioniert’s',
+      lead: 'Online buchen, Gepäck am JRO abgeben, leicht nach Sansibar fliegen, Status verfolgen, Zustellung im Hotel.',
       steps: [
-        { title: 'Weka nafasi', body: 'Weka idadi ya mizigo (na uzito unaokadiriwa ikiwa unajua), kisha toa maelezo ya kuwasili KIA na ndege yako ya Zanzibar.' },
-        { title: 'Kabidhi mizigo KIA', body: 'Maafisa huweka lebo, picha, na mihuri — mizigo inaingia ulinzi wa GoLyt Kilimanjaro.' },
-        { title: 'Wewe uruke; fuatilia mizigo', body: 'Unachukua ndege ya abiria kwenda Zanzibar. Mizigo inahamishwa tofauti kupitia shirika la ndege huku ufuatiliaji ukionyesha matukio ya ulinzi.' },
-        { title: 'Chukua Zanzibar', body: 'Ufuatiliaji ukionyesha tayari, chukua kwa kitambulisho kwenye dawati la Zanzibar.' }
+        { title: 'Buchen & zahlen', body: 'Gepäck wählen, klares Angebot erhalten, JRO-Ankunft und Hotel angeben, online bezahlen.' },
+        { title: 'Gepäck am JRO abgeben', body: 'Mitarbeitende kennzeichnen, fotografieren und versiegeln Ihr Gepäck am Kilimanjaro (JRO).' },
+        { title: 'Sie fliegen; wir transferieren', body: 'Sie fliegen als Passagier nach Sansibar. Das Gepäck reist separat mit verifizierter Verfolgung.' },
+        { title: 'Hotelzustellung', body: 'Sobald der Status bereit ist, wird das Gepäck an Ihr gebuchtes Hotel geliefert.' }
       ],
-      guideCta: 'Soma mwongozo kamili wa msafiri'
+      guideCta: 'Vollständigen Reiseführer lesen'
     },
     guide: {
-      kicker: 'Mwongozo wa msafiri',
-      title: 'Weka nafasi, lipa, fuatilia hadi hoteli',
-      lead: 'Maelezo mafupi ya tovuti ya GoLyt: nukuu, hoteli, malipo mtandaoni, kuwacha mizigo KIA, na uwasilishaji kwenye hoteli yako Zanzibar.',
-      tocLabel: 'Nenda sehemu',
-      ctaBook: 'Anza kuweka nafasi',
-      ctaTrack: 'Fuatilia mzigo',
-      ctaFaq: 'Angalia maswali',
+      kicker: 'Reiseführer',
+      title: 'Buchen, zahlen, bis zum Hotel verfolgen',
+      lead: 'Kurzer Überblick: Angebot, Hotel, Online-Zahlung, Abgabe am JRO und Zustellung in Sansibar.',
+      tocLabel: 'Zum Abschnitt',
+      ctaBook: 'Buchung starten',
+      ctaTrack: 'Gepäck verfolgen',
+      ctaFaq: 'FAQ ansehen',
       toc: [
-        { id: 'guide-need', n: '01', label: 'Unachohitaji' },
-        { id: 'guide-book', n: '02', label: 'Weka nafasi na ulipe' },
-        { id: 'guide-kia', n: '03', label: 'Kilimanjaro' },
-        { id: 'track-timeline', n: '04', label: 'Ratiba ya ufuatiliaji' },
-        { id: 'guide-tips', n: '05', label: 'Vidokezo' }
+        { id: 'guide-need', n: '01', label: 'Was Sie brauchen' },
+        { id: 'guide-book', n: '02', label: 'Buchen und zahlen' },
+        { id: 'guide-kia', n: '03', label: 'Am Kilimanjaro' },
+        { id: 'track-timeline', n: '04', label: 'Tracking-Zeitlinie' },
+        { id: 'guide-tips', n: '05', label: 'Tipps' }
       ],
       flow: [
-        { title: 'Nukuu', body: 'Mizigo + kg hiari' },
-        { title: 'Safari', body: 'Ndege + hoteli' },
-        { title: 'Lipa', body: 'Kadi (CRDB) / pesa za simu' },
-        { title: 'KIA', body: 'Kabidhi mizigo' },
-        { title: 'Fuatilia', body: 'Sasisho tano' },
-        { title: 'Hoteli', body: 'Imewasilishwa' }
+        { title: 'Angebot', body: 'Gepäck + optional kg' },
+        { title: 'Reise', body: 'Flüge + Hotel' },
+        { title: 'Zahlen', body: 'Karte (CRDB) / Mobile Money' },
+        { title: 'JRO', body: 'Gepäck abgeben' },
+        { title: 'Track', body: 'Fünf Updates' },
+        { title: 'Hotel', body: 'Zugestellt' }
       ],
       sections: [
         {
           id: 'guide-need',
-          title: 'Unachohitaji',
-          lead: 'Jiandae kabla ya kufungua Book Luggage Transfer.',
+          title: 'Was Sie brauchen',
+          lead: 'Bereithalten, bevor Sie „Transfer buchen“ öffnen.',
           bullets: [
-            'Barua pepe na namba ya simu',
-            'Maelezo ya pasipoti kwa akaunti yako',
-            'Ndege ya kimataifa inayowasili KIA',
-            'Jina la hoteli Zanzibar (inahitajika kwa uwasilishaji)',
-            'Idadi ya mizigo na uzito wa jumla unaokadiriwa (uzito zaidi ya kg 20 hulipishwa kwa kila kilo)',
-            'Kadi (CRDB mtandaoni) au pesa za simu kulipa mtandaoni'
+            'E-Mail und Mobilnummer',
+            'Passdaten für Ihr Konto',
+            'Internationaler Ankunftsflug nach JRO',
+            'Name des Sansibar-Hotels (für die Zustellung erforderlich)',
+            'Anzahl Gepäckstücke und ungefähres Gesamtgewicht (über 20 kg wird pro kg berechnet)',
+            'Karte (CRDB online) oder Mobile Money zur Online-Zahlung'
           ],
-          note: 'Kiasi unacholipa mtandaoni ni ada ya huduma ya GoLyt (bei ya rejareja + ziada yoyote). Nyaraka za shehena ya ndege zinashughulikiwa na Fedha ya GoLyt — huwezi kupakia hati hizo. Washirika wa biashara hutumia portal ya washirika; walk-in hutumia dawati la KIA.'
+          note: 'Der Online-Betrag ist die GoLyt-Servicegebühr (Endkundenpreis + Überschreitung). Airline-Papiere erledigt GoLyt Finance. Geschäftspartner buchen im Partnerportal; Walk-ins am JRO-Schalter.'
         },
         {
           id: 'guide-book',
-          title: 'Weka nafasi na ulipe kwenye tovuti',
-          lead: 'Mizigo inapokelewa KIA tu baada ya malipo kufanikiwa.',
+          title: 'Auf der Website buchen und zahlen',
+          lead: 'Gepäck wird am JRO erst nach erfolgreicher Zahlung angenommen.',
           steps: [
-            'Jisajili au ingia Akaunti.',
-            'Fungua Book Luggage Transfer, weka idadi ya mizigo na uzito unaokadiriwa (hiari), kisha pata nukuu (inaisha baada ya saa 48). Uzito zaidi ya kg 20 hutumia bei ya ziada kwa kilo.',
-            'Weka maelezo ya safari na hoteli yako Zanzibar.',
-            'Thibitisha uhifadhi — hali inabaki kusubiri malipo hadi ulipe.',
-            'Lipa kwa kadi (CRDB mtandaoni) au pesa za simu. Malipo yakifaulu, uhifadhi hufunguliwa kwa maafisa.',
-            'Hifadhi namba ya uhifadhi na barua pepe ya uthibitisho.'
+            'Registrieren oder im Konto anmelden.',
+            'Transfer buchen öffnen, Gepäckanzahl und optional Gewicht eingeben, Angebot holen (48 Stunden gültig).',
+            'Reisedaten und Sansibar-Hotel eingeben.',
+            'Buchung bestätigen — Status bleibt zahlungspflichtig, bis Sie zahlen.',
+            'Mit Karte (CRDB) oder Mobile Money zahlen. Nach Erfolg ist die Buchung für Mitarbeitende offen.',
+            'Buchungsnummer und Bestätigungsmail speichern.'
           ],
-          note: 'Uhifadhi usiolipwa hauwezi kupokea mizigo. Maliza Lipa kutoka Weka nafasi au baadaye kutoka Akaunti. Mizigo ya ziada au uzito mkubwa KIA inaweza kuunda malipo ya nyongeza kabla ya mapokezi.'
+          note: 'Unbezahlte Buchungen können kein Gepäck registrieren. Extra-Gepäck oder Übergewicht am JRO kann eine Nachzahlung erfordern.'
         },
         {
           id: 'guide-kia',
-          title: 'Kilimanjaro',
-          lead: 'Lete mizigo kwa maafisa wa GoLyt na kitambulisho kinacholingana na uhifadhi.',
+          title: 'Am Kilimanjaro',
+          lead: 'Bringen Sie Gepäck zu GoLyt-Mitarbeitenden mit Ausweis passend zur Buchung.',
           bullets: [
-            'Namba ya uhifadhi (kutoka Akaunti au barua pepe)',
-            'Pasipoti / kitambulisho',
-            'Mizigo na lebo zozote za ndege zilizobaki'
+            'Buchungsnummer (Konto oder E-Mail)',
+            'Pass / Ausweis',
+            'Gepäck und ggf. Airline-Anhänger'
           ],
-          note: 'Maafisa hupiga picha na kufunga kila mzigo, kisha hukupa kiungo cha faragha cha ufuatiliaji.'
+          note: 'Mitarbeitende fotografieren und versiegeln jedes Stück und geben Ihnen einen privaten Tracking-Link.'
         },
         {
           id: 'guide-tips',
-          title: 'Vidokezo',
-          lead: 'Mambo madogo yanayorahisisha safari.',
+          title: 'Tipps',
+          lead: 'Kleine Gewohnheiten für eine ruhige Reise.',
           bullets: [
-            'Hifadhi viungo vya ufuatiliaji kabla ya kuruka — havionyeshi namba ya pasipoti.',
-            'Nukuu ikiisha, omba mpya kwenye Weka nafasi.',
-            'Umewasili bila uhifadhi wa tovuti? Maafisa wanaweza kusaidia dawati la KIA.',
-            'Unahitaji msaada kwa mzigo njiani? Tumia Msaada au Mawasiliano kutoka akaunti yako.'
+            'Tracking-Links vor dem Abflug speichern — ohne Passnummer.',
+            'Abgelaufenes Angebot? Neues auf Buchen anfordern.',
+            'Ohne Website-Buchung? Hilfe am JRO-Schalter.',
+            'Hilfe unterwegs? Support oder Kontakt aus dem Konto.'
           ]
         }
       ],
-      timelineTitle: 'Fuatilia inaonyesha nini',
-      timelineLead: 'Ufuatiliaji ni sasisho za ulinzi — si GPS hai.',
+      timelineTitle: 'Was Track zeigt',
+      timelineLead: 'Tracking sind Statusupdates — kein Live-GPS.',
       timeline: [
-        { label: 'Imepokelewa Kilimanjaro', hint: 'Maafisa walipokea mzigo wako KIA' },
-        { label: 'Imeondoka kwenda Zanzibar', hint: 'Kuondoka kwa ndege kumethibitishwa' },
-        { label: 'Imepokelewa Zanzibar', hint: 'Imepokelewa na maafisa wa Zanzibar' },
-        { label: 'Njiani kwenda hoteli', hint: 'Inaelekea hoteli yako' },
-        { label: 'Imewasilishwa hoteli', hint: 'Ukabidhaji uliothibitishwa kwenye hoteli iliyo kwenye uhifadhi wako' }
+        { label: 'Am Kilimanjaro (JRO) abgegeben', hint: 'Mitarbeitende haben Ihr Gepäck am JRO angenommen' },
+        { label: 'Nach Sansibar abgeflogen', hint: 'Abflug bestätigt' },
+        { label: 'In Sansibar empfangen', hint: 'Von Sansibar-Team empfangen' },
+        { label: 'Unterwegs zum Hotel', hint: 'Auf dem Weg zu Ihrem Hotel' },
+        { label: 'Im Hotel zugestellt', hint: 'Verifizierte Übergabe im gebuchten Hotel' }
       ],
-      foot: 'Tayari unapokuwa tayari — weka nafasi mtandaoni, kisha safiri mwepesi Zanzibar.'
+      foot: 'Bereit? Online buchen und leicht nach Sansibar reisen.'
     },
     services: {
-      title: 'Huduma',
-      lead: 'Uhamishaji wa korido pamoja na ufuatiliaji wa mzigo kwa kiungo cha faragha. Njia zaidi zitafunguliwa baadaye.',
-      empty: 'Maelezo ya bidhaa yataonekana API ikipatikana.',
-      loading: 'Inapakia bidhaa…'
+      title: 'Leistungen',
+      lead: 'Korridor-Transfer plus Gepäck-Tracking über privaten Link. Weitere Routen folgen.',
+      empty: 'Produktdetails erscheinen, sobald die API erreichbar ist.',
+      loading: 'Produkt wird geladen…'
+    },
+    homePricing: {
+      title: 'Einfache Preise',
+      amount: '89 $',
+      per: 'Pro Gepäckstück',
+      allowance: 'Bis 20 kg inklusive',
+      excess: 'Übergewicht 4 $ / kg',
+      cta: 'Transfer buchen'
+    },
+    homeTrack: {
+      title: 'Gepäck verfolgen',
+      lead: 'Geben Sie Ihre Gepäcknummer ein, um Statusupdates zu sehen.',
+      placeholder: 'z. B. BG-000123',
+      cta: 'Gepäck verfolgen',
+      tokenHint: 'Haben Sie ein Token? Vollständiges Tracking öffnen.'
     },
     pricing: {
-      title: 'Bei',
-      lead: 'Nukuu wazi kabla ya kujitolea. Bei zinazoonyeshwa ni bei ya rejareja iliyosanidiwa.',
-      per: 'kwa mzigo',
-      note: 'Malipo ya mwisho yatafuata nukuu yako. Kadi ndiyo njia kuu; pesa za simu zinapatikana pia.',
-      empty: 'Bei ya rejareja haipatikani bado. Tafadhali rudi baadaye.',
-      loading: 'Inapakia bei…'
+      title: 'Preise',
+      lead: 'Ab 89 $ pro Gepäckstück · bis 20 kg. Übergewicht 4 $ pro kg. Transparente Angebote vor der Zahlung.',
+      per: 'pro Gepäckstück',
+      note: 'Endbetrag folgt Ihrem Angebot. Karte (CRDB) ist primär; Mobile Money ist möglich.',
+      empty: 'Endkundenpreise sind noch nicht verfügbar. Bitte später erneut prüfen.',
+      loading: 'Preise werden geladen…'
     },
     about: {
-      title: 'Kuhusu GoLyt',
-      lead: 'Imejengwa kwa wasafiri wanaoruka KIA hadi Zanzibar huku mizigo ikisafiri tofauti — na ufuatiliaji wa mzigo katika kila hatua ya ulinzi.',
-      body: 'Majaribio ya GoLyt Kilimanjaro → Zanzibar yanakuacha kwenye ndege ya abiria na mizigo katika ulinzi wenye muhuri: mapokezi KIA, uhamisho wa ndege, uhifadhi Zanzibar, kisha uchukuaji uliothibitishwa. Ufuatiliaji wa mzigo unakupa ratiba ya hali ya faragha — si GPS hai. Tovuti hii ni kwa wasafiri; maafisa hutumia programu na dashibodi.',
+      title: 'Über GoLyt',
+      lead: 'Freiheit zum Entdecken — GoLyt kümmert sich ums Gepäck, damit Sie von der Safari an die Küste leicht reisen.',
+      body: 'Der GoLyt-Pilot JRO → ZNZ Hotel hält Sie im Passagierflug und Ihr Gepäck unter versiegelter Aufsicht: Annahme am Kilimanjaro, Airline-Übergabe, dann verifizierte Hotelzustellung in Sansibar. Tracking ist eine private Statuszeitlinie — kein Live-GPS.',
       values: [
-        { title: 'Safari zilizotenganishwa', body: 'Wewe unasafiri mwepesi. Mizigo inahamishwa tofauti kupitia shirika la ndege chini ya ulinzi wa GoLyt.' },
-        { title: 'Ufuatiliaji wa mzigo', body: 'Fuatilia matukio ya ulinzi wenye muhuri kwenye kiungo cha faragha kutoka mapokezi hadi utayari wa kuchukua.' },
-        { title: 'Taarifa wazi', body: 'Ratiba ya hali na maelezo ya kuchukua — hakuna ramani hai wala GPS.' }
+        { title: 'Leicht reisen', body: 'Freiheit und Komfort: Sie fliegen leicht, während Gepäck separat unter GoLyt-Aufsicht reist.' },
+        { title: 'Verifizierte Verfolgung', body: 'Versiegelte Statusereignisse auf privatem Link von der Annahme bis zur Hotelzustellung.' },
+        { title: 'Ruhe im Kopf', body: 'Klare Statuszeitlinien und Hoteldetails — keine Live-Karten, kein GPS.' }
       ]
     },
     contact: {
-      title: 'Mawasiliano',
-      lead: 'Maswali kuhusu uhifadhi, uchukuaji, au mzigo uliolindwa.',
-      desk: 'Dawati la kuchukua (majaribio)',
-      place: 'Sehemu ya kuchukua Zanzibar (thibitisha kwenye kiungo chako)',
-      hours: 'Kila siku 08:00–20:00 EAT',
+      title: 'Kontakt',
+      lead: 'Fragen zu Buchung, Abholung oder Gepäck unterwegs.',
+      desk: 'Pilot-Schalter',
+      place: 'Zustellung Sansibar (Details auf Ihrem Track-Link)',
+      hours: 'Täglich 08:00–20:00 EAT',
       phone: '+255 000 000 000',
       email: 'hello@golyt.example',
-      formTitle: 'Tuma ujumbe',
-      subject: 'Mada',
-      message: 'Ujumbe',
-      send: 'Tuma',
-      signedInNote: 'Ujumbe ukiwa umeingia hufungua tiketi ya msaada.',
-      guestNote: 'Wageni wanaweza kututumia barua pepe. Ingia ili kufungua tiketi.',
-      sent: 'Ujumbe umetumwa.'
+      formTitle: 'Nachricht senden',
+      subject: 'Betreff',
+      message: 'Nachricht',
+      send: 'Senden',
+      signedInNote: 'Angemeldete Nachrichten öffnen ein Support-Ticket.',
+      guestNote: 'Gäste können uns direkt mailen. Anmelden für ein verfolgtes Ticket.',
+      sent: 'Nachricht gesendet.'
     },
     faq: {
-      title: 'Maswali yanayoulizwa sana',
+      title: 'Sicherheit & FAQ',
       items: [
-        { q: 'Je, mizigo inasafiri nami?', a: 'Hapana. Wewe unasafiri KIA → Zanzibar kwa ndege ya abiria. Mizigo inafungwa Kilimanjaro na kuhamishwa tofauti kupitia shirika la ndege chini ya ulinzi wa GoLyt.' },
-        { q: 'Je, naweza kufuatilia mizigo yangu?', a: 'Ndiyo. Ufuatiliaji wa mzigo unajumuishwa: tumia msimbo wa mzigo na tokeni ya faragha kwenye tovuti hii kuona ratiba ya ulinzi na maelezo ya kuchukua.' },
-        { q: 'Mizigo inaenda wapi?', a: 'Mapokezi KIA → ulinzi wenye muhuri → uhamisho wa ndege → uhifadhi Zanzibar → uchukuaji.' },
-        { q: 'Je, nahitaji programu ya simu?', a: 'Hapana kwa majaribio. Weka nafasi na tumia ufuatiliaji wa mzigo kwenye tovuti hii kwa kiungo chako cha faragha. Maafisa hutumia programu tofauti.' },
-        { q: 'Je, kuna GPS hai?', a: 'Hapana. Ufuatiliaji wa mzigo ni matukio ya hali ya ulinzi kwenye kiungo cha faragha — si ramani hai wala GPS.' },
-        { q: 'Ninalipaje?', a: 'Lipa ada ya huduma ya GoLyt kwa kadi (malipo ya mtandaoni ya CRDB Bank — Visa / Mastercard na kadi zinazokubaliwa) au pesa za simu. Gharama za shehena hushughulikiwa tofauti na Fedha ya GoLyt.' },
-        { q: 'Nani anaweza kuchukua?', a: 'Msafiri aliyetajwa kwa uthibitisho wa kitambulisho kwenye dawati.' }
+        { q: 'Fliegt mein Gepäck mit mir?', a: 'Nein. Sie fliegen JRO → Sansibar als Passagier. Gepäck wird am Kilimanjaro versiegelt und separat mit der Airline unter GoLyt-Aufsicht transferiert.' },
+        { q: 'Kann ich mein Gepäck verfolgen?', a: 'Ja. Mit Gepäcknummer (und Token) sehen Sie die fünf Statusmeilensteine bis zur Hotelzustellung.' },
+        { q: 'Wohin geht das Gepäck?', a: 'JRO-Annahme → versiegelt → Airline → Empfang Sansibar → unterwegs zum Hotel → zugestellt.' },
+        { q: 'Ist die Handhabung sicher?', a: 'Ja. Jedes Stück wird fotografiert und versiegelt. Verbotene Gegenstände werden abgelehnt. Nur verifizierte Übergabe schließt ab.' },
+        { q: 'Brauche ich eine App?', a: 'Nein im Pilot. Buchen und tracken auf dieser Website. Mitarbeitende nutzen eine eigene Ops-App.' },
+        { q: 'Gibt es Live-GPS?', a: 'Nein. Tracking sind Statusereignisse auf privatem Link — keine Live-Karten.' },
+        { q: 'Wie zahle ich?', a: 'GoLyt-Servicegebühr per Karte (CRDB online) oder Mobile Money. Airline-Transferkosten übernimmt GoLyt Finance.' },
+        { q: 'Wer erhält das Gepäck?', a: 'Zustellung an das Sansibar-Hotel Ihrer Buchung, mit Identitätsprüfung nach Bedarf.' }
       ]
     },
     terms: {
-      title: 'Masharti ya matumizi',
+      title: 'Nutzungsbedingungen',
       body: [
-        'GoLyt hutoa uhifadhi na uhamishaji wa mizigo chini ya taratibu za ulinzi wenye muhuri.',
-        'Uhifadhi unathibitishwa maelezo ya safari yakikubaliwa na, malipo yakianza, malipo yakifaulu.',
-        'Vifaa vilivyokatazwa havipaswi kuwasilishwa. Maafisa wanaweza kukataa mizigo isiyopita ukaguzi.',
-        'Uchukuaji unahitaji uthibitisho wa kitambulisho kinacholingana na uhifadhi.',
-        'Masharti haya ya majaribio yanaweza kubadilishwa huduma ikipanuka.'
+        'GoLyt bietet versiegelten Gepäcktransfer für Reisende, die Freiheit und Komfort auf dem Korridor JRO → ZNZ wollen.',
+        'Buchungen sind bestätigt, wenn Reisedaten akzeptiert und die Zahlung erfolgreich ist.',
+        'Verbotene Gegenstände dürfen nicht vorgelegt werden. Mitarbeitende können Gepäck ablehnen.',
+        'Hotelzustellung erfordert ggf. Identitätsprüfung passend zur Buchung.',
+        'Diese Pilotbedingungen können sich mit dem Ausbau ändern.'
       ]
     },
     privacy: {
-      title: 'Faragha',
+      title: 'Datenschutz',
       body: [
-        'Tunakusanya utambulisho, mawasiliano, safari, na maelezo ya mizigo yanayohitajika kwa ulinzi na uchukuaji.',
-        'Viungo vya ufuatiliaji hutumia tokeni za faragha — usivishiriki hadharani.',
-        'Ufikiaji wa wafanyakazi unawekewa vikwazo kwa majukumu. Akaunti za wateja zimetenganishwa na maafisa.',
-        'Data ya malipo itashughulikiwa kwa mujibu wa mahitaji yanayotumika malipo yakianza.',
-        'Wasiliana nasi kuomba masasisho ya akaunti wakati wa majaribio.'
+        'Wir erheben Identitäts-, Kontakt-, Reise- und Gepäckdaten für Aufsicht und Zustellung.',
+        'Track-Links nutzen private Tokens — nicht öffentlich teilen.',
+        'Mitarbeiterzugriff ist rollenbasiert. Kundenkonten sind von Ops-Konten getrennt.',
+        'Zahlungsdaten werden nach Anbieter- und lokalen Regeln verarbeitet.',
+        'Kontaktieren Sie uns für Kontenaktualisierungen im Pilot.'
       ]
     },
     book: {
-      title: 'Weka nafasi na GoLyt',
-      lead: 'Wewe uruke KIA → Zanzibar. Mizigo inahamishwa tofauti kupitia shirika la ndege, na ufuatiliaji wa mzigo kwa kiungo cha faragha. Tutakupa nukuu kwanza, kisha maelezo ya safari.',
-      welcome: 'Uko mahali sahihi.',
-      welcomeBody: 'Lipa GoLyt mtandaoni, kabidhi mizigo kwa maafisa Kilimanjaro, safiri mwepesi Zanzibar, fuatilia ulinzi, na pokea mizigo hotelini.',
+      title: 'Mit GoLyt buchen',
+      lead: 'Buchung im Airline-Stil für den Korridor JRO → ZNZ Hotel. Reise, Gast, Gepäckangebot, dann Zahlung.',
+      welcome: 'Sie sind richtig.',
+      welcomeBody: 'Online zahlen, Gepäck am Kilimanjaro (JRO) abgeben, leicht nach Sansibar, Status verfolgen, Zustellung im Hotel.',
+      corridor: 'JRO → ZNZ Hotel',
       steps: {
-        bags: 'Mizigo',
-        quote: 'Nukuu',
-        travel: 'Safari',
-        confirm: 'Thibitisha',
-        done: 'Imekamilika'
+        bags: 'Reise',
+        quote: 'Gepäck',
+        travel: 'Gast',
+        confirm: 'Zahlung',
+        done: 'Fertig'
       },
-      stepBagsTitle: 'Mizigo mingapi?',
-      stepBagsLead: 'Chagua idadi ya mizigo utakayoacha katika ulinzi KIA kwa uhamishaji wa korido.',
-      stepQuoteTitle: 'Nukuu yako',
-      stepQuoteLead: 'Jumla wazi kabla ya kushiriki maelezo ya safari.',
-      stepTravelTitle: 'Safari yako',
-      stepTravelLead: 'Kuwasili KIA, ndege ya Zanzibar, na hoteli — wewe unasafiri; mizigo inaenda tofauti na shirika la ndege na kumalizia hotelini.',
-      stepConfirmTitle: 'Thibitisha na lipa',
-      stepConfirmLead: 'Lipa ada ya huduma ya GoLyt sasa. Malipo ya shehena hushughulikiwa na Fedha kabla ya kuondoka.',
-      stepDoneTitle: 'Uhifadhi umekamilika',
-      stepDoneLead: 'Malipo yamethibitishwa. Hivi ndivyo korido inavyoendelea.',
-      product: 'Bidhaa',
-      bags: 'Idadi ya mizigo',
-      bagHint: 'Hesabu mizigo utakayoacha KIA ili ihamishwe tofauti kupitia shirika la ndege.',
-      estimatedWeight: 'Uzito unaokadiriwa kwa mzigo (kg)',
-      estimatedWeightHint: 'Si lazima. Hutumika kukadiria uzito wa ziada juu ya kiwango kinachoruhusiwa.',
-      estimatedWeightPlaceholder: 'mf. 23',
-      perBag: 'kwa mzigo',
-      continueQuote: 'Endelea kupata nukuu',
-      quote: 'Pata nukuu',
-      quoteReady: 'Nukuu iko tayari',
-      quoteSummary: 'Muhtasari wa nukuu',
-      quoteBase: 'Msingi',
-      quoteExcess: 'Uzito wa ziada',
-      quoteTotalLine: 'Jumla',
-      expires: 'Inatumika hadi',
-      changeSelection: 'Badilisha idadi ya mizigo',
-      continueTravel: 'Endelea na nukuu hii',
-      travel: 'Maelezo ya safari',
-      arrivalGroup: 'Kuwasili Kilimanjaro',
-      znzGroup: 'Kuendelea Zanzibar',
-      extrasGroup: 'Maelezo ya hiari',
-      flight: 'Ndege ya kuwasili kimataifa',
-      kiaDate: 'Tarehe ya kuwasili KIA',
-      znzDate: 'Tarehe ya kuwasili Zanzibar',
-      znzDeparture: 'Tarehe ya kuondoka Zanzibar',
+      stepBagsTitle: 'Ihre Reise',
+      stepBagsLead: 'Kilimanjaro (JRO) zum Sansibar-Hotel. Wie viele Gepäckstücke geben Sie ab?',
+      stepQuoteTitle: 'Gepäckangebot',
+      stepQuoteLead: 'Transparenter Gesamtbetrag vor den Gastdaten.',
+      stepTravelTitle: 'Gastdaten',
+      stepTravelLead: 'JRO-Ankunft, Sansibar-Flug und Hotel — Sie reisen leicht; Gepäck endet im Hotel.',
+      stepConfirmTitle: 'Zahlung',
+      stepConfirmLead: 'Zahlen Sie jetzt die GoLyt-Servicegebühr. Die Airline-Zahlung übernimmt Finance vor dem Abflug.',
+      stepDoneTitle: 'Gebucht',
+      stepDoneLead: 'Zahlung bestätigt. So geht es auf dem Korridor weiter.',
+      product: 'Produkt',
+      bags: 'Anzahl Gepäckstücke',
+      bagHint: 'Anzahl der Stücke, die Sie am JRO zur separaten Airline-Übergabe lassen.',
+      estimatedWeight: 'Geschätztes Gewicht pro Stück (kg)',
+      estimatedWeightHint: 'Optional. Für Übergewicht über der Freimenge.',
+      estimatedWeightPlaceholder: 'z. B. 23',
+      perBag: 'pro Gepäckstück',
+      continueQuote: 'Weiter zu Gastdaten',
+      quote: 'Angebot holen',
+      quoteReady: 'Angebot bereit',
+      quoteSummary: 'Angebotsübersicht',
+      quoteBase: 'Basis',
+      quoteExcess: 'Übergewicht',
+      quoteTotalLine: 'Gesamt',
+      expires: 'Gültig bis',
+      changeSelection: 'Anzahl ändern',
+      continueTravel: 'Gepäck bestätigen und zur Zahlung',
+      travel: 'Reisedaten',
+      arrivalGroup: 'JRO-Ankunft',
+      znzGroup: 'Weiter nach Sansibar',
+      extrasGroup: 'Optionale Angaben',
+      flight: 'Internationaler Ankunftsflug',
+      kiaDate: 'JRO-Ankunftsdatum',
+      znzDate: 'Ankunft Sansibar',
+      znzDeparture: 'Abreise Sansibar',
       bagTravelHint:
-        'Mizigo inaruka siku baada ya kuwasili Zanzibar, ndani ya siku mbili, na kabla ya kuondoka kwako.',
-      stayDatesRequired: 'Weka tarehe za kuwasili KIA, kuwasili Zanzibar, na kuondoka Zanzibar.',
-      znzBeforeKia: 'Kuwasili Zanzibar lazima iwe siku ya kuwasili KIA au baadaye.',
+        'Gepäck fliegt am Tag nach Ihrer Ankunft in Sansibar, innerhalb von zwei Tagen und vor Ihrer Abreise.',
+      stayDatesRequired: 'JRO-Ankunft, Sansibar-Ankunft und -Abreise eingeben.',
+      znzBeforeKia: 'Sansibar-Ankunft muss am oder nach dem JRO-Ankunftsdatum liegen.',
       departureTooSoon:
-        'Kuondoka Zanzibar lazima iwe angalau siku mbili baada ya kuwasili Zanzibar ili mizigo iweze kuhamishwa.',
-      znzFlight: 'Ndege ya Zanzibar',
-      addFlightOption: 'Nyingine / ongeza ndege…',
-      addIntlFlight: 'Andika ndege yako ya kuwasili (mf. KQ 480)',
-      addZnzFlight: 'Andika ndege yako ya Zanzibar (mf. PW 714)',
-      operator: 'Opereta wa utalii',
-      operatorPlaceholder: 'Chagua opereta wa utalii (si lazima)',
-      addOperatorOption: 'Nyingine / ongeza opereta…',
-      addOperatorPrompt: 'Andika jina la opereta wako wa utalii',
-      reference: 'Rejea ya uhifadhi',
-      hotel: 'Hoteli Zanzibar',
-      hotelRequired: 'Chagua hoteli yako Zanzibar — mizigo inapelekwa huko.',
-      addHotelOption: 'Nyingine / ongeza hoteli…',
-      addHotelPrompt: 'Andika jina la hoteli yako Zanzibar',
-      notes: 'Maelezo kwa maafisa',
-      back: 'Rudi',
-      create: 'Unda uhifadhi',
-      needAccountTitle: 'Karibu ukamilike',
-      needAccount: 'Ingia au fungua akaunti bure ili kugeuza nukuu hii kuwa uhifadhi. Nukuu yako itabaki tayari.',
-      signInCta: 'Ingia kuendelea',
-      payProvider: 'Njia ya malipo',
-      mobileMoney: 'Pesa za simu',
-      card: 'Kadi (CRDB)',
-      payStub: 'Lipa sasa',
-      payNote: 'Wasafiri wengi hulipa kwa kadi kupitia malipo ya mtandaoni ya CRDB Bank. Hii ni ada ya huduma ya GoLyt — malipo ya shehena hukamilishwa baadaye na Fedha kabla ya ndege.',
-      bookingReady: 'Uhifadhi umeundwa',
-      bookingReadyBody: 'Safari yako imehifadhiwa. Kamilisha malipo ili kuthibitisha na kufungua uhifadhi kwa maafisa wa KIA.',
-      paidReady: 'Malipo yamethibitishwa',
-      nextKia: 'KIA, kabidhi mizigo kwa afisa wa GoLyt. Wataifunga muhuri na kuandaa shehena kwa Fedha.',
-      nextTrack: 'Baada ya kupokelewa utapata kiungo cha faragha cha kufuatilia kila mzigo.',
-      nextHotel: 'Zanzibar, mizigo inapelekwa hotelini kwenye uhifadhi wako — si dawati la kuchukua.',
-      viewAccount: 'Angalia uhifadhi wangu',
-      goTrack: 'Fungua ufuatiliaji',
-      bookAnother: 'Weka nafasi nyingine',
-      quoting: 'Inatafuta nukuu yako…',
-      creating: 'Inaunda uhifadhi…',
-      paying: 'Inaanza malipo…',
-      emptyPricing: 'Bei ya rejareja haipatikani bado. Tafadhali rudi baadaye.',
-      retryPricing: 'Jaribu tena',
-      quoteKept: 'Nukuu yako imehifadhiwa. Baada ya kuingia, tutakurudisha ili ukamilishe uhifadhi.',
-      resumeTitle: 'Kamilisha uhifadhi wako',
-      resumeBody: 'Una nukuu iliyohifadhiwa. Endelea kuongeza maelezo ya safari na unda uhifadhi.',
-      resumeCta: 'Endelea uhifadhi',
-      resumeReady: 'Karibu tena — nukuu yako iko tayari. Ongeza maelezo ya safari ili kuunda uhifadhi.',
-      declarationsTitle: 'Masharti na tamko',
-      termsAccept: 'Ninakubali masharti ya huduma ya GoLyt',
-      personalEffects: 'Ninatamka mizigo ina vitu binafsi tu (hakuna marufuku)',
-      termsRequired: 'Kubali masharti ili kuendelea.',
-      personalEffectsRequired: 'Thibitisha tamko la vitu binafsi ili kuendelea.'
+        'Sansibar-Abreise muss mindestens zwei Tage nach der Ankunft liegen, damit Gepäck transferiert werden kann.',
+      znzFlight: 'Sansibar-Flug',
+      addFlightOption: 'Andere / Flug hinzufügen…',
+      addIntlFlight: 'Internationalen Ankunftsflug eingeben (z. B. KQ 480)',
+      addZnzFlight: 'Sansibar-Flug eingeben (z. B. PW 714)',
+      operator: 'Reiseveranstalter',
+      operatorPlaceholder: 'Reiseveranstalter wählen (optional)',
+      addOperatorOption: 'Andere / Veranstalter hinzufügen…',
+      addOperatorPrompt: 'Namen des Reiseveranstalters eingeben',
+      reference: 'Buchungsreferenz',
+      hotel: 'Sansibar-Hotel',
+      hotelRequired: 'Sansibar-Hotel wählen — dorthin wird zugestellt.',
+      addHotelOption: 'Andere / Hotel hinzufügen…',
+      addHotelPrompt: 'Namen des Sansibar-Hotels eingeben',
+      notes: 'Hinweise für Mitarbeitende',
+      back: 'Zurück',
+      create: 'Buchung erstellen',
+      needAccountTitle: 'Fast geschafft',
+      needAccount: 'Anmelden oder kostenloses Konto erstellen, um das Angebot zur Buchung zu machen.',
+      signInCta: 'Anmelden und weiter',
+      payProvider: 'Zahlungsart',
+      mobileMoney: 'Mobile Money',
+      card: 'Karte (CRDB)',
+      payStub: 'Jetzt zahlen',
+      payNote: 'Die meisten zahlen per Karte über CRDB. Das ist die GoLyt-Servicegebühr — die Airline-Zahlung folgt später durch Finance.',
+      bookingReady: 'Buchung erstellt',
+      bookingReadyBody: 'Reise reserviert. Zahlung abschließen, damit Mitarbeitende am JRO annehmen können.',
+      paidReady: 'Zahlung bestätigt',
+      nextKia: 'Am JRO Gepäck an GoLyt übergeben. Versiegelung und Finance-Vorbereitung folgen.',
+      nextTrack: 'Nach der Annahme erhalten Sie einen privaten Tracking-Link pro Stück.',
+      nextHotel: 'In Sansibar wird an das Hotel Ihrer Buchung geliefert — kein Abholschalter.',
+      viewAccount: 'Meine Buchungen',
+      goTrack: 'Tracking öffnen',
+      bookAnother: 'Weitere Reise buchen',
+      quoting: 'Angebot wird erstellt…',
+      creating: 'Buchung wird erstellt…',
+      paying: 'Zahlung startet…',
+      emptyPricing: 'Endkundenpreise noch nicht verfügbar. Bitte später erneut prüfen.',
+      retryPricing: 'Erneut versuchen',
+      quoteKept: 'Ihr Angebot ist gespeichert. Nach dem Anmelden geht es weiter.',
+      resumeTitle: 'Buchung abschließen',
+      resumeBody: 'Sie haben ein gespeichertes Angebot. Weiter zu Reisedaten und Buchung.',
+      resumeCta: 'Buchung fortsetzen',
+      resumeReady: 'Willkommen zurück — Angebot bereit. Reisedaten ergänzen.',
+      declarationsTitle: 'Bedingungen & Erklärung',
+      termsAccept: 'Ich akzeptiere die GoLyt-Nutzungsbedingungen',
+      personalEffects: 'Ich erkläre, dass nur persönliche Gegenstände enthalten sind (keine verbotenen Items)',
+      termsRequired: 'Bedingungen akzeptieren, um fortzufahren.',
+      personalEffectsRequired: 'Persönliche-Effekten-Erklärung bestätigen.'
     },
     track: {
-      title: 'Ufuatiliaji wa mzigo',
-      lead: 'Fuatilia sasisho za ulinzi wenye muhuri kwa mizigo inayohamishwa tofauti kupitia shirika la ndege hadi hotelini. Weka msimbo wa mzigo na tokeni ya faragha kutoka ujumbe wa GoLyt au afisa.',
-      code: 'Msimbo wa mzigo',
-      token: 'Tokeni ya ufuatiliaji',
-      submit: 'Onyesha hali',
-      updated: 'Ilisasishwa mwisho',
-      pickup: 'Uchukuaji',
-      timeline: 'Ratiba ya ulinzi',
-      openPage: 'Fungua ukurasa wa ufuatiliaji'
+      title: 'Gepäck-Tracking',
+      lead: 'Versiegelte Statusupdates für Gepäck JRO → ZNZ Hotel. Gepäcknummer (und Token aus Nachricht oder von Mitarbeitenden) eingeben.',
+      code: 'Gepäcknummer',
+      token: 'Tracking-Token',
+      submit: 'Gepäck verfolgen',
+      updated: 'Zuletzt aktualisiert',
+      pickup: 'Zustellung',
+      timeline: 'Statuszeitlinie',
+      openPage: 'Druckbare Track-Seite öffnen',
+      supportCta: 'Hilfe nötig? GoLyt Support kontaktieren',
+      itineraryTitle: 'Reiseplan',
+      itineraryBody: 'Flug- und Hoteldaten erscheinen hier, wenn mit der Buchung verknüpft.',
+      itineraryStub: 'Reiseplan erscheint, sobald das Gepäck mit einer bezahlten Buchung verknüpft ist.',
+      notificationsTitle: 'Benachrichtigungen',
+      notificationsBody: 'Statusmeldungen für dieses Gepäck.',
+      notificationsStub: 'E-Mail- und SMS-Hinweise sind für gebuchte Reisen aktiv. Prüfen Sie Ihren Posteingang.',
+      milestones: [
+        'Am Kilimanjaro (JRO) abgegeben',
+        'Abflug JRO → ZNZ',
+        'In Sansibar empfangen',
+        'Unterwegs zum Hotel',
+        'Im Hotel zugestellt'
+      ]
     },
     account: {
-      title: 'Akaunti yako',
-      leadGuest: 'Ingia kusimamia uhifadhi, au fungua akaunti bure kabla ya kuacha mizigo KIA.',
-      leadSignedIn: 'Wasifu wako na uhifadhi wa korido — nukuu, malipo, KIA, kisha uwasilishaji hotelini Zanzibar.',
-      signIn: 'Ingia',
-      register: 'Jisajili',
-      fullName: 'Jina kamili',
-      email: 'Barua pepe',
-      phone: 'Simu',
-      password: 'Nenosiri',
-      showPassword: 'Onyesha nenosiri',
-      hidePassword: 'Ficha nenosiri',
-      forgotPassword: 'Umesahau nenosiri',
-      forgotEmail: 'Barua pepe kwa uwekaji upya',
-      forgotHint: 'Tutakutumia msimbo mfupi kwa barua pepe hii.',
-      forgotEmailTitle: 'Uwekaji upya kwa barua pepe',
-      sendEmailCode: 'Tuma msimbo kwa barua pepe',
-      sendingCode: 'Inatuma…',
-      emailCode: 'Msimbo wa barua pepe',
-      emailCodePlaceholder: 'Msimbo wa herufi 5',
-      emailCodeHint: 'Weka msimbo kutoka barua pepe, kisha weka nenosiri jipya.',
-      emailCodeRequired: 'Weka msimbo wa barua pepe kuendelea.',
-      continueToPassword: 'Endelea',
-      backToCode: 'Rudi kwenye msimbo wa barua pepe',
-      newPassword: 'Nenosiri jipya',
-      passwordRequirements: 'Mahitaji ya nenosiri',
-      passwordUpdated: 'Nenosiri limesasishwa',
-      setNewPassword: 'Weka nenosiri jipya',
-      savingPassword: 'Inahifadhi…',
-      resendEmail: 'Tuma barua pepe tena',
-      nationality: 'Uraia',
-      passport: 'Nambari ya pasipoti',
-      createAccount: 'Unda akaunti',
-      signOut: 'Toka',
-      bookings: 'Uhifadhi wangu',
-      bookingsCount: 'Uhifadhi {n}',
-      noBookings: 'Hakuna uhifadhi bado.',
-      noBookingsBody: 'Ukipanga na kulipia huduma ya GoLyt, maelezo ya safari yataonekana hapa.',
-      bookCta: 'Book Luggage Transfer',
-      bookAnotherCta: 'Weka nafasi nyingine',
-      cancel: 'Ghairi uhifadhi',
-      cancelling: 'Inaghairi…',
-      depart: 'Ondoka',
-      legKia: 'KIA',
-      legZnz: 'ZNZ kuwasili',
-      receipt: 'Maelezo ya safari',
-      openNext: 'Imelipwa na iko wazi kwa maafisa wa KIA. Kabidhi mizigo Kilimanjaro — viungo vya ufuatiliaji vinakuja baada ya kupokelewa; uwasilishaji ni hotelini.',
-      pendingPay: 'Inasubiri malipo yako. Kamilisha malipo kwenye Kitabu ili kufungua uhifadhi kwa maafisa.',
-      trackCta: 'Fuatilia mzigo',
+      title: 'Ihr Konto',
+      leadGuest: 'Anmelden, um Buchungen zu verwalten, oder kostenloses Konto vor der Abgabe am JRO erstellen.',
+      leadSignedIn: 'Profil und Korridor-Buchungen — Angebot, zahlen, JRO-Annahme, Hotelzustellung in Sansibar.',
+      signIn: 'Anmelden',
+      register: 'Registrieren',
+      fullName: 'Vollständiger Name',
+      email: 'E-Mail',
+      phone: 'Telefon',
+      password: 'Passwort',
+      showPassword: 'Passwort zeigen',
+      hidePassword: 'Passwort verbergen',
+      forgotPassword: 'Passwort vergessen',
+      forgotEmail: 'E-Mail für Reset',
+      forgotHint: 'Wir senden einen kurzen Code an diese Adresse.',
+      forgotEmailTitle: 'E-Mail-Reset',
+      sendEmailCode: 'E-Mail-Code senden',
+      sendingCode: 'Wird gesendet…',
+      emailCode: 'E-Mail-Code',
+      emailCodePlaceholder: '5-stelliger Code',
+      emailCodeHint: 'Code aus der E-Mail eingeben, dann neues Passwort setzen.',
+      emailCodeRequired: 'E-Mail-Code eingeben, um fortzufahren.',
+      continueToPassword: 'Weiter',
+      backToCode: 'Zurück zum E-Mail-Code',
+      newPassword: 'Neues Passwort',
+      passwordRequirements: 'Passwortanforderungen',
+      passwordUpdated: 'Passwort aktualisiert',
+      setNewPassword: 'Neues Passwort setzen',
+      savingPassword: 'Wird gespeichert…',
+      resendEmail: 'E-Mail erneut senden',
+      nationality: 'Staatsangehörigkeit',
+      passport: 'Passnummer',
+      createAccount: 'Konto erstellen',
+      signOut: 'Abmelden',
+      bookings: 'Meine Buchungen',
+      bookingsCount: '{n} Buchungen',
+      noBookings: 'Noch keine Buchungen.',
+      noBookingsBody: 'Nach Buchung und Zahlung erscheinen Ihre Reisen hier.',
+      bookCta: 'Transfer buchen',
+      bookAnotherCta: 'Weitere buchen',
+      cancel: 'Buchung stornieren',
+      cancelling: 'Wird storniert…',
+      depart: 'Abflug',
+      legKia: 'JRO',
+      legZnz: 'ZNZ Ankunft',
+      receipt: 'Reisedetails',
+      openNext: 'Bezahlt und offen für JRO-Mitarbeitende. Gepäck am Kilimanjaro abgeben — Tracking-Links nach Annahme; Zustellung im Hotel.',
+      pendingPay: 'Zahlung ausstehend. Auf Buchen zahlen, damit Mitarbeitende annehmen können.',
+      trackCta: 'Gepäck verfolgen',
       status: {
-        open: 'Wazi',
-        pending_payment: 'Inasubiri malipo',
-        cancelled: 'Imeghairiwa',
-        completed: 'Imekamilika',
-        closed: 'Imefungwa',
-        paid: 'Imelipwa'
+        open: 'Offen',
+        pending_payment: 'Zahlung ausstehend',
+        cancelled: 'Storniert',
+        completed: 'Abgeschlossen',
+        closed: 'Geschlossen',
+        paid: 'Bezahlt'
       }
     },
     support: {
-      title: 'Msaada',
-      lead: 'Wasiliana na GoLyt kuhusu uhifadhi, mzigo, au uchukuaji. Wasafiri walioingia hupata uzi wa faragha.',
-      needAccountTitle: 'Ingia kwa tiketi',
-      needAccount: 'Fungua au ingia kwenye akaunti yako ili kufungua tiketi ya msaada na kufuatilia majibu.',
-      signInCta: 'Nenda akaunti',
-      openTicket: 'Fungua tiketi',
-      composeLead: 'Eleza unachohitaji. Jumuisha nambari ya uhifadhi ikiwa unayo.',
-      sending: 'Inatuma…',
-      sent: 'Tiketi imetumwa — tutafuatilia kwenye uzi huu.',
-      yourTickets: 'Tiketi zako',
-      noTickets: 'Hakuna tiketi bado.'
+      title: 'Support',
+      lead: 'Schreiben Sie GoLyt zu Buchung, Gepäck oder Zustellung. Angemeldete Reisende erhalten einen privaten Ticket-Thread.',
+      needAccountTitle: 'Für Tickets anmelden',
+      needAccount: 'Konto erstellen oder anmelden, um ein Support-Ticket zu öffnen und Antworten zu verfolgen.',
+      signInCta: 'Zum Konto',
+      openTicket: 'Ticket öffnen',
+      composeLead: 'Beschreiben Sie Ihr Anliegen. Buchungsnummer angeben, falls vorhanden.',
+      sending: 'Wird gesendet…',
+      sent: 'Ticket gesendet — wir antworten in diesem Thread.',
+      yourTickets: 'Ihre Tickets',
+      noTickets: 'Noch keine Tickets.'
     },
     footer: {
-      rights: 'GoLyt majaribio · Wewe KIA → Zanzibar · Mizigo kwa ndege · Ufuatiliaji',
-      ops: 'Maafisa hutumia programu na koni ya GoLyt.',
-      explore: 'Gundua',
-      travel: 'Safari',
-      company: 'Kampuni'
+      rights: 'GoLyt · Leicht reisen. Mehr entdecken. · JRO → ZNZ Hotel',
+      ops: 'Mitarbeitende nutzen GoLyt Ops-App und Konsole.',
+      discover: 'Entdecken',
+      support: 'Support'
     },
     common: {
-      select: 'Chagua…',
-      error: 'Kuna hitilafu.',
-      needQuote: 'Pata nukuu kwanza.'
+      select: 'Auswählen…',
+      error: 'Etwas ist schiefgelaufen.',
+      needQuote: 'Zuerst ein Angebot holen.'
     }
   }
+
 }
 
 export function createI18n(initial = 'en') {
-  let lang = initial === 'sw' ? 'sw' : 'en'
+  let lang = initial === 'de' ? 'de' : 'en'
   const listeners = new Set()
 
   return {
@@ -854,15 +931,15 @@ export function createI18n(initial = 'en') {
       return lang
     },
     t() {
-      return messages[lang]
+      return messages[lang] || messages.en
     },
     setLang(next) {
-      lang = next === 'sw' ? 'sw' : 'en'
+      lang = next === 'de' ? 'de' : 'en'
       localStorage.setItem('golyt_lang', lang)
       listeners.forEach((fn) => fn(lang))
     },
     toggle() {
-      this.setLang(lang === 'en' ? 'sw' : 'en')
+      this.setLang(lang === 'en' ? 'de' : 'en')
     },
     subscribe(fn) {
       listeners.add(fn)
@@ -872,5 +949,11 @@ export function createI18n(initial = 'en') {
 }
 
 export function loadSavedLang() {
-  return localStorage.getItem('golyt_lang') === 'sw' ? 'sw' : 'en'
+  const saved = localStorage.getItem('golyt_lang')
+  if (saved === 'de') return 'de'
+  // Migrate legacy SW preference to EN
+  if (saved === 'sw') {
+    localStorage.setItem('golyt_lang', 'en')
+  }
+  return 'en'
 }

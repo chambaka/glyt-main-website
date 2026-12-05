@@ -134,7 +134,7 @@ onUnmounted(() => {
         @navigate="navigate"
         @retry-pricing="loadPricing"
       />
-      <TrackPage v-else-if="page === 'track'" :t="t" />
+      <TrackPage v-else-if="page === 'track'" :t="t" @navigate="navigate" />
       <AccountPage v-else-if="page === 'account'" :t="t" @navigate="navigate" />
       <SupportPage v-else-if="page === 'support'" :t="t" @navigate="navigate" />
       <PartnerPage v-else-if="page === 'partner'" :t="t" />

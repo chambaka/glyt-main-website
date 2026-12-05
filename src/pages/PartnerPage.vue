@@ -99,6 +99,32 @@ const wholesaleHint = computed(() => {
   return `Business Partner rate: ${currency} ${(Number(rate) / 100).toFixed(2)} per bag`
 })
 
+const wholesalePreview = computed(() => {
+  const rate = partner.value?.wholesaleRateMinor
+  if (rate == null) return null
+  const bags = Math.max(1, Number(bookingForm.value.bagCount) || 1)
+  const currency = partner.value?.currency || 'USD'
+  const totalMinor = Number(rate) * bags
+  const guestFacing = bookingForm.value.guestFacingAmountMinor
+  return {
+    bags,
+    perBag: money(rate, currency),
+    wholesaleTotal: money(totalMinor, currency),
+    guestFacing:
+      guestFacing != null && guestFacing !== '' && Number.isFinite(Number(guestFacing))
+        ? money(Number(guestFacing), currency)
+        : null
+  }
+})
+
+const reportsSummary = computed(() => {
+  const paid = dashboard.value?.paidBookingCount ?? 0
+  const total = dashboard.value?.bookingCount ?? 0
+  const bags = dashboard.value?.bagEstimate ?? 0
+  const revenue = money(dashboard.value?.totalPaidMinor, partner.value?.currency || 'USD')
+  return { paid, total, bags, revenue }
+})
+
 const partnerTitle = computed(
   () => partner.value?.displayName || partner.value?.legalName || 'Partner portal'
 )
@@ -116,12 +142,13 @@ const navItems = [
   { id: 'customers', label: 'Customers' },
   { id: 'tracking', label: 'Tracking' },
   { id: 'revenue', label: 'Revenue' },
+  { id: 'reports', label: 'Reports' },
   { id: 'settings', label: 'Settings' }
 ]
 
 async function refreshPanel(name) {
   if (!signedIn.value) return
-  if (name === 'dashboard') await loadDashboard()
+  if (name === 'dashboard' || name === 'reports') await loadDashboard()
   if (name === 'bookings') await loadBookings()
   if (name === 'customers') await loadCustomers()
   if (name === 'revenue') await loadPayments()
@@ -502,6 +529,32 @@ function signOut() {
         </ul>
       </div>
 
+      <div v-else-if="panel === 'reports'" class="cardish">
+        <h3>Reports</h3>
+        <p class="muted">Summary of partner booking activity. Export tools will follow in a later release.</p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="muted tiny">Total bookings</span>
+            <strong>{{ reportsSummary.total }}</strong>
+          </div>
+          <div class="kpi">
+            <span class="muted tiny">Paid</span>
+            <strong>{{ reportsSummary.paid }}</strong>
+          </div>
+          <div class="kpi">
+            <span class="muted tiny">Bag estimate</span>
+            <strong>{{ reportsSummary.bags }}</strong>
+          </div>
+          <div class="kpi">
+            <span class="muted tiny">Revenue</span>
+            <strong>{{ reportsSummary.revenue }}</strong>
+          </div>
+        </div>
+        <div class="auth-actions-row" style="margin-top: 1rem">
+          <button type="button" class="ghost" disabled title="Coming soon">Export CSV (soon)</button>
+        </div>
+      </div>
+
       <div v-else-if="panel === 'settings'" class="cardish">
         <h3>Settings</h3>
         <dl class="settings-grid">
@@ -550,6 +603,17 @@ function signOut() {
           placeholder="e.g. 23"
         />
 
+        <aside v-if="wholesalePreview" class="wholesale-preview">
+          <p>
+            <strong>{{ wholesalePreview.bags }}</strong> × {{ wholesalePreview.perBag }}
+            = <strong>{{ wholesalePreview.wholesaleTotal }}</strong>
+            <span class="muted"> wholesale</span>
+          </p>
+          <p v-if="wholesalePreview.guestFacing" class="muted">
+            Guest-facing display: <strong>{{ wholesalePreview.guestFacing }}</strong>
+          </p>
+        </aside>
+
         <label>Package mode</label>
         <select v-model="bookingForm.packageMode">
           <option value="INCLUDED">Included in package</option>
@@ -561,18 +625,18 @@ function signOut() {
           type="number"
           min="0"
           step="1"
-          placeholder="e.g. 9900"
+          placeholder="e.g. 15130 for $151.30"
         />
 
         <label>International arrival flight</label>
         <input v-model="bookingForm.internationalArrivalFlight" required />
-        <label>KIA arrival date</label>
+        <label>JRO arrival date</label>
         <DateField v-model="bookingForm.kiaArrivalDate" required />
         <label>Zanzibar travel date</label>
         <DateField v-model="bookingForm.zanzibarTravelDate" required />
         <label>Zanzibar departure date</label>
         <DateField v-model="bookingForm.zanzibarDepartureDate" required />
-        <label>Zanzibar hotel</label>
+        <label>Zanzibar hotel (JRO → ZNZ)</label>
         <input v-model="bookingForm.zanzibarHotel" required />
         <label>Notes</label>
         <textarea v-model="bookingForm.notes" rows="2" />
@@ -671,5 +735,15 @@ function signOut() {
 }
 .tiny {
   font-size: 0.85rem;
+}
+.wholesale-preview {
+  margin: 0.75rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 165, 232, 0.28);
+  background: rgba(0, 165, 232, 0.08);
+}
+.wholesale-preview p {
+  margin: 0.2rem 0;
 }
 </style>
