@@ -162,7 +162,7 @@ const messages = {
       title: 'Pricing',
       lead: 'Transparent quotes before you commit. Amounts shown are the configured retail price.',
       per: 'per bag',
-      note: 'Final charge follows your quotation. Card (CRDB) is the primary method; mobile money is also available.',
+      note: 'Final charge follows your quotation. Card is the primary method; mobile money is also available.',
       empty: 'Retail pricing is not available yet. Please check back shortly.',
       loading: 'Loading pricing…'
     },
@@ -584,7 +584,7 @@ const messages = {
       title: 'Bei',
       lead: 'Nukuu wazi kabla ya kujitolea. Bei zinazoonyeshwa ni bei ya rejareja iliyosanidiwa.',
       per: 'kwa mzigo',
-      note: 'Malipo ya mwisho yatafuata nukuu yako. Kadi (CRDB) ndiyo njia kuu; pesa za simu zinapatikana pia.',
+      note: 'Malipo ya mwisho yatafuata nukuu yako. Kadi ndiyo njia kuu; pesa za simu zinapatikana pia.',
       empty: 'Bei ya rejareja haipatikani bado. Tafadhali rudi baadaye.',
       loading: 'Inapakia bei…'
     },
