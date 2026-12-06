@@ -2327,7 +2327,7 @@ input:focus, select:focus, textarea:focus {
 
 .footer-cols {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px 18px;
   padding: 18px 16px 16px;
   border-radius: 20px;
@@ -2337,6 +2337,43 @@ input:focus, select:focus, textarea:focus {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 14px 32px rgba(6, 43, 79, 0.05);
+}
+
+/* —— WhatsApp FAB —— */
+.whatsapp-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(18, 140, 126, 0.35);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.whatsapp-fab svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .whatsapp-fab span { display: none; }
+  .whatsapp-fab {
+    padding: 14px;
+    border-radius: 50%;
+  }
 }
 
 .footer-col {
@@ -2512,7 +2549,7 @@ input:focus, select:focus, textarea:focus {
   .nav-drawer:not([hidden]) { display: flex; }
 
   .footer-inner { grid-template-columns: 1fr; gap: 18px; }
-  .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand-card { display: grid; gap: 4px; }
   .footer-cta { justify-self: start; margin-top: 6px; }
 }
@@ -2547,21 +2584,74 @@ input:focus, select:focus, textarea:focus {
 
 @media (max-width: 720px) {
   .footer-cols {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px 12px;
   }
   .footer-col + .footer-col {
-    border-left: 0;
-    border-top: 1px solid rgba(212, 228, 239, 0.95);
-    padding-left: 6px;
-    padding-top: 14px;
+    border-left: 1px solid rgba(212, 228, 239, 0.95);
+    border-top: 0;
+    padding-left: 12px;
+    padding-top: 4px;
+  }
+  .footer-col h3 {
+    padding: 0 6px;
+    font-size: 0.72rem;
+  }
+  .footer-col button,
+  .footer-links button {
+    padding: 6px 8px;
+    font-size: 0.9rem;
   }
 }
 
 @media (max-width: 560px) {
   .brand-logo { height: 40px; }
   .hero-logo { width: min(220px, 78vw); }
-  .footer-bar { align-items: flex-start; flex-direction: column; }
+  .site-footer {
+    margin-top: 36px;
+    padding-top: 20px;
+  }
+  .footer-brand-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+  .footer-blurb,
+  .footer-cta {
+    display: none;
+  }
+  .footer-tag {
+    margin: 0;
+    font-size: 0.78rem;
+  }
+  .footer-logo img { height: 40px; }
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 10px 8px;
+    border-radius: 16px;
+  }
+  .footer-col {
+    gap: 4px;
+    padding: 2px 4px;
+  }
+  .footer-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 4px calc(20px + env(safe-area-inset-bottom, 0px));
+    font-size: 0.82rem;
+  }
+  .shell {
+    padding-bottom: 72px;
+  }
+  .footer-bar-links {
+    gap: 6px;
+  }
+  .footer-bar-links button {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
 }
 
 /* —— Traveller guide —— */

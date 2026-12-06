@@ -168,13 +168,44 @@ const messages = {
       loading: 'Loading product…'
     },
     homePricing: {
-      title: 'Transparent pricing',
+      title: 'Simple, transparent pricing',
       amount: '$89',
-      per: 'Per bag',
+      per: 'Per bag · Up to 20 kg',
       allowance: 'Up to 20 kg included',
       excess: '$4 per additional kg',
       cta: 'Book Your Transfer',
-      note: '$89 per bag · up to 20 kg · $4 per additional kg'
+      note: '$89 per bag · up to 20 kg · $4 per additional kg',
+      includes: [
+        'Collection at Kilimanjaro Airport',
+        'Secure baggage handling',
+        'Airline transfer to Zanzibar',
+        'Verified baggage tracking',
+        'Delivery to your Zanzibar hotel'
+      ]
+    },
+    homePartners: {
+      kicker: 'GoLyt Business Partners',
+      title: 'Elevate your guests’ experience.',
+      lead: 'Partner with GoLyt to offer seamless luggage transfers between Kilimanjaro and Zanzibar — safari travel-light, hotel delivery included.',
+      audiences: [
+        'International tour operators',
+        'Destination management companies',
+        'Travel agencies',
+        'Hotel partners'
+      ],
+      benefits: 'Dedicated dashboard · Preferential commercial terms · Individual and group bookings · Verified tracking · Performance reporting',
+      ctaJoin: 'Become a Business Partner',
+      ctaLogin: 'Existing Partner Login'
+    },
+    homeFaq: {
+      title: 'Frequently asked questions',
+      lead: 'Quick answers about safari travel-light and hotel delivery.',
+      more: 'See all Safety & FAQs'
+    },
+    whatsapp: {
+      label: 'Chat on WhatsApp',
+      href: 'https://wa.me/255777000111',
+      message: 'Hello GoLyt — I have a question about luggage transfer to my Zanzibar hotel.'
     },
     homeTrack: {
       title: 'Track your bag',
@@ -631,13 +662,44 @@ const messages = {
       loading: 'Produkt wird geladen…'
     },
     homePricing: {
-      title: 'Transparente Preise',
+      title: 'Einfache, transparente Preise',
       amount: '89 $',
-      per: 'Pro Gepäckstück',
+      per: 'Pro Gepäckstück · Bis 20 kg',
       allowance: 'Bis 20 kg inklusive',
       excess: '4 $ je zusätzlichem kg',
       cta: 'Transfer buchen',
-      note: '89 $ pro Gepäckstück · bis 20 kg · 4 $ je zusätzlichem kg'
+      note: '89 $ pro Gepäckstück · bis 20 kg · 4 $ je zusätzlichem kg',
+      includes: [
+        'Annahme am Kilimanjaro Airport',
+        'Sichere Gepäckhandhabung',
+        'Airline-Transfer nach Sansibar',
+        'Verifizierte Verfolgung',
+        'Zustellung an Ihr Sansibar-Hotel'
+      ]
+    },
+    homePartners: {
+      kicker: 'GoLyt Geschäftspartner',
+      title: 'Verbessern Sie das Erlebnis Ihrer Gäste.',
+      lead: 'Partnern Sie mit GoLyt für nahtlosen Gepäcktransfer zwischen Kilimanjaro und Sansibar — Safari leicht, Hotelzustellung inklusive.',
+      audiences: [
+        'Internationale Reiseveranstalter',
+        'Destination Management Companies',
+        'Reisebüros',
+        'Hotelpartner'
+      ],
+      benefits: 'Eigenes Dashboard · Vorzugskonditionen · Einzel- und Gruppenbuchungen · Verifiziertes Tracking · Reporting',
+      ctaJoin: 'Geschäftspartner werden',
+      ctaLogin: 'Partner-Login'
+    },
+    homeFaq: {
+      title: 'Häufige Fragen',
+      lead: 'Kurzantworten zu Safari leicht und Hotelzustellung.',
+      more: 'Alle Sicherheit & FAQ ansehen'
+    },
+    whatsapp: {
+      label: 'Per WhatsApp chatten',
+      href: 'https://wa.me/255777000111',
+      message: 'Hallo GoLyt — ich habe eine Frage zum Gepäcktransfer zu meinem Sansibar-Hotel.'
     },
     homeTrack: {
       title: 'Gepäck verfolgen',

@@ -4,8 +4,8 @@ defineProps({
 })
 const emit = defineEmits(['navigate'])
 
-const discover = ['how', 'guide', 'services', 'pricing', 'about', 'book']
-const support = ['track', 'account', 'partner', 'support', 'faq', 'contact']
+const discover = ['how', 'pricing', 'book', 'about']
+const support = ['track', 'partner', 'faq', 'contact']
 </script>
 
 <template>
@@ -62,7 +62,8 @@ const support = ['track', 'account', 'partner', 'support', 'faq', 'contact']
       <div class="footer-bar-links">
         <button type="button" @click="emit('navigate', 'terms')">{{ t.nav.terms }}</button>
         <button type="button" @click="emit('navigate', 'privacy')">{{ t.nav.privacy }}</button>
-        <button type="button" @click="emit('navigate', 'contact')">{{ t.nav.contact }}</button>
+        <button type="button" @click="emit('navigate', 'guide')">{{ t.nav.guide }}</button>
+        <button type="button" @click="emit('navigate', 'account')">{{ t.nav.account }}</button>
       </div>
     </div>
   </footer>

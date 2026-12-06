@@ -104,6 +104,9 @@ function trackFromHome() {
         <li>{{ t.homePricing.allowance }}</li>
         <li>{{ t.homePricing.excess }}</li>
       </ul>
+      <ul v-if="t.homePricing.includes?.length" class="home-price-includes">
+        <li v-for="item in t.homePricing.includes" :key="item">{{ item }}</li>
+      </ul>
       <div class="actions" style="margin-top: 1rem">
         <button type="button" @click="emit('navigate', 'book')">{{ t.homePricing.cta }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'pricing')">{{ t.nav.pricing }}</button>
@@ -132,6 +135,34 @@ function trackFromHome() {
     <p class="muted tiny">
       <button class="linkish" type="button" @click="emit('navigate', 'track')">{{ t.homeTrack.tokenHint }}</button>
     </p>
+  </section>
+
+  <section v-if="t.homePartners" class="section home-partners">
+    <p class="partner-kicker">{{ t.homePartners.kicker }}</p>
+    <h2>{{ t.homePartners.title }}</h2>
+    <p class="lead">{{ t.homePartners.lead }}</p>
+    <ul class="partner-audiences">
+      <li v-for="item in t.homePartners.audiences" :key="item">{{ item }}</li>
+    </ul>
+    <p class="partner-benefits">{{ t.homePartners.benefits }}</p>
+    <div class="actions">
+      <button type="button" @click="emit('navigate', 'partner')">{{ t.homePartners.ctaJoin }}</button>
+      <button class="ghost" type="button" @click="emit('navigate', 'partner')">{{ t.homePartners.ctaLogin }}</button>
+    </div>
+  </section>
+
+  <section v-if="t.homeFaq && t.faq?.items?.length" class="section narrow home-faq">
+    <h2>{{ t.homeFaq.title }}</h2>
+    <p class="lead">{{ t.homeFaq.lead }}</p>
+    <div class="home-faq-list">
+      <details v-for="item in t.faq.items.slice(0, 4)" :key="item.q">
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a }}</p>
+      </details>
+    </div>
+    <div class="actions" style="margin-top: 1rem">
+      <button class="ghost" type="button" @click="emit('navigate', 'faq')">{{ t.homeFaq.more }}</button>
+    </div>
   </section>
 </template>
 
@@ -286,6 +317,96 @@ function trackFromHome() {
   gap: 0.5rem 1.25rem;
   font-weight: 600;
   color: #3d5368;
+}
+.home-price-includes {
+  list-style: none;
+  margin: 1.1rem auto 0;
+  padding: 0;
+  max-width: 26rem;
+  text-align: left;
+  display: grid;
+  gap: 0.45rem;
+}
+.home-price-includes li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy, #062b4f);
+}
+.home-price-includes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--sky, #00a5e8);
+}
+.home-partners {
+  background:
+    radial-gradient(680px 280px at 8% 0%, rgba(0, 165, 232, 0.12), transparent 60%),
+    linear-gradient(180deg, #fff, rgba(232, 244, 250, 0.65));
+  border-top: 1px solid rgba(212, 228, 239, 0.9);
+  border-bottom: 1px solid rgba(212, 228, 239, 0.9);
+}
+.partner-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky-deep, #008fc9);
+}
+.partner-audiences {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  max-width: 36rem;
+}
+@media (min-width: 720px) {
+  .partner-audiences {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.partner-audiences li {
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 165, 232, 0.18);
+  font-weight: 600;
+  color: var(--navy, #062b4f);
+}
+.partner-benefits {
+  margin: 1rem 0 0;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3d5368;
+  line-height: 1.5;
+}
+.home-faq-list {
+  display: grid;
+  gap: 0.65rem;
+}
+.home-faq-list details {
+  border: 1px solid rgba(0, 165, 232, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.85rem 1rem;
+}
+.home-faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--navy, #062b4f);
+}
+.home-faq-list details p {
+  margin: 0.65rem 0 0;
+  color: #3d5368;
+  line-height: 1.5;
 }
 .home-track-form {
   display: flex;

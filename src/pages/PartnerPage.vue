@@ -25,6 +25,7 @@ const {
   resetPassword,
   logout,
   loadMe,
+  updateProfile,
   loadBookings,
   loadDashboard,
   loadCustomers,
@@ -35,6 +36,14 @@ const {
 const mode = ref('login')
 const panel = ref('dashboard')
 const busy = ref(false)
+const editingSettings = ref(false)
+const settingsBusy = ref(false)
+const settingsForm = ref({
+  displayName: '',
+  contactPerson: '',
+  phone: '',
+  brandPrimary: ''
+})
 const showPassword = ref(false)
 const showForgot = ref(false)
 const forgotStep = ref('request')
@@ -318,6 +327,39 @@ function signOut() {
   mode.value = 'login'
   panel.value = 'dashboard'
   payment.value = null
+  editingSettings.value = false
+}
+
+function startEditSettings() {
+  settingsForm.value = {
+    displayName: partner.value?.displayName || partner.value?.legalName || '',
+    contactPerson: partner.value?.contactPerson || '',
+    phone: partner.value?.phone || '',
+    brandPrimary: partner.value?.brandPrimary || ''
+  }
+  editingSettings.value = true
+}
+
+function cancelEditSettings() {
+  editingSettings.value = false
+}
+
+async function saveSettings() {
+  settingsBusy.value = true
+  try {
+    await updateProfile({
+      displayName: settingsForm.value.displayName.trim(),
+      contactPerson: settingsForm.value.contactPerson.trim(),
+      phone: settingsForm.value.phone.trim(),
+      brandPrimary: settingsForm.value.brandPrimary.trim() || null
+    })
+    editingSettings.value = false
+    await notify.success('Partner profile updated.')
+  } catch (err) {
+    await notify.error(err.message || 'Could not update settings.')
+  } finally {
+    settingsBusy.value = false
+  }
 }
 </script>
 
@@ -615,11 +657,75 @@ function signOut() {
       </div>
 
       <div v-else-if="panel === 'settings'" class="cardish">
-        <h3>Settings</h3>
-        <dl class="settings-grid">
+        <div class="settings-head">
+          <h3>Settings</h3>
+          <button
+            v-if="!editingSettings"
+            type="button"
+            class="icon-edit"
+            title="Edit profile"
+            aria-label="Edit profile"
+            @click="startEditSettings"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 17.25V20h2.75L17.8 8.95l-2.75-2.75L4 17.25zM20.7 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <form v-if="editingSettings" class="settings-edit" @submit.prevent="saveSettings">
+          <label>Display name</label>
+          <input v-model="settingsForm.displayName" required maxlength="160" />
+          <label>Contact person</label>
+          <input v-model="settingsForm.contactPerson" required />
+          <label>Phone</label>
+          <input v-model="settingsForm.phone" type="tel" required />
+          <label>Brand colour (optional)</label>
+          <div class="brand-row">
+            <input v-model="settingsForm.brandPrimary" type="text" placeholder="#062B4F" maxlength="20" />
+            <input
+              class="brand-swatch"
+              type="color"
+              :value="settingsForm.brandPrimary?.match(/^#([0-9a-fA-F]{6})$/) ? settingsForm.brandPrimary : '#062b4f'"
+              @input="settingsForm.brandPrimary = $event.target.value"
+            />
+          </div>
+          <p class="muted tiny">Email, referral code, and wholesale rate are managed by GoLyt.</p>
+          <div class="auth-actions-row">
+            <button class="auth-submit" type="submit" :disabled="settingsBusy">
+              {{ settingsBusy ? 'Saving…' : 'Save changes' }}
+            </button>
+            <button class="ghost" type="button" :disabled="settingsBusy" @click="cancelEditSettings">
+              Cancel
+            </button>
+          </div>
+        </form>
+
+        <dl v-else class="settings-grid">
+          <div class="settings-row">
+            <div>
+              <dt class="muted tiny">Display name</dt>
+              <dd>{{ partner?.displayName || partner?.legalName || '—' }}</dd>
+            </div>
+            <button type="button" class="icon-edit" title="Edit display name" aria-label="Edit display name" @click="startEditSettings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 17.25V20h2.75L17.8 8.95l-2.75-2.75L4 17.25zM20.7 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+          </div>
           <div>
-            <dt class="muted tiny">Display name</dt>
-            <dd>{{ partner?.displayName || partner?.legalName || '—' }}</dd>
+            <dt class="muted tiny">Contact person</dt>
+            <dd>{{ partner?.contactPerson || '—' }}</dd>
+          </div>
+          <div>
+            <dt class="muted tiny">Phone</dt>
+            <dd>{{ partner?.phone || '—' }}</dd>
           </div>
           <div>
             <dt class="muted tiny">Email</dt>
@@ -632,6 +738,13 @@ function signOut() {
           <div>
             <dt class="muted tiny">Wholesale rate</dt>
             <dd>{{ money(partner?.wholesaleRateMinor, partner?.currency || 'USD') }} per bag</dd>
+          </div>
+          <div v-if="partner?.brandPrimary">
+            <dt class="muted tiny">Brand colour</dt>
+            <dd class="brand-value">
+              <span class="brand-dot" :style="{ background: partner.brandPrimary }" />
+              {{ partner.brandPrimary }}
+            </dd>
           </div>
         </dl>
       </div>
@@ -789,6 +902,15 @@ function signOut() {
   font-size: 1.35rem;
   color: var(--navy, #062b4f);
 }
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.settings-head h3 {
+  margin: 0;
+}
 .settings-grid {
   display: grid;
   gap: 0.85rem;
@@ -796,6 +918,71 @@ function signOut() {
 }
 .settings-grid dd {
   margin: 0.15rem 0 0;
+  font-weight: 600;
+  color: var(--navy, #062b4f);
+}
+.settings-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.icon-edit {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 165, 232, 0.28) !important;
+  border-radius: 10px !important;
+  background: rgba(0, 165, 232, 0.1) !important;
+  color: var(--sky-deep, #008fc9) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+.icon-edit svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.icon-edit:hover {
+  background: rgba(0, 165, 232, 0.18) !important;
+  border-color: rgba(0, 165, 232, 0.5) !important;
+  transform: none !important;
+  filter: none !important;
+}
+.settings-edit {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+.settings-edit label {
+  margin-top: 0.45rem;
+}
+.brand-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+.brand-swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line, #d4e4ef);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+.brand-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1px solid rgba(6, 43, 79, 0.15);
 }
 .form-error {
   color: #b42318;

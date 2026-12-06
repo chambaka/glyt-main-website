@@ -72,6 +72,15 @@ export function usePartnerSession() {
     }
   }
 
+  async function updateProfile(payload) {
+    partner.value = await api('/api/v1/partner-portal/me', {
+      method: 'PUT',
+      headers: partnerAuthHeaders(),
+      body: JSON.stringify(payload)
+    })
+    return partner.value
+  }
+
   async function loadBookings() {
     if (!token.value) {
       bookings.value = []
@@ -144,6 +153,7 @@ export function usePartnerSession() {
     forgotPassword,
     resetPassword,
     loadMe,
+    updateProfile,
     loadBookings,
     loadDashboard,
     loadCustomers,
