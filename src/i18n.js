@@ -14,7 +14,7 @@ const messages = {
       book: 'Book',
       track: 'Track',
       account: 'Account',
-      partner: 'Partners',
+      partner: 'Partner Portal',
       support: 'Support',
       terms: 'Terms',
       privacy: 'Privacy'
@@ -508,7 +508,7 @@ const messages = {
       book: 'Buchen',
       track: 'Sendungsverfolgung',
       account: 'Konto',
-      partner: 'Partner',
+      partner: 'Partnerportal',
       support: 'Support',
       terms: 'AGB',
       privacy: 'Datenschutz'
