@@ -8,6 +8,8 @@ const props = defineProps({
   signedIn: { type: Boolean, default: false }
 })
 
+const emit = defineEmits(['navigate'])
+
 const { createTicket } = useSession()
 const subject = ref('')
 const body = ref('')
@@ -37,6 +39,12 @@ async function send() {
   <section class="section page-enter">
     <h2>{{ t.contact.title }}</h2>
     <p class="lead">{{ t.contact.lead }}</p>
+
+    <p class="muted">
+      <button type="button" class="ghost" @click="emit('navigate', 'lost-and-found')">
+        {{ t.nav.lostAndFound }}
+      </button>
+    </p>
 
     <div class="split">
       <div class="info-card">

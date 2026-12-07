@@ -43,6 +43,12 @@ if (signedIn.value) {
   <section class="section support-page page-enter">
     <h2>{{ t.support.title }}</h2>
     <p class="lead">{{ t.support.lead }}</p>
+    <p class="muted">
+      <button type="button" class="ghost" @click="emit('navigate', 'lost-and-found')">
+        {{ t.nav.lostAndFound }}
+      </button>
+    </p>
+
     <template v-if="!signedIn">
       <div class="support-gate">
         <h3>{{ t.support.needAccountTitle }}</h3>

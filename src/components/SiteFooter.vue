@@ -5,7 +5,7 @@ defineProps({
 const emit = defineEmits(['navigate'])
 
 const discover = ['how', 'pricing', 'book', 'about']
-const support = ['track', 'partner', 'faq', 'contact']
+const support = ['track', 'partner', 'faq', 'contact', 'lost-and-found']
 </script>
 
 <template>
@@ -50,7 +50,7 @@ const support = ['track', 'partner', 'faq', 'contact']
               type="button"
               @click="emit('navigate', key)"
             >
-              {{ t.nav[key] }}
+              {{ t.nav[key === 'lost-and-found' ? 'lostAndFound' : key] }}
             </button>
           </div>
         </div>

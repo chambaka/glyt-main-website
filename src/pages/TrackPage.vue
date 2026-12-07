@@ -115,6 +115,9 @@ function openPrintable() {
       <button type="button" class="ghost" @click="emit('navigate', 'support')">
         {{ t.track.supportCta }}
       </button>
+      <button type="button" class="ghost" @click="emit('navigate', 'lost-and-found')">
+        {{ t.nav.lostAndFound }}
+      </button>
     </p>
   </section>
 </template>

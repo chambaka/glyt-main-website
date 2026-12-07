@@ -178,6 +178,7 @@ onUnmounted(() => {
         <button type="button" @click="go('about')">{{ t.nav.about }}</button>
         <button type="button" @click="go('contact')">{{ t.nav.contact }}</button>
         <button type="button" @click="go('faq')">{{ t.nav.faq }}</button>
+        <button type="button" @click="go('lost-and-found')">{{ t.nav.lostAndFound }}</button>
       </div>
     </nav>
   </header>

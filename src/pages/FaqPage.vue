@@ -17,5 +17,10 @@ const emit = defineEmits(['navigate'])
       <summary>{{ item.q }}</summary>
       <p class="muted">{{ item.a }}</p>
     </details>
+    <p class="lead muted" style="margin-top: 1.25rem">
+      <button type="button" class="text-link" @click="emit('navigate', 'lost-and-found')">
+        {{ t.nav.lostAndFound }}
+      </button>
+    </p>
   </section>
 </template>

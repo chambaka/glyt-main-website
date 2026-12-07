@@ -18,6 +18,7 @@ import BookPage from './pages/BookPage.vue'
 import TrackPage from './pages/TrackPage.vue'
 import AccountPage from './pages/AccountPage.vue'
 import SupportPage from './pages/SupportPage.vue'
+import LostAndFoundPage from './pages/LostAndFoundPage.vue'
 import PartnerPage from './pages/PartnerPage.vue'
 import AppDialogs from './components/AppDialogs.vue'
 import { notify } from './dialog'
@@ -53,7 +54,7 @@ function readHash() {
   const key = raw.split('?')[0] || 'home'
   const allowed = new Set([
     'home', 'how', 'guide', 'services', 'pricing', 'about', 'contact', 'faq',
-    'terms', 'privacy', 'book', 'track', 'account', 'support', 'partner'
+    'terms', 'privacy', 'book', 'track', 'account', 'support', 'lost-and-found', 'partner'
   ])
   return allowed.has(key) ? key : 'home'
 }
@@ -83,12 +84,14 @@ async function loadPricing() {
 }
 
 watch(page, (next) => {
-  document.title = `${t.value.brand} · ${t.value.nav[next] || t.value.brand}`
+  const navKey = next === 'lost-and-found' ? 'lostAndFound' : next
+  document.title = `${t.value.brand} · ${t.value.nav[navKey] || t.value.brand}`
 })
 
 onMounted(async () => {
   window.addEventListener('hashchange', onHashChange)
-  document.title = `${t.value.brand} · ${t.value.nav[page.value] || t.value.brand}`
+  const navKey = page.value === 'lost-and-found' ? 'lostAndFound' : page.value
+  document.title = `${t.value.brand} · ${t.value.nav[navKey] || t.value.brand}`
   await loadPricing()
   if (signedIn.value) await loadMe()
 })
@@ -129,7 +132,7 @@ onUnmounted(() => {
         @navigate="navigate"
       />
       <AboutPage v-else-if="page === 'about'" :t="t" />
-      <ContactPage v-else-if="page === 'contact'" :t="t" :signed-in="signedIn" />
+      <ContactPage v-else-if="page === 'contact'" :t="t" :signed-in="signedIn" @navigate="navigate" />
       <FaqPage v-else-if="page === 'faq'" :t="t" @navigate="navigate" />
       <LegalPage v-else-if="page === 'terms'" :title="t.terms.title" :paragraphs="t.terms.body" />
       <LegalPage v-else-if="page === 'privacy'" :title="t.privacy.title" :paragraphs="t.privacy.body" />
@@ -146,6 +149,7 @@ onUnmounted(() => {
       <TrackPage v-else-if="page === 'track'" :t="t" @navigate="navigate" />
       <AccountPage v-else-if="page === 'account'" :t="t" @navigate="navigate" />
       <SupportPage v-else-if="page === 'support'" :t="t" @navigate="navigate" />
+      <LostAndFoundPage v-else-if="page === 'lost-and-found'" :t="t" @navigate="navigate" />
       <PartnerPage v-else-if="page === 'partner'" :t="t" />
     </main>
 
