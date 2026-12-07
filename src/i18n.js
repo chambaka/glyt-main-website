@@ -26,6 +26,8 @@ const messages = {
       support: 'Arrive at Kilimanjaro (JRO), enjoy your safari travel-light, and we deliver your luggage securely to your Zanzibar hotel.',
       ctaBook: 'Book Your Transfer',
       ctaTrack: 'Track My Bag',
+      ctaLostAndFound: 'Lost & Found',
+      ctaLostAndFoundShort: 'Lost & Found',
       ctaGuide: 'Traveller guide',
       priceLine: '$89 per bag · Up to 20 kg · $4 per extra kg',
       trust: {
@@ -569,6 +571,8 @@ const messages = {
       support: 'Ankunft am Kilimanjaro (JRO), Safari ohne Ballast — wir liefern Ihr Gepäck sicher an Ihr Sansibar-Hotel.',
       ctaBook: 'Transfer buchen',
       ctaTrack: 'Gepäck verfolgen',
+      ctaLostAndFound: 'Fundsachen',
+      ctaLostAndFoundShort: 'Fundsachen',
       ctaGuide: 'Reiseführer',
       priceLine: '89 $ pro Gepäckstück · Bis 20 kg · 4 $ je Extra-kg',
       trust: {

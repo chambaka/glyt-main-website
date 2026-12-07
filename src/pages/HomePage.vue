@@ -45,6 +45,21 @@ function trackFromHome() {
       <div class="actions reveal delay-3">
         <button type="button" @click="emit('navigate', 'book')">{{ t.hero.ctaBook }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'track')">{{ t.hero.ctaTrack }}</button>
+        <button
+          class="ghost hero-lost-found"
+          type="button"
+          :title="t.hero.ctaLostAndFound || t.nav.lostAndFound"
+          :aria-label="t.hero.ctaLostAndFound || t.nav.lostAndFound"
+          @click="emit('navigate', 'lost-and-found')"
+        >
+          <svg class="hero-lost-found-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M9.5 3a5.5 5.5 0 014.37 8.84l4.15 4.14-1.42 1.42-4.14-4.15A5.5 5.5 0 119.5 3zm0 2a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM4 15.25h6.2a5.55 5.55 0 002.05 1.75H5.5A1.5 1.5 0 014 15.5v-.25zm1.5 0V19h5.1a5.6 5.6 0 01-.35-1.75H5.5z"
+            />
+          </svg>
+          <span class="hero-lost-found-label">{{ t.hero.ctaLostAndFoundShort || t.nav.lostAndFound }}</span>
+        </button>
         <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.hero.ctaGuide }}</button>
       </div>
 
@@ -196,6 +211,37 @@ function trackFromHome() {
   padding: 0.4rem 0.75rem;
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(6, 43, 79, 0.22);
+}
+.hero-lost-found {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-inline: 0.9rem;
+}
+.hero-lost-found-ico {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+.hero-lost-found-label {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .hero-lost-found-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  .hero-lost-found {
+    padding-inline: 0.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+  }
 }
 .trust-strip {
   display: flex;
