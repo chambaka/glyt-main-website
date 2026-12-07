@@ -9,7 +9,6 @@ const props = defineProps({
 
 const emit = defineEmits(['navigate'])
 
-const path = ref('GOLYT')
 const busy = ref(false)
 const success = ref(null)
 const honeypot = ref('')
@@ -40,7 +39,6 @@ function readHashQuery() {
 onMounted(() => {
   const bag = (readHashQuery().get('bag') || '').trim()
   if (bag) {
-    path.value = 'GOLYT'
     form.bagCode = bag
   }
 })
@@ -64,7 +62,7 @@ async function submit() {
   success.value = null
   try {
     const body = {
-      path: path.value,
+      path: 'UNIFIED',
       fullName: form.fullName.trim(),
       phone: form.phone.trim(),
       email: form.email.trim(),
@@ -74,12 +72,12 @@ async function submit() {
       details: form.details.trim() || null,
       consent: form.consent,
       honeypot: honeypot.value,
-      bagCode: path.value === 'GOLYT' ? (form.bagCode.trim() || null) : null,
-      bookingNumber: path.value === 'GOLYT' ? (form.bookingNumber.trim() || null) : null,
-      travelDate: path.value === 'GOLYT' ? (form.travelDate.trim() || null) : null,
-      airlineFlight: path.value === 'NON_GOLYT' ? (form.airlineFlight.trim() || null) : null,
-      arrivalDate: path.value === 'NON_GOLYT' ? (form.arrivalDate.trim() || null) : null,
-      hotelName: path.value === 'NON_GOLYT' ? (form.hotelName.trim() || null) : null
+      bagCode: form.bagCode.trim() || null,
+      bookingNumber: form.bookingNumber.trim() || null,
+      travelDate: form.travelDate.trim() || null,
+      airlineFlight: form.airlineFlight.trim() || null,
+      arrivalDate: form.arrivalDate.trim() || null,
+      hotelName: form.hotelName.trim() || null
     }
     const result = await api('/api/v1/public/lost-and-found', {
       method: 'POST',
@@ -120,23 +118,7 @@ async function submit() {
     </div>
 
     <form v-else class="panel" @submit.prevent="submit">
-      <div class="path-toggle" role="group" :aria-label="copy.pathLabel">
-        <button
-          type="button"
-          :class="{ on: path === 'GOLYT' }"
-          @click="path = 'GOLYT'"
-        >
-          {{ copy.pathGolyt }}
-        </button>
-        <button
-          type="button"
-          :class="{ on: path === 'NON_GOLYT' }"
-          @click="path = 'NON_GOLYT'"
-        >
-          {{ copy.pathOther }}
-        </button>
-      </div>
-      <p class="muted path-hint">{{ path === 'GOLYT' ? copy.golytHint : copy.otherHint }}</p>
+      <p class="muted form-hint">{{ copy.formHint }}</p>
 
       <label>{{ copy.fullName }}</label>
       <input v-model="form.fullName" autocomplete="name" required />
@@ -163,35 +145,37 @@ async function submit() {
       <label>{{ copy.photoNote }}</label>
       <input v-model="form.photoNote" :placeholder="copy.photoNoteHint" />
 
-      <template v-if="path === 'GOLYT'">
-        <div class="split-fields">
-          <div>
-            <label>{{ copy.bagCode }}</label>
-            <input v-model="form.bagCode" :placeholder="copy.bagCodeHint" />
-          </div>
-          <div>
-            <label>{{ copy.bookingNumber }}</label>
-            <input v-model="form.bookingNumber" :placeholder="copy.bookingNumberHint" />
-          </div>
+      <p class="section-label">{{ copy.optionalRefs }}</p>
+      <div class="split-fields">
+        <div>
+          <label>{{ copy.bagCode }}</label>
+          <input v-model="form.bagCode" :placeholder="copy.bagCodeHint" />
         </div>
-        <label>{{ copy.travelDate }}</label>
-        <input v-model="form.travelDate" type="date" />
-      </template>
-
-      <template v-else>
-        <label>{{ copy.airlineFlight }}</label>
-        <input v-model="form.airlineFlight" required :placeholder="copy.airlineFlightHint" />
-        <div class="split-fields">
-          <div>
-            <label>{{ copy.arrivalDate }}</label>
-            <input v-model="form.arrivalDate" type="date" required />
-          </div>
-          <div>
-            <label>{{ copy.hotelName }}</label>
-            <input v-model="form.hotelName" :placeholder="copy.hotelNameHint" />
-          </div>
+        <div>
+          <label>{{ copy.bookingNumber }}</label>
+          <input v-model="form.bookingNumber" :placeholder="copy.bookingNumberHint" />
         </div>
-      </template>
+      </div>
+      <div class="split-fields">
+        <div>
+          <label>{{ copy.travelDate }}</label>
+          <input v-model="form.travelDate" type="date" />
+        </div>
+        <div>
+          <label>{{ copy.airlineFlight }}</label>
+          <input v-model="form.airlineFlight" :placeholder="copy.airlineFlightHint" />
+        </div>
+      </div>
+      <div class="split-fields">
+        <div>
+          <label>{{ copy.arrivalDate }}</label>
+          <input v-model="form.arrivalDate" type="date" />
+        </div>
+        <div>
+          <label>{{ copy.hotelName }}</label>
+          <input v-model="form.hotelName" :placeholder="copy.hotelNameHint" />
+        </div>
+      </div>
 
       <label>{{ copy.details }}</label>
       <textarea v-model="form.details" rows="3" :placeholder="copy.detailsHint" />
@@ -214,28 +198,16 @@ async function submit() {
 </template>
 
 <style scoped>
-.path-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-.path-toggle button {
-  border: 1px solid var(--line, #e2e8f0);
-  background: #fff;
-  color: var(--navy, #071c37);
-  border-radius: 10px;
-  padding: 0.7rem 0.85rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-.path-toggle button.on {
-  background: var(--navy, #071c37);
-  color: #fff;
-  border-color: var(--navy, #071c37);
-}
-.path-hint {
+.form-hint {
   margin: 0 0 1rem;
+}
+.section-label {
+  margin: 1rem 0 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
 }
 .split-fields {
   display: grid;
@@ -266,8 +238,7 @@ async function submit() {
   font-size: 1.05rem;
 }
 @media (max-width: 640px) {
-  .split-fields,
-  .path-toggle {
+  .split-fields {
     grid-template-columns: 1fr;
   }
 }
