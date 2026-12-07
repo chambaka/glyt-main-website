@@ -476,12 +476,9 @@ body.nav-locked { overflow: hidden; }
   color: var(--navy, #062b4f);
 }
 .hero-photo .channel-option {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
-  border-color: rgba(0, 165, 232, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 8px 20px rgba(6, 43, 79, 0.05);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 28px rgba(6, 43, 79, 0.18);
 }
 .hero-photo .channel-option span {
   color: #3d5368;
@@ -589,14 +586,7 @@ body.nav-locked { overflow: hidden; }
 }
 
 .journey-lane {
-  padding: 18px 16px 16px;
-  border-radius: 14px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
-  border: 1px solid rgba(0, 165, 232, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 8px 20px rgba(6, 43, 79, 0.05);
+  padding: 8px 0 4px;
   animation: rise-in 700ms ease both;
 }
 
@@ -877,13 +867,13 @@ button.linkish,
 .steps {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 8px;
   display: grid;
-  gap: 10px;
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
+  gap: 8px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.55);
+  border: var(--card-border);
+  box-shadow: var(--shadow-card);
 }
 
 .steps li {
@@ -892,25 +882,13 @@ button.linkish,
   gap: 16px;
   align-items: start;
   padding: 16px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 165, 232, 0.14);
-  border-bottom: 1px solid rgba(0, 165, 232, 0.14);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 8px 20px rgba(6, 43, 79, 0.05);
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  border-radius: 12px;
+  border-bottom: 0;
+  background: transparent;
+  transition: background 160ms ease;
 }
 
-.steps li:hover {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(223, 243, 251, 0.92));
-  border-color: rgba(0, 165, 232, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 10px 24px rgba(0, 165, 232, 0.12);
-}
+.steps li:hover { background: rgba(0, 165, 232, 0.06); }
 
 .steps li:last-child { border-bottom: 0; }
 
