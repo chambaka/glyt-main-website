@@ -491,18 +491,24 @@ function trackFromHome() {
   width: 100%;
   text-align: left;
   padding: 0.85rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(0, 165, 232, 0.14);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
   backdrop-filter: blur(10px);
   color: inherit;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(6, 43, 79, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(6, 43, 79, 0.05);
 }
 .channel-option--partner {
-  border-color: rgba(0, 165, 232, 0.65);
-  background: linear-gradient(135deg, rgba(223, 243, 251, 0.98), rgba(255, 255, 255, 0.98));
-  box-shadow: 0 12px 28px rgba(6, 43, 79, 0.22);
+  border-color: rgba(0, 165, 232, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(223, 243, 251, 0.9));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 22px rgba(0, 165, 232, 0.12);
 }
 .channel-option strong {
   font-size: 1rem;
@@ -519,15 +525,20 @@ function trackFromHome() {
   color: var(--sky-deep, #008fc9) !important;
 }
 .channel-option:hover {
-  border-color: rgba(0, 165, 232, 0.45);
-  background: #fff;
+  border-color: rgba(0, 165, 232, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(223, 243, 251, 0.95));
 }
 .home-price-block {
   text-align: center;
   padding: 1.75rem 1.25rem;
-  border: 1px solid rgba(0, 165, 232, 0.28);
-  border-radius: 16px;
-  background: linear-gradient(180deg, #fff, rgba(223, 243, 251, 0.65));
+  border: 1px solid rgba(0, 165, 232, 0.14);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(6, 43, 79, 0.05);
 }
 .home-price-amount {
   margin: 0;
@@ -617,9 +628,13 @@ function trackFromHome() {
 }
 .partner-audiences li {
   padding: 0.7rem 0.85rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 165, 232, 0.18);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
+  border: 1px solid rgba(0, 165, 232, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(6, 43, 79, 0.05);
   font-weight: 600;
   color: var(--navy, #062b4f);
 }
@@ -636,9 +651,13 @@ function trackFromHome() {
   gap: 0.65rem;
 }
 .home-faq-list details {
-  border: 1px solid rgba(0, 165, 232, 0.18);
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid rgba(0, 165, 232, 0.14);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(6, 43, 79, 0.05);
   padding: 0.85rem 1rem;
 }
 .home-faq-list summary {
@@ -683,6 +702,14 @@ function trackFromHome() {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--navy, #062b4f);
+  padding: 0.65rem 0.8rem;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 250, 0.75));
+  border: 1px solid rgba(0, 165, 232, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(6, 43, 79, 0.05);
 }
 .home-milestones span {
   display: inline-grid;
