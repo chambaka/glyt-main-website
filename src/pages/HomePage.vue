@@ -25,16 +25,38 @@ function trackFromHome() {
 </script>
 
 <template>
-  <section class="hero-bleed hero-photo">
+  <section class="hero-bleed hero-photo hero-dual">
     <div class="hero-visual" aria-hidden="true">
-      <img
-        class="hero-photo-img"
-        src="/images/hero-safari.jpg"
-        alt=""
-        width="1920"
-        height="1280"
-      />
-      <div class="hero-veil" />
+      <div class="hero-split">
+        <div class="hero-pane hero-pane--mainland">
+          <img
+            class="hero-photo-img"
+            src="/images/hero-safari.jpg"
+            alt=""
+            width="1920"
+            height="1280"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-pane hero-pane--znz">
+          <img
+            class="hero-photo-img"
+            src="/images/hero-zanzibar.jpg"
+            alt=""
+            width="1280"
+            height="720"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-seam">
+          <span class="hero-seam-glow"></span>
+          <span class="hero-seam-flight"></span>
+        </div>
+      </div>
+      <div class="hero-veil"></div>
+      <div class="hero-grain"></div>
     </div>
 
     <div class="hero-content">
@@ -187,12 +209,188 @@ function trackFromHome() {
   inset: 0;
   overflow: hidden;
 }
+
+.hero-split {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.hero-pane--mainland {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(108deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 48%, transparent 56%);
+  mask-image: linear-gradient(108deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 48%, transparent 56%);
+}
+
+.hero-pane--znz {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(108deg, transparent 38%, rgba(0, 0, 0, 0.55) 48%, #000 55%, #000 100%);
+  mask-image: linear-gradient(108deg, transparent 38%, rgba(0, 0, 0, 0.55) 48%, #000 55%, #000 100%);
+}
+
 .hero-photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  transform: scale(1.12);
+  transform-origin: center center;
+  animation: hero-ken 32s ease-in-out infinite alternate;
 }
+
+.hero-pane--mainland .hero-photo-img {
+  object-position: 28% 40%;
+  filter: brightness(0.88) saturate(1.14) contrast(1.06);
+}
+
+.hero-pane--znz .hero-photo-img {
+  object-position: 68% 52%;
+  filter: brightness(0.98) saturate(1.22) contrast(1.05);
+  animation-duration: 38s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-seam {
+  position: absolute;
+  z-index: 2;
+  top: -8%;
+  bottom: -8%;
+  left: 49.5%;
+  width: 3px;
+  transform: translateX(-50%) rotate(7deg);
+  pointer-events: none;
+}
+
+.hero-seam-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 214, 150, 0.15) 12%,
+      rgba(255, 196, 110, 0.95) 42%,
+      rgba(125, 211, 245, 0.88) 68%,
+      rgba(0, 168, 232, 0.2) 88%,
+      transparent 100%
+    );
+  box-shadow:
+    0 0 18px rgba(255, 186, 92, 0.55),
+    0 0 42px rgba(0, 168, 232, 0.35),
+    0 0 80px rgba(255, 160, 70, 0.22);
+  animation: seam-pulse 5.5s ease-in-out infinite alternate;
+}
+
+.hero-seam-flight {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(255, 214, 150, 0.9) 35%, transparent 70%);
+  box-shadow: 0 0 16px rgba(255, 220, 160, 0.9), 0 0 28px rgba(0, 168, 232, 0.45);
+  animation: seam-flight 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@keyframes hero-ken {
+  from { transform: scale(1.12) translate3d(0, 0, 0); }
+  to { transform: scale(1.2) translate3d(-1.2%, 1%, 0); }
+}
+
+@keyframes seam-pulse {
+  from {
+    opacity: 0.72;
+    filter: blur(0.2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0.6px);
+  }
+}
+
+@keyframes seam-flight {
+  0% { top: 14%; opacity: 0; transform: scale(0.6); }
+  12% { opacity: 1; transform: scale(1); }
+  88% { opacity: 1; transform: scale(1); }
+  100% { top: 86%; opacity: 0; transform: scale(0.55); }
+}
+
+@media (max-width: 860px) {
+  .hero-pane--mainland {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 52%, transparent 64%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 52%, transparent 64%);
+  }
+
+  .hero-pane--znz {
+    -webkit-mask-image: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.55) 48%, #000 58%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.55) 48%, #000 58%, #000 100%);
+  }
+
+  .hero-pane--mainland .hero-photo-img {
+    object-position: 40% 38%;
+  }
+
+  .hero-pane--znz .hero-photo-img {
+    object-position: 55% 55%;
+  }
+
+  .hero-seam {
+    top: 48%;
+    bottom: auto;
+    left: -6%;
+    right: -6%;
+    width: auto;
+    height: 3px;
+    transform: none;
+  }
+
+  .hero-seam-flight {
+    top: 50%;
+    left: 12%;
+    margin-left: 0;
+    margin-top: -5px;
+    animation-name: seam-flight-x;
+  }
+}
+
+@keyframes seam-flight-x {
+  0% { left: 12%; opacity: 0; transform: scale(0.6); }
+  12% { opacity: 1; transform: scale(1); }
+  88% { opacity: 1; transform: scale(1); }
+  100% { left: 88%; opacity: 0; transform: scale(0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-img,
+  .hero-seam-glow,
+  .hero-seam-flight {
+    animation: none !important;
+  }
+
+  .hero-photo-img {
+    transform: scale(1.08);
+  }
+}
+
 .hero-kicker {
   margin: 0 0 0.5rem;
   font-size: 0.95rem;
@@ -293,12 +491,13 @@ function trackFromHome() {
   width: 100%;
   text-align: left;
   padding: 0.85rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
   color: inherit;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(6, 43, 79, 0.2);
+  box-shadow: 0 10px 28px rgba(6, 43, 79, 0.16);
 }
 .channel-option--partner {
   border-color: rgba(0, 165, 232, 0.65);

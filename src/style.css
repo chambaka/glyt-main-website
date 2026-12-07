@@ -401,7 +401,7 @@ body.nav-locked { overflow: hidden; }
 /* —— Hero —— */
 .hero-bleed {
   position: relative;
-  min-height: min(90vh, 780px);
+  min-height: min(94vh, 860px);
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -428,21 +428,29 @@ body.nav-locked { overflow: hidden; }
   pointer-events: none;
 }
 
-/* Photo hero: dark navy scrim so copy/CTAs stay readable over bright safari light */
-.hero-photo .hero-photo-img {
-  filter: brightness(0.78) saturate(1.05);
-}
+/* Dual sunset hero: Kilimanjaro + Zanzibar — keep copy readable, let beach glow */
 .hero-photo .hero-veil {
+  z-index: 4;
   background:
     linear-gradient(
-      105deg,
-      rgba(6, 43, 79, 0.88) 0%,
-      rgba(6, 43, 79, 0.72) 28%,
-      rgba(6, 43, 79, 0.38) 52%,
-      rgba(6, 43, 79, 0.12) 72%,
-      transparent 88%
+      108deg,
+      rgba(4, 28, 52, 0.88) 0%,
+      rgba(6, 43, 79, 0.72) 22%,
+      rgba(6, 43, 79, 0.28) 44%,
+      rgba(6, 43, 79, 0.06) 62%,
+      transparent 78%
     ),
-    linear-gradient(180deg, rgba(6, 43, 79, 0.28) 0%, transparent 42%, rgba(6, 43, 79, 0.45) 100%);
+    linear-gradient(
+      180deg,
+      rgba(4, 28, 52, 0.28) 0%,
+      transparent 30%,
+      rgba(6, 43, 79, 0.12) 68%,
+      rgba(4, 28, 52, 0.42) 100%
+    );
+}
+
+.hero-dual .hero-visual {
+  background: #041c34;
 }
 .hero-photo .hero-content {
   color: #fff;
@@ -2563,6 +2571,20 @@ input:focus, select:focus, textarea:focus {
   .hero-veil {
     background:
       linear-gradient(180deg, rgba(247, 251, 253, 0.78) 0%, rgba(247, 251, 253, 0.55) 42%, rgba(247, 251, 253, 0.72) 100%);
+  }
+  .hero-photo .hero-veil,
+  .hero-dual .hero-veil {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 28, 52, 0.72) 0%,
+        rgba(6, 43, 79, 0.48) 28%,
+        rgba(6, 43, 79, 0.28) 52%,
+        rgba(4, 28, 52, 0.62) 100%
+      );
+  }
+  .hero-dual {
+    min-height: min(96vh, 920px);
   }
   .journey-lanes {
     grid-template-columns: 1fr;
