@@ -590,9 +590,7 @@ function trackFromHome() {
   background: var(--sky, #00a5e8);
 }
 .home-partners {
-  background:
-    radial-gradient(680px 280px at 8% 0%, rgba(0, 165, 232, 0.12), transparent 60%),
-    linear-gradient(180deg, #fff, rgba(232, 244, 250, 0.65));
+  background: #ffffff;
   border-top: 1px solid rgba(212, 228, 239, 0.9);
   border-bottom: 1px solid rgba(212, 228, 239, 0.9);
 }
