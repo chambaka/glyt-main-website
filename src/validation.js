@@ -45,24 +45,24 @@ export function validateInternationalPhone(dialCode, nationalNumber) {
 }
 
 /**
- * Website validation. Empty fails when required by the caller.
- * Accepts http(s) URLs or domains (auto-https).
- * Returns { ok, normalized, empty } where normalized is the URL to store/send.
+ * Website validation with a locked https:// prefix.
+ * Accepts host/path input (www.company.com) or a full URL (protocol stripped).
+ * Returns { ok, normalized, empty } where normalized always starts with https://.
  */
 export function validateWebsite(value) {
-  const raw = String(value || '').trim()
+  const raw = String(value || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\s+/g, '')
   if (!raw) return { ok: false, normalized: '', empty: true }
 
-  let candidate = raw
-  if (!/^https?:\/\//i.test(candidate)) {
-    candidate = `https://${candidate}`
-  }
-
   try {
-    const url = new URL(candidate)
-    if (!/^https?:$/i.test(url.protocol)) return { ok: false, normalized: '', empty: false }
+    const url = new URL(`https://${raw}`)
+    if (url.protocol !== 'https:') return { ok: false, normalized: '', empty: false }
     if (!url.hostname || !url.hostname.includes('.')) return { ok: false, normalized: '', empty: false }
-    if (/\s/.test(raw)) return { ok: false, normalized: '', empty: false }
+    if (url.hostname.startsWith('.') || url.hostname.endsWith('.')) {
+      return { ok: false, normalized: '', empty: false }
+    }
     return { ok: true, normalized: url.toString().replace(/\/$/, ''), empty: false }
   } catch {
     return { ok: false, normalized: '', empty: false }

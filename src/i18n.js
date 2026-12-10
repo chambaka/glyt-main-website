@@ -573,6 +573,7 @@ const messages = {
       phone: 'Phone / WhatsApp',
       phonePlaceholder: '712 345 678',
       website: 'Website',
+      websitePlaceholder: 'www.company.com',
       password: 'Password',
       showPassword: 'Show password',
       hidePassword: 'Hide password',
@@ -588,9 +589,9 @@ const messages = {
       missingPhone: 'Please enter your phone number after the country code.',
       invalidPhone:
         'Please enter a valid local phone number after the locked country code (example: 777 000 111 with +255).',
-      missingWebsite: 'Please enter your business website.',
+      missingWebsite: 'Please enter your business website after https://.',
       invalidWebsite:
-        'Please enter a valid website (for example https://www.company.com).',
+        'Please enter a valid website host (for example www.company.com).',
       missingPassword: 'Please create a password for your partner account.',
       weakPassword: 'Please choose a stronger password that meets the requirements.',
       missingLoginEmail: 'Please enter your partner email to sign in.',
@@ -1274,6 +1275,7 @@ const messages = {
       phone: 'Telefon / WhatsApp',
       phonePlaceholder: '712 345 678',
       website: 'Website',
+      websitePlaceholder: 'www.firma.com',
       password: 'Passwort',
       showPassword: 'Passwort zeigen',
       hidePassword: 'Passwort verbergen',
@@ -1289,9 +1291,9 @@ const messages = {
       invalidPhone:
         'Bitte eine gültige Ortsnummer nach der festgelegten Ländervorwahl eingeben (z. B. 777 000 111 mit +255).',
       missingPhone: 'Bitte Telefonnummer nach der Ländervorwahl eingeben.',
-      missingWebsite: 'Bitte geschäftliche Website eingeben.',
+      missingWebsite: 'Bitte geschäftliche Website nach https:// eingeben.',
       invalidWebsite:
-        'Bitte eine gültige Website eingeben (z. B. https://www.firma.com).',
+        'Bitte einen gültigen Website-Host eingeben (z. B. www.firma.com).',
       missingPassword: 'Bitte ein Passwort für Ihr Partnerkonto erstellen.',
       weakPassword: 'Bitte ein stärkeres Passwort wählen, das die Anforderungen erfüllt.',
       missingLoginEmail: 'Bitte Partner-E-Mail zum Anmelden eingeben.',

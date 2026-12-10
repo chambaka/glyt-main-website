@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import DateField from '../components/DateField.vue'
 import PhoneField from '../components/PhoneField.vue'
+import WebsiteField from '../components/WebsiteField.vue'
 import { usePartnerSession } from '../composables/usePartnerSession'
 import { DEFAULT_DIAL_ISO, dialCodeByIso } from '../dialCodes'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
@@ -545,13 +546,11 @@ async function saveSettings() {
             :placeholder="t.partnerAccess?.phonePlaceholder || '712 345 678'"
           />
           <label>{{ t.partnerAccess?.website || 'Website' }}</label>
-          <input
+          <WebsiteField
+            id="partner-website"
             v-model="authForm.website"
-            type="text"
-            inputmode="url"
-            autocomplete="url"
             required
-            placeholder="https://www.company.com"
+            :placeholder="t.partnerAccess?.websitePlaceholder || 'www.company.com'"
           />
           <label>{{ t.partnerAccess?.password || 'Password' }}</label>
           <div class="password-field">
