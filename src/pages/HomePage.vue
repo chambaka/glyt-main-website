@@ -37,7 +37,7 @@ async function submitEnquiry() {
   const email = (enquiry.value.email || '').trim()
   const businessName = (enquiry.value.businessName || '').trim()
   if (!businessName || !enquiry.value.contactPerson.trim() || !email || !enquiry.value.phone.trim()) {
-    await notify.warn('Please fill in all required fields.')
+    await notify.warn('Please fill in all required fields.', { title: 'Check your details' })
     return
   }
   enquiryBusy.value = true
@@ -185,7 +185,7 @@ async function submitEnquiry() {
       <div class="enquiry-card">
         <h3>{{ t.homePartners.enquiryTitle }}</h3>
         <p class="muted">{{ t.homePartners.enquiryLead }}</p>
-        <form @submit.prevent="submitEnquiry">
+        <form novalidate @submit.prevent="submitEnquiry">
           <label>{{ t.homePartners.fields.businessName }}</label>
           <input v-model="enquiry.businessName" required />
           <label>{{ t.homePartners.fields.contactPerson }}</label>

@@ -43,7 +43,9 @@ const previewMilestones = computed(() => props.t.track.milestones || [])
 async function loadTrack() {
   result.value = null
   if (!trackCode.value.trim() || !trackToken.value.trim()) {
-    await notify.warn(props.t.track.missingFields || props.t.common.error)
+    await notify.warn(props.t.track.missingFields || 'Please fill in all required fields.', {
+      title: 'Check your details'
+    })
     return
   }
   loading.value = true
@@ -65,7 +67,7 @@ async function loadTrack() {
       <h2>{{ t.track.title }}</h2>
       <p class="lead">{{ t.track.lead }}</p>
 
-      <form class="track-form" @submit.prevent="loadTrack">
+      <form class="track-form" novalidate @submit.prevent="loadTrack">
         <div class="track-fields">
           <div class="track-field">
             <label for="track-code">{{ t.track.code }}</label>

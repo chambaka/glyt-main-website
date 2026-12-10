@@ -400,8 +400,32 @@ function money(amountMinor, currency = 'USD') {
 
 async function submitBooking() {
   payment.value = null
-  if (!bookingForm.value.termsAccepted || !bookingForm.value.personalEffectsDeclared) {
-    await notify.warn('Accept terms and personal-effects declaration to continue.')
+  const form = bookingForm.value
+  const required = [
+    [form.travellerFullName, 'Please enter the traveller full name.'],
+    [form.travellerEmail, 'Please enter the traveller email.'],
+    [form.travellerPhone, 'Please enter the traveller phone number.'],
+    [form.travellerPassportNumber, 'Please enter the traveller passport number.'],
+    [form.internationalArrivalFlight, 'Please enter the international arrival flight.'],
+    [form.kiaArrivalDate, 'Please choose the KIA arrival date.'],
+    [form.zanzibarTravelDate, 'Please choose the Zanzibar travel date.'],
+    [form.zanzibarDepartureDate, 'Please choose the Zanzibar departure date.'],
+    [form.zanzibarHotel, 'Please enter the Zanzibar hotel.']
+  ]
+  for (const [value, message] of required) {
+    if (!(String(value || '').trim())) {
+      await notify.warn(message, { title: 'Check your details' })
+      return
+    }
+  }
+  if (!isValidEmail(form.travellerEmail)) {
+    await notify.warn('Please enter a valid traveller email address.', { title: 'Check your details' })
+    return
+  }
+  if (!form.termsAccepted || !form.personalEffectsDeclared) {
+    await notify.warn('Accept terms and personal-effects declaration to continue.', {
+      title: 'Check your details'
+    })
     return
   }
   busy.value = true
@@ -479,12 +503,27 @@ function cancelEditSettings() {
 }
 
 async function saveSettings() {
+  const displayName = settingsForm.value.displayName.trim()
+  const contactPerson = settingsForm.value.contactPerson.trim()
+  const phone = settingsForm.value.phone.trim()
+  if (!displayName) {
+    await notify.warn('Please enter a display name.', { title: 'Check your details' })
+    return
+  }
+  if (!contactPerson) {
+    await notify.warn('Please enter the primary contact person.', { title: 'Check your details' })
+    return
+  }
+  if (!phone) {
+    await notify.warn('Please enter a phone number.', { title: 'Check your details' })
+    return
+  }
   settingsBusy.value = true
   try {
     await updateProfile({
-      displayName: settingsForm.value.displayName.trim(),
-      contactPerson: settingsForm.value.contactPerson.trim(),
-      phone: settingsForm.value.phone.trim(),
+      displayName,
+      contactPerson,
+      phone,
       brandPrimary: settingsForm.value.brandPrimary.trim() || null
     })
     editingSettings.value = false
@@ -529,7 +568,7 @@ async function saveSettings() {
         </button>
       </div>
 
-      <form class="auth-card" @submit.prevent="submitAuth">
+      <form class="auth-card" novalidate @submit.prevent="submitAuth">
         <template v-if="mode === 'register'">
           <label>{{ t.partnerAccess?.businessName || 'Business name' }}</label>
           <input v-model="authForm.legalName" required />
@@ -868,7 +907,7 @@ async function saveSettings() {
           </button>
         </div>
 
-        <form v-if="editingSettings" class="settings-edit" @submit.prevent="saveSettings">
+        <form v-if="editingSettings" class="settings-edit" novalidate @submit.prevent="saveSettings">
           <label>Display name</label>
           <input v-model="settingsForm.displayName" required maxlength="160" />
           <label>Contact person</label>
@@ -941,7 +980,7 @@ async function saveSettings() {
         </dl>
       </div>
 
-      <form v-else-if="panel === 'create'" class="travel-form cardish" @submit.prevent="submitBooking">
+      <form v-else-if="panel === 'create'" class="travel-form cardish" novalidate @submit.prevent="submitBooking">
         <h3>Book for a traveller (JRO → ZNZ hotel delivery)</h3>
         <label>Traveller full name</label>
         <input v-model="bookingForm.travellerFullName" required />

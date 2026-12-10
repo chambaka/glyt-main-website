@@ -54,8 +54,20 @@ const locations = computed(() => copy.value.locations || [
 
 async function submit() {
   if (busy.value) return
+  if (
+    !form.fullName.trim() ||
+    !form.phone.trim() ||
+    !form.email.trim() ||
+    !form.lastSeenLocation ||
+    !form.bagDescription.trim()
+  ) {
+    await notify.warn('Please fill in all required fields.', { title: 'Check your details' })
+    return
+  }
   if (!form.consent) {
-    await notify.warn(copy.value.consentRequired || props.t.common.error)
+    await notify.warn(copy.value.consentRequired || props.t.common.error, {
+      title: 'Check your details'
+    })
     return
   }
   busy.value = true
@@ -117,7 +129,7 @@ async function submit() {
       </div>
     </div>
 
-    <form v-else class="panel" @submit.prevent="submit">
+    <form v-else class="panel" novalidate @submit.prevent="submit">
       <p class="muted form-hint">{{ copy.formHint }}</p>
 
       <label>{{ copy.fullName }}</label>

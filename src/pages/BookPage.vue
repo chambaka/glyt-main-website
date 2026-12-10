@@ -705,7 +705,7 @@ function resetToBags() {
         <button type="button" class="auth-submit" @click="goSignIn">{{ t.book.signInCta }}</button>
       </div>
 
-      <form v-else class="travel-form" @submit.prevent="goBaggageReview">
+      <form v-else class="travel-form" novalidate @submit.prevent="goBaggageReview">
         <fieldset class="travel-group">
           <legend>{{ t.book.arrivalGroup }}</legend>
           <label>{{ t.book.flight }}</label>

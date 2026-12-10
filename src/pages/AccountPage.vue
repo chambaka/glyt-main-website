@@ -6,6 +6,7 @@ import { useSession } from '../composables/useSession'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 import { confirmDialog, notify } from '../dialog'
 import { evaluatePassword } from '../passwordPolicy'
+import { isValidEmail } from '../validation'
 
 const props = defineProps({
   t: { type: Object, required: true }
@@ -76,13 +77,49 @@ function resumeBooking() {
   emit('navigate', 'book')
 }
 
+async function showAuthValidation(message) {
+  await notify.warn(message, { title: 'Check your details' })
+}
+
 async function submitAuth() {
+  const form = authForm.value
+  const email = (form.email || '').trim()
+  const password = form.password || ''
+
+  if (authMode.value === 'register') {
+    if (!(form.fullName || '').trim()) {
+      await showAuthValidation('Please enter your full name.')
+      return
+    }
+    if (!(form.phone || '').trim()) {
+      await showAuthValidation('Please enter your phone number.')
+      return
+    }
+    if (!(form.passportNumber || '').trim()) {
+      await showAuthValidation('Please enter your passport number.')
+      return
+    }
+  }
+
+  if (!email) {
+    await showAuthValidation('Please enter your email address.')
+    return
+  }
+  if (!isValidEmail(email)) {
+    await showAuthValidation('Please enter a valid email address.')
+    return
+  }
+  if (!password) {
+    await showAuthValidation('Please enter your password.')
+    return
+  }
+
   try {
     if (authMode.value === 'register') {
-      await register({ ...authForm.value })
+      await register({ ...form, email })
       await notify.success('Your account is ready.', { title: 'Welcome' })
     } else {
-      await login(authForm.value.email, authForm.value.password)
+      await login(email, password)
     }
     if (consumeReturnToBooking() || hasBookingDraft()) {
       emit('navigate', 'book')
@@ -216,7 +253,7 @@ if (signedIn.value) {
           </button>
         </div>
 
-        <form class="auth-card" @submit.prevent="submitAuth">
+        <form class="auth-card" novalidate @submit.prevent="submitAuth">
           <template v-if="authMode === 'register'">
             <label>{{ t.account.fullName }}</label>
             <input v-model="authForm.fullName" required />

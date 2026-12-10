@@ -16,7 +16,7 @@ const body = ref('')
 
 async function send() {
   if (!subject.value.trim() || !body.value.trim()) {
-    await notify.warn(props.t.common.error)
+    await notify.warn('Please fill in all required fields.', { title: 'Check your details' })
     return
   }
   if (!props.signedIn) {
@@ -55,7 +55,7 @@ async function send() {
         <p><a :href="`mailto:${t.contact.email}`">{{ t.contact.email }}</a></p>
       </div>
 
-      <form class="panel" @submit.prevent="send">
+      <form class="panel" novalidate @submit.prevent="send">
         <h3>{{ t.contact.formTitle }}</h3>
         <p class="muted">{{ signedIn ? t.contact.signedInNote : t.contact.guestNote }}</p>
         <label>{{ t.contact.subject }}</label>

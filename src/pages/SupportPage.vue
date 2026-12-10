@@ -21,7 +21,7 @@ async function submitContact() {
   const subject = (form.value.subject || '').trim()
   const message = (form.value.message || '').trim()
   if (!form.value.name.trim() || !email || !subject || !message) {
-    await notify.warn(props.t.common.error)
+    await notify.warn('Please fill in all required fields.', { title: 'Check your details' })
     return
   }
   busy.value = true
@@ -66,7 +66,7 @@ async function submitContact() {
       </article>
     </div>
 
-    <form v-else class="support-public-form" @submit.prevent="submitContact">
+    <form v-else class="support-public-form" novalidate @submit.prevent="submitContact">
       <h3>{{ t.support.formTitle }}</h3>
       <p class="muted">{{ t.support.formLead }}</p>
       <label>{{ t.support.name }}</label>
