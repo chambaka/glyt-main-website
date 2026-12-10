@@ -452,7 +452,7 @@ body.nav-locked { overflow: hidden; }
 
 /* Dual sunset hero: Kilimanjaro + Zanzibar — keep copy readable, let beach glow */
 .hero-photo .hero-veil {
-  z-index: 4;
+  z-index: 1;
   background:
     linear-gradient(
       108deg,
@@ -475,6 +475,7 @@ body.nav-locked { overflow: hidden; }
   background: #041c34;
 }
 .hero-photo .hero-content {
+  z-index: 2;
   color: #fff;
 }
 .hero-photo .hero-content h1 {
@@ -489,10 +490,27 @@ body.nav-locked { overflow: hidden; }
 .hero-photo .hero-kicker {
   color: #7dd3f5;
 }
+.hero-price {
+  display: inline-flex;
+  align-items: center;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--navy, #062b4f);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  box-shadow: 0 8px 24px rgba(6, 43, 79, 0.22);
+}
+
 .hero-photo .hero-price {
   background: rgba(255, 255, 255, 0.96);
   color: var(--navy, #062b4f);
-  box-shadow: 0 8px 24px rgba(6, 43, 79, 0.22);
+}
+
+.hero-photo .actions {
+  margin-top: 18px;
 }
 .hero-photo .actions .ghost {
   background: rgba(255, 255, 255, 0.92);

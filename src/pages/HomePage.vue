@@ -236,6 +236,7 @@ async function submitEnquiry() {
 .hero-v2 .hero-visual {
   position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
   background: #041c34;
 }
@@ -244,30 +245,39 @@ async function submitEnquiry() {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  transform: scale(1.04);
+  object-position: 46% center;
+  transform: scale(1.03);
   animation: hero-ken-v2 28s ease-in-out infinite alternate;
 }
 
 .hero-v2 .hero-veil {
-  z-index: 2;
+  z-index: 1;
   background:
     linear-gradient(
       105deg,
-      rgba(4, 28, 52, 0.92) 0%,
-      rgba(6, 43, 79, 0.78) 28%,
-      rgba(6, 43, 79, 0.28) 52%,
-      rgba(6, 43, 79, 0.05) 68%,
-      transparent 82%
+      rgba(4, 28, 52, 0.9) 0%,
+      rgba(6, 43, 79, 0.78) 26%,
+      rgba(6, 43, 79, 0.32) 48%,
+      rgba(6, 43, 79, 0.08) 66%,
+      transparent 80%
     ),
-    linear-gradient(180deg, rgba(4, 28, 52, 0.2) 0%, transparent 40%, rgba(4, 28, 52, 0.35) 100%);
+    linear-gradient(180deg, rgba(4, 28, 52, 0.22) 0%, transparent 38%, rgba(4, 28, 52, 0.32) 100%);
+}
+
+.hero-v2 .hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-v2 .hero-content > * {
+  max-width: 34rem;
 }
 
 .hero-grain {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  opacity: 0.18;
+  z-index: 1;
+  opacity: 0.12;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
