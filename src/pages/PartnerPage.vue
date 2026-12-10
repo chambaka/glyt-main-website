@@ -2,13 +2,16 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import DateField from '../components/DateField.vue'
+import PhoneField from '../components/PhoneField.vue'
 import { usePartnerSession } from '../composables/usePartnerSession'
+import { DEFAULT_DIAL_ISO, dialCodeByIso } from '../dialCodes'
 import { DEFAULT_NATIONALITY, NATIONALITY_OPTIONS } from '../nationalities'
 import { partnerAuthHeaders } from '../partnerApi'
 import { notify } from '../dialog'
 import { evaluatePassword } from '../passwordPolicy'
+import { isValidEmail, validateInternationalPhone, validateWebsite } from '../validation'
 
-defineProps({
+const props = defineProps({
   t: { type: Object, required: true }
 })
 
@@ -57,10 +60,11 @@ const trackCode = ref('')
 
 const authForm = ref({
   legalName: '',
-  country: 'TZ',
+  country: DEFAULT_DIAL_ISO,
   contactPerson: '',
   email: '',
-  phone: '',
+  phoneIso: DEFAULT_DIAL_ISO,
+  phoneNational: '',
   website: '',
   registrationDetails: '',
   password: ''
@@ -73,10 +77,118 @@ const resetEval = computed(() =>
   })
 )
 
+const registerPasswordEval = computed(() =>
+  evaluatePassword(authForm.value.password || '', {
+    email: (authForm.value.email || '').trim(),
+    name: `${authForm.value.legalName || ''} ${authForm.value.contactPerson || ''}`.trim()
+  })
+)
+
 watch(mode, () => {
   showForgot.value = false
   forgotStep.value = 'request'
+  showPassword.value = false
 })
+
+function validationCopy() {
+  return props.t.partnerAccess || {}
+}
+
+async function showValidation(message) {
+  const copy = validationCopy()
+  await notify.warn(message, { title: copy.validationTitle || 'Check your details' })
+}
+
+async function validateRegisterForm() {
+  const copy = validationCopy()
+  const form = authForm.value
+  const businessName = (form.legalName || '').trim()
+  const contactPerson = (form.contactPerson || '').trim()
+  const email = (form.email || '').trim()
+  const phoneIso = form.phoneIso || DEFAULT_DIAL_ISO
+  const dial = dialCodeByIso(phoneIso)?.dial || '+255'
+  const phoneCheck = validateInternationalPhone(dial, form.phoneNational)
+  const password = form.password || ''
+  const websiteCheck = validateWebsite(form.website)
+
+  if (!businessName) {
+    await showValidation(copy.missingBusinessName || 'Please enter your business name.')
+    return null
+  }
+  if (!contactPerson) {
+    await showValidation(copy.missingContact || 'Please enter the primary contact person.')
+    return null
+  }
+  if (!email) {
+    await showValidation(copy.missingEmail || 'Please enter a business email address.')
+    return null
+  }
+  if (!isValidEmail(email)) {
+    await showValidation(copy.invalidEmail || 'Please enter a valid email address.')
+    return null
+  }
+  if (!(form.phoneNational || '').trim()) {
+    await showValidation(copy.missingPhone || 'Please enter a phone or WhatsApp number.')
+    return null
+  }
+  if (!phoneCheck.ok) {
+    await showValidation(copy.invalidPhone || 'Please enter a valid phone number.')
+    return null
+  }
+  if (!(form.website || '').trim()) {
+    await showValidation(copy.missingWebsite || 'Please enter your business website.')
+    return null
+  }
+  if (!websiteCheck.ok) {
+    await showValidation(copy.invalidWebsite || 'Please enter a valid website.')
+    return null
+  }
+  if (!password) {
+    await showValidation(copy.missingPassword || 'Please create a password for your partner account.')
+    return null
+  }
+  if (!registerPasswordEval.value.valid) {
+    await showValidation(
+      registerPasswordEval.value.firstError ||
+        copy.weakPassword ||
+        'Please choose a stronger password that meets the requirements.'
+    )
+    return null
+  }
+
+  return {
+    legalName: businessName,
+    country: phoneIso || form.country || DEFAULT_DIAL_ISO,
+    contactPerson,
+    email,
+    phone: phoneCheck.phone,
+    password,
+    website: websiteCheck.normalized,
+    registrationDetails: websiteCheck.normalized
+      ? `Website: ${websiteCheck.normalized}`
+      : form.registrationDetails || ''
+  }
+}
+
+async function validateLoginForm() {
+  const copy = validationCopy()
+  const email = (authForm.value.email || '').trim()
+  const password = authForm.value.password || ''
+
+  if (!email) {
+    await showValidation(copy.missingLoginEmail || 'Please enter your partner email to sign in.')
+    return null
+  }
+  if (!isValidEmail(email)) {
+    await showValidation(copy.invalidEmail || 'Please enter a valid email address.')
+    return null
+  }
+  if (!password) {
+    await showValidation(copy.missingLoginPassword || 'Please enter your password to sign in.')
+    return null
+  }
+  return { email, password }
+}
 
 const bookingForm = ref({
   travellerFullName: '',
@@ -189,40 +301,35 @@ onMounted(async () => {
 })
 
 async function submitAuth() {
-  busy.value = true
-  try {
-    if (mode.value === 'register') {
-      if (!authForm.value.password) {
-        await notify.error('Password is required.', { title: 'Application failed' })
-        return
-      }
-      const website = (authForm.value.website || '').trim()
-      await register({
-        legalName: authForm.value.legalName,
-        country: authForm.value.country || 'TZ',
-        contactPerson: authForm.value.contactPerson,
-        email: authForm.value.email,
-        phone: authForm.value.phone,
-        password: authForm.value.password,
-        registrationDetails: website
-          ? `Website: ${website}`
-          : authForm.value.registrationDetails || ''
-      })
+  if (mode.value === 'register') {
+    const payload = await validateRegisterForm()
+    if (!payload) return
+    busy.value = true
+    try {
+      await register(payload)
       mode.value = 'login'
       await notify.success(
         'Partner application submitted. The GoLyt team will follow up after review.',
         { title: 'Application received' }
       )
-    } else {
-      await login(authForm.value.email, authForm.value.password)
-      panel.value = 'dashboard'
-      await loadDashboard()
-      await notify.success('Signed in to the partner portal.')
+    } catch (err) {
+      await notify.error(err.message || 'Something went wrong.', { title: 'Application failed' })
+    } finally {
+      busy.value = false
     }
+    return
+  }
+
+  const credentials = await validateLoginForm()
+  if (!credentials) return
+  busy.value = true
+  try {
+    await login(credentials.email, credentials.password)
+    panel.value = 'dashboard'
+    await loadDashboard()
+    await notify.success('Signed in to the partner portal.')
   } catch (err) {
-    await notify.error(err.message || 'Something went wrong.', {
-      title: mode.value === 'register' ? 'Application failed' : 'Sign in failed'
-    })
+    await notify.error(err.message || 'Something went wrong.', { title: 'Sign in failed' })
   } finally {
     busy.value = false
   }
@@ -430,9 +537,22 @@ async function saveSettings() {
           <label>{{ t.partnerAccess?.email || 'Email' }}</label>
           <input v-model="authForm.email" type="email" required autocomplete="username" />
           <label>{{ t.partnerAccess?.phone || 'Phone' }}</label>
-          <input v-model="authForm.phone" type="tel" required />
-          <label>{{ t.partnerAccess?.website || 'Website (optional)' }}</label>
-          <input v-model="authForm.website" type="url" placeholder="https://" />
+          <PhoneField
+            id="partner-phone"
+            v-model="authForm.phoneNational"
+            v-model:iso="authForm.phoneIso"
+            required
+            :placeholder="t.partnerAccess?.phonePlaceholder || '712 345 678'"
+          />
+          <label>{{ t.partnerAccess?.website || 'Website' }}</label>
+          <input
+            v-model="authForm.website"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            required
+            placeholder="https://www.company.com"
+          />
           <label>{{ t.partnerAccess?.password || 'Password' }}</label>
           <div class="password-field">
             <input
@@ -462,6 +582,15 @@ async function saveSettings() {
               </svg>
             </button>
           </div>
+          <ul v-if="authForm.password" class="pwd-rules" aria-label="Password requirements">
+            <li
+              v-for="rule in registerPasswordEval.rules"
+              :key="rule.id"
+              :class="{ met: rule.met }"
+            >
+              {{ rule.label }}
+            </li>
+          </ul>
         </template>
 
         <template v-else>
