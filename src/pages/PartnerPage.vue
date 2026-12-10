@@ -192,6 +192,10 @@ async function submitAuth() {
   busy.value = true
   try {
     if (mode.value === 'register') {
+      if (!authForm.value.password) {
+        await notify.error('Password is required.', { title: 'Application failed' })
+        return
+      }
       const website = (authForm.value.website || '').trim()
       await register({
         legalName: authForm.value.legalName,
@@ -199,6 +203,7 @@ async function submitAuth() {
         contactPerson: authForm.value.contactPerson,
         email: authForm.value.email,
         phone: authForm.value.phone,
+        password: authForm.value.password,
         registrationDetails: website
           ? `Website: ${website}`
           : authForm.value.registrationDetails || ''
@@ -428,6 +433,35 @@ async function saveSettings() {
           <input v-model="authForm.phone" type="tel" required />
           <label>{{ t.partnerAccess?.website || 'Website (optional)' }}</label>
           <input v-model="authForm.website" type="url" placeholder="https://" />
+          <label>{{ t.partnerAccess?.password || 'Password' }}</label>
+          <div class="password-field">
+            <input
+              v-model="authForm.password"
+              :type="showPassword ? 'text' : 'password'"
+              required
+              autocomplete="new-password"
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              :aria-label="showPassword ? (t.partnerAccess?.hidePassword || 'Hide password') : (t.partnerAccess?.showPassword || 'Show password')"
+              :aria-pressed="showPassword"
+              @click="showPassword = !showPassword"
+            >
+              <svg v-if="!showPassword" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 5c5.2 0 9.3 3.4 10.5 7-1.2 3.6-5.3 7-10.5 7S2.7 15.6 1.5 12C2.7 8.4 6.8 5 12 5zm0 2.2c-3.9 0-7.1 2.5-8.2 4.8 1.1 2.3 4.3 4.8 8.2 4.8s7.1-2.5 8.2-4.8C19.1 9.7 15.9 7.2 12 7.2zm0 1.6a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zm0 1.7a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"
+                  fill="currentColor"
+                />
+              </svg>
+              <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3.3 3.3a1 1 0 011.4 0l16 16a1 1 0 01-1.4 1.4l-2.5-2.5C14.9 19 13.5 19.2 12 19.2c-5.2 0-9.3-3.4-10.5-7 0.5-1.5 1.5-2.9 2.8-4L3.3 4.7a1 1 0 010-1.4zM12 6.8c1.1 0 2.1.2 3 .6l-1.6 1.6a3.2 3.2 0 00-3.2 3.2l-1.6 1.6A5.2 5.2 0 0112 6.8zm8.7 1.5c1.1 1 1.9 2.2 2.3 3.7-1.2 3.6-5.3 7-10.5 7-.9 0-1.8-.1-2.6-.3l1.7-1.7c.3 0 .6.1.9.1a5.2 5.2 0 005.2-5.2c0-.3 0-.6-.1-.9l3.1-3.1z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+          </div>
         </template>
 
         <template v-else>
