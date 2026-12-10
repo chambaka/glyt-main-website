@@ -352,7 +352,7 @@
     <p>
       The partner portal is on the same public website at route <code>#/partner</code>. After Admin approves your
       organisation, you book at the Business Partner rate — Configuration default or Admin-assigned per-partner rate (demo USD 75.65 per bag vs retail USD 89.00).
-      You pay the GoLyt service fee once via PSP. Travellers arrive at KIA with an <code>OPEN</code> booking —
+      You pay the GoLyt service fee once via PSP. Travellers arrive at JRO with an <code>OPEN</code> booking —
       officers must not collect another fee.
     </p>
     <div class="two-col">
@@ -379,9 +379,9 @@
     <div class="toc-card">
       <h3>Contents</h3>
       <ul class="toc-list">
-        <li><span class="num">1</span> Register and login</li>
+        <li><span class="num">1</span> New Partner / Partner Login</li>
         <li><span class="num">2</span> Dashboard, book and pay at the partner rate</li>
-        <li><span class="num">3</span> KIA arrival — no second charge</li>
+        <li><span class="num">3</span> JRO arrival — no second charge</li>
         <li><span class="num">4</span> Referral vs portal</li>
         <li><span class="num">5</span> Checklist and FAQ</li>
       </ul>
@@ -390,34 +390,33 @@
 
   <section class="part-divider">
     <div class="letter">01</div>
-    <h2>Register and login</h2>
-    <p>PENDING until Admin approves — then sign in at #/partner.</p>
+    <h2>New Partner / Partner Login</h2>
+    <p>Apply from New Partner, or sign in after Admin approval at #/partner.</p>
   </section>
 
   <section class="page">
     <div class="kicker">Part C · Partner portal</div>
-    <h2>C1. Register and login</h2>
+    <h2>C1. New Partner and Partner Login</h2>
     <div class="screen-desc">
-      <strong>Screen (no dedicated screenshot yet):</strong> Website route <code>#/partner</code> — partner registration
-      (legal name, country, contact, email, password) submits as <code>PENDING</code> until Admin approves in
-      Ops → Partners. Approved partners sign in with email/password.
-      Demo: <code>partner@golyt.co.tz</code> / <code>Golyt#2026</code>.
+      <strong>Screen:</strong> Website route <code>#/partner</code> with tabs <strong>New Partner</strong> /
+      <strong>Partner Login</strong>. Application: business name, primary contact, email, phone, optional website.
+      Login: email, password, visibility toggle, Forgot password. Note: “For approved GoLyt business partners.”
+      No wholesale earnings, commission, or demo credentials on this screen.
     </div>
     <ol>
-      <li>Open the GoLyt website and navigate to <code>#/partner</code>.</li>
-      <li>Complete self-registration: legal name, country, contact person, email, password.</li>
-      <li>Status is <code>PENDING</code> until an Admin sets you to <strong>APPROVED</strong> (optional referral code). Business Partner rate is under Ops → Configuration → Pricing.</li>
-      <li>Alternatively, Admin creates the partner under Ops → Partners and shares credentials.</li>
-      <li>Sign in at <code>#/partner</code> with email/password.</li>
+      <li>Open <code>#/partner</code> (header Partner Portal, or Home → Existing Partner Login).</li>
+      <li>Choose <strong>New Partner</strong> and submit the application, or wait for Admin create under Ops → Partners.</li>
+      <li>Status is <code>PENDING</code> until an Admin sets you to <strong>APPROVED</strong>.</li>
+      <li>Sign in on <strong>Partner Login</strong> with email/password after approval.</li>
     </ol>
     <table class="grid">
       <tr><th>Partner status</th><th>Meaning</th><th>What you can do</th></tr>
-      <tr><td><code>PENDING</code></td><td>Registration received</td><td>Wait for Admin approval</td></tr>
+      <tr><td><code>PENDING</code></td><td>Application / registration received</td><td>Wait for Admin approval</td></tr>
       <tr><td><code>APPROVED</code></td><td>Active Business Partner</td><td>Login, book, pay at Business Partner pricing</td></tr>
       <tr><td><code>DISABLED</code></td><td>Deactivated by Admin</td><td>Cannot book — contact GoLyt</td></tr>
     </table>
     <div class="callout">
-      Change the demo password before production use. Do not share partner credentials across agencies.
+      Do not share partner credentials across agencies. Tell guests to track with bag number + access code after JRO intake.
     </div>
   </section>
 
@@ -469,23 +468,23 @@
     </div>
     <h3>What to tell the traveller</h3>
     <ul>
-      <li>Bring bags and ID matching the booking to the GoLyt KIA desk.</li>
+      <li>Bring bags and ID matching the booking to the GoLyt JRO desk.</li>
       <li>Booking should already show as paid / open — they should not pay again at the desk.</li>
-      <li>They can track five public events with the Track link after intake.</li>
+      <li>They can track five updates with bag number + access code after intake.</li>
     </ul>
   </section>
 
   <section class="part-divider">
     <div class="letter">03</div>
-    <h2>At KIA and reporting</h2>
+    <h2>At JRO and reporting</h2>
     <p>No second charge; partner cost stays off traveller-facing CX views.</p>
   </section>
 
   <section class="page">
-    <div class="kicker">Part C · KIA arrival</div>
-    <h2>C4. No second charge at KIA</h2>
+    <div class="kicker">Part C · JRO arrival</div>
+    <h2>C4. No second charge at JRO</h2>
     <div class="callout ok">
-      When the traveller arrives at the KIA desk, officers look up the booking. Because it is already
+      When the traveller arrives at the JRO desk, officers look up the booking. Because it is already
       <code>OPEN</code> and partner-paid, officers proceed to intake — they must <strong>not</strong> collect another service fee.
     </div>
     <ul>
@@ -510,15 +509,15 @@
         <td>Traveller</td>
       </tr>
       <tr>
-        <td>Book page “Partner” retail CTA</td>
-        <td>Retail info path</td>
-        <td>Not partner rate</td>
-        <td>Traveller unless they use portal</td>
+        <td>Home → Become a Business Partner enquiry</td>
+        <td>Follow-up / approval path</td>
+        <td>Not partner rate until portal login</td>
+        <td>Partner after approval</td>
       </tr>
     </table>
     <div class="callout warn">
       Referral codes shared publicly still create retail bookings unless the partner portal is used.
-      Demo partner referral code: <code>GOLYT-REF</code>.
+      Guests track with <strong>bag number + access code</strong> — no account required.
     </div>
   </section>
 
@@ -547,8 +546,8 @@
       </div>
     </div>
     <p class="footer-note">
-      GoLyt Partner Portal Guide · Part C · BRD V3 ·
-      Source: docs/role-guides/golyt-partner-portal-guide.html
+      GoLyt Partner Portal Guide · Website V2 ·
+      Source: docs/user-guide/golyt-partner-portal-user-guide.html
     </p>
   </section>
 </body>

@@ -1,710 +1,626 @@
 <script setup>
 import { ref } from 'vue'
-import JourneySplit from '../components/JourneySplit.vue'
+import { notify } from '../dialog'
 
 defineProps({
   t: { type: Object, required: true }
 })
 const emit = defineEmits(['navigate'])
 
-const homeTrackCode = ref('')
+const openFaq = ref(null)
+const showEnquiry = ref(false)
+const enquiryBusy = ref(false)
+const enquirySent = ref(false)
+const enquiry = ref({
+  businessName: '',
+  contactPerson: '',
+  email: '',
+  phone: '',
+  message: ''
+})
 
-function goHash(path) {
-  window.location.hash = path.startsWith('/') ? path : `/${path}`
+function toggleFaq(index) {
+  openFaq.value = openFaq.value === index ? null : index
+}
+
+function openPartnerLogin() {
+  window.location.hash = '/partner?tab=login'
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-function trackFromHome() {
-  const code = homeTrackCode.value.trim()
-  if (code) {
-    goHash(`/track?code=${encodeURIComponent(code)}`)
-  } else {
-    emit('navigate', 'track')
+function openEnquiry() {
+  showEnquiry.value = true
+  enquirySent.value = false
+}
+
+async function submitEnquiry() {
+  const email = (enquiry.value.email || '').trim()
+  const businessName = (enquiry.value.businessName || '').trim()
+  if (!businessName || !enquiry.value.contactPerson.trim() || !email || !enquiry.value.phone.trim()) {
+    await notify.warn('Please fill in all required fields.')
+    return
+  }
+  enquiryBusy.value = true
+  try {
+    const subject = encodeURIComponent(`Business Partner enquiry — ${businessName}`)
+    const body = encodeURIComponent(
+      [
+        `Business name: ${businessName}`,
+        `Contact person: ${enquiry.value.contactPerson.trim()}`,
+        `Email: ${email}`,
+        `Phone / WhatsApp: ${enquiry.value.phone.trim()}`,
+        '',
+        enquiry.value.message.trim() || '(no message)'
+      ].join('\n')
+    )
+    const to = 'hello@golyt.example'
+    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`
+    enquirySent.value = true
+    showEnquiry.value = false
+    enquiry.value = {
+      businessName: '',
+      contactPerson: '',
+      email: '',
+      phone: '',
+      message: ''
+    }
+  } finally {
+    enquiryBusy.value = false
   }
 }
 </script>
 
 <template>
-  <section class="hero-bleed hero-photo hero-dual">
+  <section class="hero-bleed hero-photo hero-v2">
     <div class="hero-visual" aria-hidden="true">
-      <div class="hero-split">
-        <div class="hero-pane hero-pane--mainland">
-          <img
-            class="hero-photo-img"
-            src="/images/hero-safari.jpg"
-            alt=""
-            width="1920"
-            height="1280"
-            decoding="async"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="hero-pane hero-pane--znz">
-          <img
-            class="hero-photo-img"
-            src="/images/hero-zanzibar.jpg"
-            alt=""
-            width="1280"
-            height="720"
-            decoding="async"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="hero-seam">
-          <span class="hero-seam-glow"></span>
-          <span class="hero-seam-flight"></span>
-        </div>
-      </div>
+      <img
+        class="hero-v2-img"
+        src="/images/hero-v2.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+        fetchpriority="high"
+      />
       <div class="hero-veil"></div>
       <div class="hero-grain"></div>
     </div>
 
     <div class="hero-content">
-      <p class="hero-kicker reveal">{{ t.tagline }}</p>
+      <p class="hero-kicker reveal">{{ t.hero.kicker }}</p>
       <h1 class="reveal delay-1">{{ t.hero.headline }}</h1>
       <p class="hero-support reveal delay-2">{{ t.hero.support }}</p>
       <p v-if="t.hero.priceLine" class="hero-price reveal delay-2">{{ t.hero.priceLine }}</p>
       <div class="actions reveal delay-3">
         <button type="button" @click="emit('navigate', 'book')">{{ t.hero.ctaBook }}</button>
         <button class="ghost" type="button" @click="emit('navigate', 'track')">{{ t.hero.ctaTrack }}</button>
-        <button
-          class="ghost hero-lost-found"
-          type="button"
-          :title="t.hero.ctaLostAndFound || t.nav.lostAndFound"
-          :aria-label="t.hero.ctaLostAndFound || t.nav.lostAndFound"
-          @click="emit('navigate', 'lost-and-found')"
-        >
-          <svg class="hero-lost-found-ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M9.5 3a5.5 5.5 0 014.37 8.84l4.15 4.14-1.42 1.42-4.14-4.15A5.5 5.5 0 119.5 3zm0 2a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM4 15.25h6.2a5.55 5.55 0 002.05 1.75H5.5A1.5 1.5 0 014 15.5v-.25zm1.5 0V19h5.1a5.6 5.6 0 01-.35-1.75H5.5z"
-            />
-          </svg>
-          <span class="hero-lost-found-label">{{ t.hero.ctaLostAndFoundShort || t.nav.lostAndFound }}</span>
-        </button>
-        <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.hero.ctaGuide }}</button>
       </div>
+    </div>
+  </section>
 
-      <ul v-if="t.hero.trust" class="trust-strip reveal delay-3" aria-label="Trust">
-        <li>{{ t.hero.trust.secure }}</li>
-        <li>{{ t.hero.trust.tracking }}</li>
-        <li>{{ t.hero.trust.hotel }}</li>
-      </ul>
-
-      <div class="channel-select reveal delay-3">
-        <p class="channel-select-title">{{ t.hero.channels.title }}</p>
-        <div class="channel-options">
-          <button type="button" class="channel-option" @click="goHash('/book')">
-            <strong>{{ t.hero.channels.individual.title }}</strong>
-            <span>{{ t.hero.channels.individual.body }}</span>
-          </button>
-          <button type="button" class="channel-option channel-option--partner" @click="emit('navigate', 'partner')">
-            <strong>{{ t.hero.channels.businessPartner.title }}</strong>
-            <span>{{ t.hero.channels.businessPartner.body }}</span>
-            <span v-if="t.hero.channels.businessPartner.cta" class="channel-cta">{{ t.hero.channels.businessPartner.cta }}</span>
-          </button>
-          <button type="button" class="channel-option" @click="goHash('/book?channel=walk-in')">
-            <strong>{{ t.hero.channels.walkIn.title }}</strong>
-            <span>{{ t.hero.channels.walkIn.body }}</span>
-          </button>
+  <section class="section how-v2">
+    <div class="how-v2-grid">
+      <div class="how-v2-copy">
+        <p class="section-kicker">{{ t.how.kicker }}</p>
+        <h2>{{ t.how.title }}</h2>
+        <p class="lead">{{ t.how.lead }}</p>
+        <ol class="how-v2-steps">
+          <li v-for="(step, index) in t.how.steps" :key="step.title">
+            <span class="how-v2-n">{{ index + 1 }}</span>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.body }}</p>
+            </div>
+          </li>
+        </ol>
+        <div class="actions">
+          <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.how.guideCta }}</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <JourneySplit :t="t" />
-
-  <section class="section narrow how-section">
-    <h2>{{ t.how.title }}</h2>
-    <p class="lead">{{ t.how.lead }}</p>
-    <ol class="steps">
-      <li v-for="(step, index) in t.how.steps" :key="step.title">
-        <span class="step-index">{{ index + 1 }}</span>
-        <div>
-          <h3>{{ step.title }}</h3>
-          <p class="muted">{{ step.body }}</p>
+      <div class="how-v2-media">
+        <div class="how-collage">
+          <img class="how-tall" src="/images/how-intake.jpg" alt="" width="640" height="900" loading="lazy" />
+          <div class="how-stack">
+            <img src="/images/how-van.jpg" alt="" width="640" height="420" loading="lazy" />
+            <img src="/images/how-hotel.jpg" alt="" width="640" height="420" loading="lazy" />
+          </div>
         </div>
-      </li>
-    </ol>
-    <div class="actions" style="margin-top: 1.25rem">
-      <button class="ghost" type="button" @click="emit('navigate', 'guide')">{{ t.how.guideCta }}</button>
-    </div>
-  </section>
-
-  <section v-if="t.homePricing" class="section narrow home-pricing">
-    <h2>{{ t.homePricing.title }}</h2>
-    <div class="home-price-block">
-      <p class="home-price-amount">{{ t.homePricing.amount }}</p>
-      <p class="home-price-per">{{ t.homePricing.per }}</p>
-      <p class="home-price-note">{{ t.homePricing.note || `${t.homePricing.allowance} · ${t.homePricing.excess}` }}</p>
-      <ul class="home-price-facts">
-        <li>{{ t.homePricing.allowance }}</li>
-        <li>{{ t.homePricing.excess }}</li>
-      </ul>
-      <ul v-if="t.homePricing.includes?.length" class="home-price-includes">
-        <li v-for="item in t.homePricing.includes" :key="item">{{ item }}</li>
-      </ul>
-      <div class="actions" style="margin-top: 1rem">
-        <button type="button" @click="emit('navigate', 'book')">{{ t.homePricing.cta }}</button>
-        <button class="ghost" type="button" @click="emit('navigate', 'pricing')">{{ t.nav.pricing }}</button>
+        <ol class="how-status-strip" aria-label="Tracking statuses">
+          <li v-for="(label, index) in t.how.statuses" :key="label">
+            <span>{{ index + 1 }}</span>
+            {{ label }}
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section v-if="t.homeTrack" class="section narrow home-track">
-    <h2>{{ t.homeTrack.title }}</h2>
-    <p class="lead">{{ t.homeTrack.lead }}</p>
-    <ol v-if="t.track.milestones?.length" class="home-milestones">
-      <li v-for="(label, index) in t.track.milestones" :key="label">
-        <span>{{ index + 1 }}</span>{{ label }}
-      </li>
-    </ol>
-    <form class="home-track-form" @submit.prevent="trackFromHome">
-      <label class="sr-only" for="home-track-code">{{ t.track.code }}</label>
-      <input
-        id="home-track-code"
-        v-model="homeTrackCode"
-        :placeholder="t.homeTrack.placeholder"
-        autocomplete="off"
-      />
-      <button type="submit">{{ t.homeTrack.cta }}</button>
-    </form>
-    <p class="muted tiny">
-      <button class="linkish" type="button" @click="emit('navigate', 'track')">{{ t.homeTrack.tokenHint }}</button>
-    </p>
-  </section>
-
-  <section v-if="t.homePartners" class="section home-partners">
-    <p class="partner-kicker">{{ t.homePartners.kicker }}</p>
-    <h2>{{ t.homePartners.title }}</h2>
-    <p class="lead">{{ t.homePartners.lead }}</p>
-    <ul class="partner-audiences">
-      <li v-for="item in t.homePartners.audiences" :key="item">{{ item }}</li>
-    </ul>
-    <p class="partner-benefits">{{ t.homePartners.benefits }}</p>
-    <div class="actions">
-      <button type="button" @click="emit('navigate', 'partner')">{{ t.homePartners.ctaJoin }}</button>
-      <button class="ghost" type="button" @click="emit('navigate', 'partner')">{{ t.homePartners.ctaLogin }}</button>
+  <section class="section pricing-v2">
+    <div class="pricing-v2-inner">
+      <div class="pricing-v2-copy">
+        <h2>{{ t.homePricing.title }}</h2>
+        <p class="pricing-v2-amount">{{ t.homePricing.amount }}</p>
+        <p class="pricing-v2-per">{{ t.homePricing.per }}</p>
+        <p class="pricing-v2-excess">{{ t.homePricing.excess }}</p>
+      </div>
+      <ul class="pricing-v2-includes">
+        <li v-for="item in t.homePricing.includes" :key="item">
+          <span class="pricing-check" aria-hidden="true">✓</span>
+          {{ item }}
+        </li>
+      </ul>
+      <button type="button" @click="emit('navigate', 'book')">{{ t.homePricing.cta }}</button>
     </div>
   </section>
 
-  <section v-if="t.homeFaq && t.faq?.items?.length" class="section narrow home-faq">
+  <section class="section partners-v2">
+    <div class="partners-v2-grid">
+      <div class="partners-v2-copy">
+        <p class="section-kicker">{{ t.homePartners.kicker }}</p>
+        <h2>{{ t.homePartners.title }}</h2>
+        <p class="lead">{{ t.homePartners.lead }}</p>
+        <div class="partner-benefit-grid">
+          <article
+            v-for="(benefit, index) in t.homePartners.benefits"
+            :key="benefit"
+            class="partner-benefit"
+            :class="`partner-benefit--${index}`"
+          >
+            {{ benefit }}
+          </article>
+        </div>
+        <div class="actions">
+          <button type="button" @click="openEnquiry">{{ t.homePartners.ctaJoin }}</button>
+          <button class="ghost" type="button" @click="openPartnerLogin">{{ t.homePartners.ctaLogin }}</button>
+        </div>
+        <p v-if="enquirySent" class="enquiry-sent">{{ t.homePartners.sent }}</p>
+      </div>
+      <figure class="partners-v2-photo">
+        <img src="/images/partners-collab.jpg" alt="" width="900" height="700" loading="lazy" />
+      </figure>
+    </div>
+
+    <div v-if="showEnquiry" class="enquiry-panel" role="dialog" aria-modal="true">
+      <div class="enquiry-card">
+        <h3>{{ t.homePartners.enquiryTitle }}</h3>
+        <p class="muted">{{ t.homePartners.enquiryLead }}</p>
+        <form @submit.prevent="submitEnquiry">
+          <label>{{ t.homePartners.fields.businessName }}</label>
+          <input v-model="enquiry.businessName" required />
+          <label>{{ t.homePartners.fields.contactPerson }}</label>
+          <input v-model="enquiry.contactPerson" required />
+          <label>{{ t.homePartners.fields.email }}</label>
+          <input v-model="enquiry.email" type="email" required />
+          <label>{{ t.homePartners.fields.phone }}</label>
+          <input v-model="enquiry.phone" type="tel" required />
+          <label>{{ t.homePartners.fields.message }}</label>
+          <textarea v-model="enquiry.message" rows="3" />
+          <div class="actions">
+            <button type="submit" :disabled="enquiryBusy">
+              {{ enquiryBusy ? t.homePartners.sending : t.homePartners.submit }}
+            </button>
+            <button class="ghost" type="button" @click="showEnquiry = false">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-v2">
     <h2>{{ t.homeFaq.title }}</h2>
     <p class="lead">{{ t.homeFaq.lead }}</p>
-    <div class="home-faq-list">
-      <details v-for="item in t.faq.items.slice(0, 4)" :key="item.q">
-        <summary>{{ item.q }}</summary>
-        <p>{{ item.a }}</p>
-      </details>
+    <div class="faq-v2-list">
+      <div
+        v-for="(item, index) in t.homeFaq.items"
+        :key="item.q"
+        class="faq-v2-item"
+        :class="{ open: openFaq === index }"
+      >
+        <button type="button" class="faq-v2-q" :aria-expanded="openFaq === index" @click="toggleFaq(index)">
+          <span>{{ item.q }}</span>
+          <span class="faq-v2-toggle" aria-hidden="true">{{ openFaq === index ? '−' : '+' }}</span>
+        </button>
+        <div v-show="openFaq === index" class="faq-v2-a">
+          <p>{{ item.a }}</p>
+        </div>
+      </div>
     </div>
-    <div class="actions" style="margin-top: 1rem">
+    <div class="actions">
       <button class="ghost" type="button" @click="emit('navigate', 'faq')">{{ t.homeFaq.more }}</button>
     </div>
   </section>
 </template>
 
 <style scoped>
-.hero-photo .hero-visual {
+.hero-v2 .hero-visual {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: #041c34;
 }
 
-.hero-split {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-pane {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  will-change: transform;
-}
-
-.hero-pane--mainland {
-  z-index: 1;
-  -webkit-mask-image: linear-gradient(108deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 48%, transparent 56%);
-  mask-image: linear-gradient(108deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 48%, transparent 56%);
-}
-
-.hero-pane--znz {
-  z-index: 1;
-  -webkit-mask-image: linear-gradient(108deg, transparent 38%, rgba(0, 0, 0, 0.55) 48%, #000 55%, #000 100%);
-  mask-image: linear-gradient(108deg, transparent 38%, rgba(0, 0, 0, 0.55) 48%, #000 55%, #000 100%);
-}
-
-.hero-photo-img {
+.hero-v2-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.12);
-  transform-origin: center center;
-  animation: hero-ken 32s ease-in-out infinite alternate;
+  object-position: center center;
+  transform: scale(1.04);
+  animation: hero-ken-v2 28s ease-in-out infinite alternate;
 }
 
-.hero-pane--mainland .hero-photo-img {
-  object-position: 28% 40%;
-  filter: brightness(0.88) saturate(1.14) contrast(1.06);
-}
-
-.hero-pane--znz .hero-photo-img {
-  object-position: 68% 52%;
-  filter: brightness(0.98) saturate(1.22) contrast(1.05);
-  animation-duration: 38s;
-  animation-direction: alternate-reverse;
-}
-
-.hero-seam {
-  position: absolute;
+.hero-v2 .hero-veil {
   z-index: 2;
-  top: -8%;
-  bottom: -8%;
-  left: 49.5%;
-  width: 3px;
-  transform: translateX(-50%) rotate(7deg);
-  pointer-events: none;
-}
-
-.hero-seam-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
   background:
     linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(255, 214, 150, 0.15) 12%,
-      rgba(255, 196, 110, 0.95) 42%,
-      rgba(125, 211, 245, 0.88) 68%,
-      rgba(0, 168, 232, 0.2) 88%,
-      transparent 100%
-    );
-  box-shadow:
-    0 0 18px rgba(255, 186, 92, 0.55),
-    0 0 42px rgba(0, 168, 232, 0.35),
-    0 0 80px rgba(255, 160, 70, 0.22);
-  animation: seam-pulse 5.5s ease-in-out infinite alternate;
-}
-
-.hero-seam-flight {
-  position: absolute;
-  left: 50%;
-  top: 12%;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, rgba(255, 214, 150, 0.9) 35%, transparent 70%);
-  box-shadow: 0 0 16px rgba(255, 220, 160, 0.9), 0 0 28px rgba(0, 168, 232, 0.45);
-  animation: seam-flight 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      105deg,
+      rgba(4, 28, 52, 0.92) 0%,
+      rgba(6, 43, 79, 0.78) 28%,
+      rgba(6, 43, 79, 0.28) 52%,
+      rgba(6, 43, 79, 0.05) 68%,
+      transparent 82%
+    ),
+    linear-gradient(180deg, rgba(4, 28, 52, 0.2) 0%, transparent 40%, rgba(4, 28, 52, 0.35) 100%);
 }
 
 .hero-grain {
   position: absolute;
   inset: 0;
   z-index: 3;
-  pointer-events: none;
   opacity: 0.18;
-  mix-blend-mode: soft-light;
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
-@keyframes hero-ken {
-  from { transform: scale(1.12) translate3d(0, 0, 0); }
-  to { transform: scale(1.2) translate3d(-1.2%, 1%, 0); }
+@keyframes hero-ken-v2 {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1.5%, 1%, 0); }
 }
 
-@keyframes seam-pulse {
-  from {
-    opacity: 0.72;
-    filter: blur(0.2px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0.6px);
-  }
-}
-
-@keyframes seam-flight {
-  0% { top: 14%; opacity: 0; transform: scale(0.6); }
-  12% { opacity: 1; transform: scale(1); }
-  88% { opacity: 1; transform: scale(1); }
-  100% { top: 86%; opacity: 0; transform: scale(0.55); }
-}
-
-@media (max-width: 860px) {
-  .hero-pane--mainland {
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 52%, transparent 64%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 52%, transparent 64%);
-  }
-
-  .hero-pane--znz {
-    -webkit-mask-image: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.55) 48%, #000 58%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.55) 48%, #000 58%, #000 100%);
-  }
-
-  .hero-pane--mainland .hero-photo-img {
-    object-position: 40% 38%;
-  }
-
-  .hero-pane--znz .hero-photo-img {
-    object-position: 55% 55%;
-  }
-
-  .hero-seam {
-    top: 48%;
-    bottom: auto;
-    left: -6%;
-    right: -6%;
-    width: auto;
-    height: 3px;
-    transform: none;
-  }
-
-  .hero-seam-flight {
-    top: 50%;
-    left: 12%;
-    margin-left: 0;
-    margin-top: -5px;
-    animation-name: seam-flight-x;
-  }
-}
-
-@keyframes seam-flight-x {
-  0% { left: 12%; opacity: 0; transform: scale(0.6); }
-  12% { opacity: 1; transform: scale(1); }
-  88% { opacity: 1; transform: scale(1); }
-  100% { left: 88%; opacity: 0; transform: scale(0.55); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-photo-img,
-  .hero-seam-glow,
-  .hero-seam-flight {
-    animation: none !important;
-  }
-
-  .hero-photo-img {
-    transform: scale(1.08);
-  }
-}
-
-.hero-kicker {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #7dd3f5;
-}
-.hero-price {
-  margin: 0.5rem 0 0;
+.section-kicker {
+  margin: 0 0 8px;
+  color: var(--sky-deep, #008fc7);
+  font-size: 0.78rem;
   font-weight: 800;
-  font-size: 1.15rem;
-  color: var(--navy, #062b4f);
-  background: rgba(255, 255, 255, 0.96);
-  display: inline-block;
-  padding: 0.4rem 0.75rem;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(6, 43, 79, 0.22);
-}
-.hero-lost-found {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding-inline: 0.9rem;
-}
-.hero-lost-found-ico {
-  width: 1.15rem;
-  height: 1.15rem;
-  flex-shrink: 0;
-}
-.hero-lost-found-label {
-  white-space: nowrap;
-}
-@media (max-width: 520px) {
-  .hero-lost-found-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
-  }
-  .hero-lost-found {
-    padding-inline: 0.75rem;
-    min-width: 2.75rem;
-    justify-content: center;
-  }
-}
-.trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  list-style: none;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  max-width: 36rem;
-}
-.trust-strip li {
-  position: relative;
-  padding-left: 1.1rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-}
-.trust-strip li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: #7dd3f5;
-}
-.channel-select {
-  margin-top: 1.75rem;
-  max-width: 44rem;
-}
-.channel-select-title {
-  margin: 0 0 0.75rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
 }
-.channel-options {
+
+.how-v2,
+.pricing-v2,
+.partners-v2,
+.faq-v2 {
+  width: min(1180px, calc(100% - 40px));
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+
+.how-v2-grid,
+.partners-v2-grid {
   display: grid;
-  gap: 0.65rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: start;
 }
-.channel-option {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-  width: 100%;
-  text-align: left;
-  padding: 0.85rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  color: inherit;
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(6, 43, 79, 0.16);
-}
-.channel-option--partner {
-  border-color: rgba(0, 165, 232, 0.65);
-  background: linear-gradient(135deg, rgba(223, 243, 251, 0.98), rgba(255, 255, 255, 0.98));
-  box-shadow: 0 12px 28px rgba(6, 43, 79, 0.22);
-}
-.channel-option strong {
-  font-size: 1rem;
-  color: var(--navy, #062b4f);
-}
-.channel-option span {
-  font-size: 0.92rem;
-  line-height: 1.4;
-  color: #3d5368;
-}
-.channel-cta {
-  margin-top: 0.35rem !important;
-  font-weight: 700 !important;
-  color: var(--sky-deep, #008fc9) !important;
-}
-.channel-option:hover {
-  border-color: rgba(0, 165, 232, 0.45);
-  background: #fff;
-}
-.home-price-block {
-  text-align: center;
-  padding: 1.75rem 1.25rem;
-  border: 1px solid rgba(0, 165, 232, 0.28);
-  border-radius: 16px;
-  background: linear-gradient(180deg, #fff, rgba(223, 243, 251, 0.65));
-}
-.home-price-amount {
-  margin: 0;
-  font-size: 3.5rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--navy, #062b4f);
-  line-height: 1;
-}
-.home-price-per {
-  margin: 0.25rem 0 0.5rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.85rem;
-  color: var(--sky-deep, #008fc9);
-}
-.home-price-note {
-  margin: 0 auto 0.75rem;
-  max-width: 28rem;
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--navy, #062b4f);
-}
-.home-price-facts {
+
+.how-v2-steps {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.25rem;
-  font-weight: 600;
-  color: #3d5368;
-}
-.home-price-includes {
-  list-style: none;
-  margin: 1.1rem auto 0;
-  padding: 0;
-  max-width: 26rem;
-  text-align: left;
-  display: grid;
-  gap: 0.45rem;
-}
-.home-price-includes li {
-  position: relative;
-  padding-left: 1.15rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--navy, #062b4f);
-}
-.home-price-includes li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--sky, #00a5e8);
-}
-.home-partners {
-  background: #ffffff;
-  border-top: 1px solid rgba(212, 228, 239, 0.9);
-  border-bottom: 1px solid rgba(212, 228, 239, 0.9);
-}
-.partner-kicker {
-  margin: 0 0 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--sky-deep, #008fc9);
-}
-.partner-audiences {
-  list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.4rem 0 1.5rem;
   padding: 0;
   display: grid;
-  gap: 0.45rem;
-  max-width: 36rem;
+  gap: 1rem;
 }
-@media (min-width: 720px) {
-  .partner-audiences {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.partner-audiences li {
-  padding: 0.7rem 0.85rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 165, 232, 0.18);
-  font-weight: 600;
-  color: var(--navy, #062b4f);
-}
-.partner-benefits {
-  margin: 1rem 0 0;
-  max-width: 40rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #3d5368;
-  line-height: 1.5;
-}
-.home-faq-list {
+
+.how-v2-steps li {
   display: grid;
-  gap: 0.65rem;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
 }
-.home-faq-list details {
-  border: 1px solid rgba(0, 165, 232, 0.18);
-  border-radius: 12px;
-  background: #fff;
-  padding: 0.85rem 1rem;
-}
-.home-faq-list summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--navy, #062b4f);
-}
-.home-faq-list details p {
-  margin: 0.65rem 0 0;
-  color: #3d5368;
-  line-height: 1.5;
-}
-.home-track-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0.65rem;
-  max-width: 32rem;
-}
-.home-track-form input {
-  flex: 1 1 12rem;
-  border-radius: 12px;
-  border: 1px solid var(--line, #d4e4ef);
-  padding: 13px 16px;
-  min-height: 48px;
-}
-.home-track-form button[type='submit'] {
-  flex: 0 0 auto;
-  min-height: 48px;
-}
-.home-milestones {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-  display: grid;
-  gap: 0.35rem;
-}
-.home-milestones li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--navy, #062b4f);
-}
-.home-milestones span {
+
+.how-v2-n {
   display: inline-grid;
   place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
-  background: rgba(0, 165, 232, 0.16);
+  background: var(--sky, #00a5e8);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.how-v2-steps h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.how-v2-steps p {
+  margin: 0;
+  color: var(--muted, #3d5368);
+  line-height: 1.5;
+}
+
+.how-collage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+  min-height: 420px;
+}
+
+.how-tall,
+.how-stack img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.how-tall { min-height: 420px; }
+
+.how-stack {
+  display: grid;
+  gap: 12px;
+  grid-template-rows: 1fr 1fr;
+}
+
+.how-status-strip {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 12px 10px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  border-radius: 14px;
+  background: rgba(232, 244, 250, 0.85);
+  border: 1px solid rgba(0, 165, 232, 0.16);
+}
+
+.how-status-strip li {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--navy, #062b4f);
+  line-height: 1.25;
+}
+
+.how-status-strip span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid rgba(0, 165, 232, 0.35);
   font-size: 0.72rem;
 }
-.linkish {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--sky-deep);
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
+
+.pricing-v2-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: 28px;
+  align-items: center;
+  padding: 28px 32px;
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(6, 43, 79, 0.96), rgba(0, 143, 199, 0.92));
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(6, 43, 79, 0.18);
 }
-@media (min-width: 720px) {
-  .channel-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+.pricing-v2-amount {
+  margin: 0.35rem 0 0;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pricing-v2-per,
+.pricing-v2-excess {
+  margin: 0.35rem 0 0;
+  opacity: 0.92;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pricing-v2-includes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+
+.pricing-v2-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.pricing-check {
+  color: #7dd3f5;
+  font-weight: 800;
+}
+
+.pricing-v2-inner button {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.partner-benefit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 1.25rem 0 1.4rem;
+}
+
+.partner-benefit {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(6, 43, 79, 0.12);
+  color: var(--navy, #062b4f);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 18px rgba(6, 43, 79, 0.04);
+}
+
+.partner-benefit--2 {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 280px);
+  text-align: center;
+}
+
+.partners-v2-photo {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 360px;
+  box-shadow: 0 18px 40px rgba(6, 43, 79, 0.12);
+}
+
+.partners-v2-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 360px;
+}
+
+.enquiry-sent {
+  margin-top: 1rem;
+  color: var(--sky-deep, #008fc7);
+  font-weight: 600;
+}
+
+.enquiry-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 28, 52, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.enquiry-card {
+  width: min(480px, 100%);
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 50px rgba(6, 43, 79, 0.22);
+}
+
+.enquiry-card label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.enquiry-card input,
+.enquiry-card textarea {
+  width: 100%;
+}
+
+.faq-v2-list {
+  display: grid;
+  gap: 10px;
+  margin: 1.25rem 0 1.25rem;
+}
+
+.faq-v2-item {
+  border: 1px solid rgba(6, 43, 79, 0.16);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.faq-v2-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--navy, #062b4f);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-v2-toggle {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 165, 232, 0.12);
+  color: var(--sky-deep, #008fc7);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.faq-v2-a {
+  padding: 0 16px 14px;
+}
+
+.faq-v2-a p {
+  margin: 0;
+  color: var(--muted, #3d5368);
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .how-v2-grid,
+  .partners-v2-grid,
+  .pricing-v2-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-v2-inner button {
+    justify-self: start;
+  }
+
+  .how-status-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .how-status-strip li {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    text-align: left;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pricing-v2-includes {
+    grid-template-columns: 1fr;
+  }
+
+  .how-collage {
+    grid-template-columns: 1fr;
+  }
+
+  .how-tall {
+    min-height: 260px;
   }
 }
 </style>

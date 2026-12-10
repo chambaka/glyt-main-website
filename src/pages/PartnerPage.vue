@@ -61,6 +61,7 @@ const authForm = ref({
   contactPerson: '',
   email: '',
   phone: '',
+  website: '',
   registrationDetails: '',
   password: ''
 })
@@ -167,7 +168,17 @@ watch(panel, (name) => {
   refreshPanel(name)
 })
 
+function readPartnerTab() {
+  const raw = (window.location.hash || '').replace(/^#\/?/, '')
+  const query = raw.includes('?') ? raw.slice(raw.indexOf('?') + 1) : ''
+  return new URLSearchParams(query).get('tab')
+}
+
 onMounted(async () => {
+  const tab = readPartnerTab()
+  if (tab === 'login') mode.value = 'login'
+  if (tab === 'new' || tab === 'register') mode.value = 'register'
+
   if (signedIn.value) {
     await loadMe()
     if (signedIn.value) {
@@ -181,11 +192,21 @@ async function submitAuth() {
   busy.value = true
   try {
     if (mode.value === 'register') {
-      await register({ ...authForm.value })
+      const website = (authForm.value.website || '').trim()
+      await register({
+        legalName: authForm.value.legalName,
+        country: authForm.value.country || 'TZ',
+        contactPerson: authForm.value.contactPerson,
+        email: authForm.value.email,
+        phone: authForm.value.phone,
+        registrationDetails: website
+          ? `Website: ${website}`
+          : authForm.value.registrationDetails || ''
+      })
       mode.value = 'login'
       await notify.success(
-        'Registration submitted. Wait for admin approval, then sign in.',
-        { title: 'Request received' }
+        'Partner application submitted. The GoLyt team will follow up after review.',
+        { title: 'Application received' }
       )
     } else {
       await login(authForm.value.email, authForm.value.password)
@@ -195,7 +216,7 @@ async function submitAuth() {
     }
   } catch (err) {
     await notify.error(err.message || 'Something went wrong.', {
-      title: mode.value === 'register' ? 'Registration failed' : 'Sign in failed'
+      title: mode.value === 'register' ? 'Application failed' : 'Sign in failed'
     })
   } finally {
     busy.value = false
@@ -366,11 +387,10 @@ async function saveSettings() {
 <template>
   <section class="section partner-page page-enter">
     <header class="partner-hero">
-      <p class="partner-kicker">Wholesale · Tour operators &amp; hotels</p>
-      <h2>Business Partner portal</h2>
+      <p class="partner-kicker">{{ t.partnerAccess?.kicker || 'BUSINESS PARTNERS' }}</p>
+      <h2>{{ t.partnerAccess?.title || 'Business Partner Dashboard' }}</h2>
       <p class="lead">
-        Book guests who arrive at Kilimanjaro, safari travel-light, and receive luggage at their Zanzibar hotel — at your wholesale rate.
-        Referred travellers still book retail on the public site with your code.
+        {{ t.partnerAccess?.lead || 'Access your GoLyt partner dashboard to manage bookings, track luggage, and view performance.' }}
       </p>
     </header>
 
@@ -379,73 +399,81 @@ async function saveSettings() {
         <button
           type="button"
           role="tab"
-          :aria-selected="mode === 'login'"
-          :class="{ on: mode === 'login' }"
-          @click="mode = 'login'"
-        >
-          Sign in
-        </button>
-        <button
-          type="button"
-          role="tab"
           :aria-selected="mode === 'register'"
           :class="{ on: mode === 'register' }"
           @click="mode = 'register'"
         >
-          Request access
+          {{ t.partnerAccess?.tabNew || 'New Partner' }}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="mode === 'login'"
+          :class="{ on: mode === 'login' }"
+          @click="mode = 'login'"
+        >
+          {{ t.partnerAccess?.tabLogin || 'Partner Login' }}
         </button>
       </div>
 
       <form class="auth-card" @submit.prevent="submitAuth">
         <template v-if="mode === 'register'">
-          <label>Legal name</label>
+          <label>{{ t.partnerAccess?.businessName || 'Business name' }}</label>
           <input v-model="authForm.legalName" required />
-          <label>Country</label>
-          <input v-model="authForm.country" required />
-          <label>Contact person</label>
+          <label>{{ t.partnerAccess?.primaryContact || 'Primary contact' }}</label>
           <input v-model="authForm.contactPerson" required />
-          <label>Phone</label>
+          <label>{{ t.partnerAccess?.email || 'Email' }}</label>
+          <input v-model="authForm.email" type="email" required autocomplete="username" />
+          <label>{{ t.partnerAccess?.phone || 'Phone' }}</label>
           <input v-model="authForm.phone" type="tel" required />
-          <label>Registration details</label>
-          <textarea v-model="authForm.registrationDetails" rows="3" />
+          <label>{{ t.partnerAccess?.website || 'Website (optional)' }}</label>
+          <input v-model="authForm.website" type="url" placeholder="https://" />
         </template>
 
-        <label>Email</label>
-        <input v-model="authForm.email" type="email" required autocomplete="username" />
+        <template v-else>
+          <label>{{ t.partnerAccess?.email || 'Email' }}</label>
+          <input v-model="authForm.email" type="email" required autocomplete="username" />
 
-        <label>Password</label>
-        <div class="password-field">
-          <input
-            v-model="authForm.password"
-            :type="showPassword ? 'text' : 'password'"
-            required
-            :autocomplete="mode === 'register' ? 'new-password' : 'current-password'"
-          />
-          <button
-            class="password-toggle"
-            type="button"
-            :aria-label="showPassword ? 'Hide password' : 'Show password'"
-            :aria-pressed="showPassword"
-            @click="showPassword = !showPassword"
-          >
-            <svg v-if="!showPassword" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 5c5.2 0 9.3 3.4 10.5 7-1.2 3.6-5.3 7-10.5 7S2.7 15.6 1.5 12C2.7 8.4 6.8 5 12 5zm0 2.2c-3.9 0-7.1 2.5-8.2 4.8 1.1 2.3 4.3 4.8 8.2 4.8s7.1-2.5 8.2-4.8C19.1 9.7 15.9 7.2 12 7.2zm0 1.6a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zm0 1.7a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"
-                fill="currentColor"
-              />
-            </svg>
-            <svg v-else viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M3.3 3.3a1 1 0 011.4 0l16 16a1 1 0 01-1.4 1.4l-2.5-2.5C14.9 19 13.5 19.2 12 19.2c-5.2 0-9.3-3.4-10.5-7 0.5-1.5 1.5-2.9 2.8-4L3.3 4.7a1 1 0 010-1.4zM12 6.8c1.1 0 2.1.2 3 .6l-1.6 1.6a3.2 3.2 0 00-3.2 3.2l-1.6 1.6A5.2 5.2 0 0112 6.8zm8.7 1.5c1.1 1 1.9 2.2 2.3 3.7-1.2 3.6-5.3 7-10.5 7-.9 0-1.8-.1-2.6-.3l1.7-1.7c.3 0 .6.1.9.1a5.2 5.2 0 005.2-5.2c0-.3 0-.6-.1-.9l3.1-3.1z"
-                fill="currentColor"
-              />
-            </svg>
-          </button>
-        </div>
+          <label>{{ t.partnerAccess?.password || 'Password' }}</label>
+          <div class="password-field">
+            <input
+              v-model="authForm.password"
+              :type="showPassword ? 'text' : 'password'"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              :aria-label="showPassword ? (t.partnerAccess?.hidePassword || 'Hide password') : (t.partnerAccess?.showPassword || 'Show password')"
+              :aria-pressed="showPassword"
+              @click="showPassword = !showPassword"
+            >
+              <svg v-if="!showPassword" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 5c5.2 0 9.3 3.4 10.5 7-1.2 3.6-5.3 7-10.5 7S2.7 15.6 1.5 12C2.7 8.4 6.8 5 12 5zm0 2.2c-3.9 0-7.1 2.5-8.2 4.8 1.1 2.3 4.3 4.8 8.2 4.8s7.1-2.5 8.2-4.8C19.1 9.7 15.9 7.2 12 7.2zm0 1.6a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zm0 1.7a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"
+                  fill="currentColor"
+                />
+              </svg>
+              <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3.3 3.3a1 1 0 011.4 0l16 16a1 1 0 01-1.4 1.4l-2.5-2.5C14.9 19 13.5 19.2 12 19.2c-5.2 0-9.3-3.4-10.5-7 0.5-1.5 1.5-2.9 2.8-4L3.3 4.7a1 1 0 010-1.4zM12 6.8c1.1 0 2.1.2 3 .6l-1.6 1.6a3.2 3.2 0 00-3.2 3.2l-1.6 1.6A5.2 5.2 0 0112 6.8zm8.7 1.5c1.1 1 1.9 2.2 2.3 3.7-1.2 3.6-5.3 7-10.5 7-.9 0-1.8-.1-2.6-.3l1.7-1.7c.3 0 .6.1.9.1a5.2 5.2 0 005.2-5.2c0-.3 0-.6-.1-.9l3.1-3.1z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+          </div>
+        </template>
 
         <div class="auth-actions-row">
           <button class="auth-submit" type="submit" :disabled="busy">
-            {{ busy ? 'Please wait…' : mode === 'register' ? 'Submit request' : 'Sign in' }}
+            {{
+              busy
+                ? (t.partnerAccess?.submitting || 'Please wait…')
+                : mode === 'register'
+                  ? (t.partnerAccess?.submitApplication || 'Submit Partner Application')
+                  : (t.partnerAccess?.signIn || 'Sign in')
+            }}
           </button>
           <button
             v-if="mode === 'login'"
@@ -453,7 +481,7 @@ async function saveSettings() {
             type="button"
             @click="openForgot"
           >
-            Forgot password
+            {{ t.partnerAccess?.forgot || 'Forgot password?' }}
           </button>
         </div>
 
@@ -533,7 +561,9 @@ async function saveSettings() {
           </template>
         </div>
       </form>
-      <p class="partner-demo muted tiny">Demo: partner@golyt.co.tz / Golyt#2026</p>
+      <p v-if="mode === 'login'" class="partner-note muted tiny">
+        {{ t.partnerAccess?.note || 'For approved GoLyt business partners.' }}
+      </p>
     </div>
 
     <div v-else class="partner-dash" :style="headerStyle">

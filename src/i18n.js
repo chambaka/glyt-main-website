@@ -8,10 +8,11 @@ const messages = {
       guide: 'Guide',
       services: 'Services',
       pricing: 'Pricing',
-      about: 'About',
+      about: 'About GoLyt',
       contact: 'Contact',
       faq: 'Safety & FAQs',
-      book: 'Book',
+      book: 'Book Bag Transfer',
+      bookShort: 'Book',
       track: 'Track',
       account: 'Account',
       partner: 'Partner Portal',
@@ -22,41 +23,48 @@ const messages = {
     },
     lang: 'DE',
     hero: {
-      headline: 'Enjoy the journey. We\'ll handle the luggage.',
-      support: 'Arrive at Kilimanjaro (JRO), enjoy your safari travel-light, and we deliver your luggage securely to your Zanzibar hotel.',
+      kicker: 'GO LIGHT. EXPLORE MORE.',
+      headline: 'Enjoy your safari. Your bag is on its way.',
+      support:
+        'We collect your luggage at Kilimanjaro Airport (JRO) and arrange its transfer to Zanzibar, so you can travel light.',
       ctaBook: 'Book Your Transfer',
       ctaTrack: 'Track My Bag',
-      ctaLostAndFound: 'Lost & Found',
-      ctaLostAndFoundShort: 'Lost & Found',
-      ctaGuide: 'Traveller guide',
-      priceLine: '$89 per bag · Up to 20 kg · $4 per extra kg',
-      trust: {
-        secure: 'Secure handling',
-        tracking: 'Verified tracking',
-        hotel: 'Hotel delivery'
-      },
-      trackPlaceholder: 'e.g. BG-000123',
-      trackCta: 'Track My Bag',
-      channels: {
-        title: 'How are you booking?',
-        individual: {
-          title: 'Individual',
-          body: 'Book online at the retail rate for your trip.'
+      priceLine: '$89 per bag · up to 20 kg · $4 per extra kg.'
+    },
+    how: {
+      kicker: 'How it works',
+      title: 'Safari first. Your bag meets you at your Zanzibar hotel.',
+      lead: 'Enjoy your safari luggage-free while we transfer your bags under sealed custody.',
+      steps: [
+        {
+          title: 'Book & pay',
+          body: 'Book online or via your travel agent ($89 per bag up to 20 kg; $4 per extra kg).'
         },
-        businessPartner: {
-          title: 'Business Partner',
-          body: 'Tour operators and hotels — book guests at wholesale in the dedicated partner portal.',
-          cta: 'Open partner portal'
+        {
+          title: 'Hand over at JRO',
+          body: 'Drop your bag with GoLyt staff at Kilimanjaro Airport to be tagged, photographed, and sealed.'
         },
-        walkIn: {
-          title: 'Walk-in',
-          body: 'Arriving at JRO without a booking? Officers can start walk-in at the desk.'
+        {
+          title: 'Travel light on safari',
+          body: 'Enjoy your safari adventures while we fly your bag safely to Zanzibar.'
+        },
+        {
+          title: 'Hotel delivery',
+          body: 'We deliver your bag straight to your Zanzibar hotel with live tracking updates along the way.'
         }
-      }
+      ],
+      statuses: [
+        'Collected at JRO',
+        'Departed JRO → ZNZ',
+        'Received in Zanzibar',
+        'In transit to hotel',
+        'Delivered at hotel'
+      ],
+      guideCta: 'Read the full traveller guide'
     },
     journey: {
-      title: 'Safari first. Hotel delivery after.',
-      lead: 'Arrive at Kilimanjaro, leave bags with GoLyt, explore the northern circuit travel-light — we transfer luggage under sealed custody to your Zanzibar hotel.',
+      title: 'Safari first. Your bag meets you at your Zanzibar hotel.',
+      lead: 'Enjoy your safari luggage-free while we transfer your bags under sealed custody.',
       vs: 'then',
       youKicker: 'Safari',
       youTitle: 'Explore the safari',
@@ -67,100 +75,90 @@ const messages = {
       bagsBody: 'Bags move under sealed custody via airline transfer and are delivered to the Zanzibar hotel on your booking — not a pickup desk.',
       bagsPath: 'JRO → airline → ZNZ → hotel delivery'
     },
-    how: {
-      title: 'How it works',
-      lead: 'Book online, leave bags at JRO after arrival, enjoy safari travel-light, track five custody milestones, and receive hotel delivery in Zanzibar.',
-      steps: [
-        { title: 'Book & pay', body: 'Choose bags ($89 each, up to 20 kg; $4/kg excess), share JRO arrival and your Zanzibar hotel, then pay online.' },
-        { title: 'Leave bags at JRO', body: 'After international arrival at Kilimanjaro, officers label, photograph, and seal bags into GoLyt custody.' },
-        { title: 'Safari travel-light', body: 'Explore the northern circuit while bags transfer under sealed custody toward your Zanzibar hotel.' },
-        { title: 'Hotel delivery', body: 'Bags are delivered to the Zanzibar hotel on your booking — verified handover, not a desk collection.' }
-      ],
-      guideCta: 'Read the full traveller guide'
-    },
     guide: {
       kicker: 'Traveller guide',
-      title: 'Book, pay, track to your hotel',
-      lead: 'Book online, drop bags at JRO after arrival, safari travel-light, and track delivery to your Zanzibar hotel.',
+      title: 'Book, hand over at JRO, track to your hotel',
+      lead:
+        'Book Bag Transfer online or via your travel agent, drop bags at JRO after arrival, safari travel-light, and track delivery to your Zanzibar hotel with your bag number and access code.',
       tocLabel: 'Jump to section',
-      ctaBook: 'Start booking',
-      ctaTrack: 'Track a bag',
-      ctaFaq: 'See FAQs',
+      ctaBook: 'Book Bag Transfer',
+      ctaTrack: 'Track My Bag',
+      ctaFaq: 'View all FAQs',
       toc: [
         { id: 'guide-need', n: '01', label: 'What you need' },
         { id: 'guide-book', n: '02', label: 'Book and pay' },
-        { id: 'guide-kia', n: '03', label: 'At Kilimanjaro' },
-        { id: 'track-timeline', n: '04', label: 'Tracking timeline' },
-        { id: 'guide-tips', n: '05', label: 'Tips' }
+        { id: 'guide-kia', n: '03', label: 'Hand over at JRO' },
+        { id: 'track-timeline', n: '04', label: 'Tracking updates' },
+        { id: 'guide-tips', n: '05', label: 'Tips & support' }
       ],
       flow: [
-        { title: 'Quote', body: 'Bags + optional kg' },
-        { title: 'Travel', body: 'Flights + hotel' },
-        { title: 'Pay', body: 'Card (CRDB) / mobile money' },
-        { title: 'KIA', body: 'Hand over bags' },
-        { title: 'Track', body: 'Five updates' },
-        { title: 'Hotel', body: 'Delivered' }
+        { title: 'Book & pay', body: '$89 / bag · up to 20 kg' },
+        { title: 'Hand over', body: 'Tagged, photographed, sealed' },
+        { title: 'Safari light', body: 'We fly your bag to ZNZ' },
+        { title: 'Track', body: 'Five live updates' },
+        { title: 'Hotel', body: 'Delivered to your hotel' }
       ],
       sections: [
         {
           id: 'guide-need',
           title: 'What you need',
-          lead: 'Have these ready before you open Book Luggage Transfer.',
+          lead: 'Have these ready before you open Book Bag Transfer.',
           bullets: [
             'Email and mobile number',
-            'Passport details for your account',
-            'International arrival flight into JRO',
+            'Passport details for your account (required when the booking flow asks you to sign in)',
+            'International arrival flight into Kilimanjaro Airport (JRO)',
             'Zanzibar hotel name (required for delivery)',
-            'Bag count and approximate total weight (excess above 20 kg is charged per kg)',
+            'Bag count and approximate weight (excess above 20 kg is $4 per kg)',
             'Card (CRDB online) or mobile money to pay online'
           ],
-          note: 'The amount you pay online is the GoLyt service fee (retail rate + any excess). Airline transfer paperwork is handled by GoLyt Finance — you do not upload those documents. Business Partners book via the partner portal; walk-ins use the JRO desk.'
+          note: 'The amount you pay online is the GoLyt service fee ($89 per bag up to 20 kg + any excess). Airline transfer paperwork is handled by GoLyt Finance. Business Partners book via the Partner Portal; walk-ins use the JRO desk.'
         },
         {
           id: 'guide-book',
           title: 'Book and pay on the website',
           lead: 'Bags are accepted at JRO only after payment succeeds.',
           steps: [
-            'Register or sign in on Account.',
-            'Open Book Luggage Transfer, enter bag count and optional estimated weight, then get a quote (valid 48 hours). Excess above 20 kg uses the published per-kg rate.',
+            'Open Book Bag Transfer from the header or home hero.',
+            'Enter bag count and optional estimated weight, then get a quote (valid 48 hours). Excess above 20 kg uses the published per-kg rate.',
+            'Sign in or create an account when the booking flow requires it.',
             'Enter travel details and your Zanzibar hotel.',
             'Confirm the booking — status stays awaiting payment until you pay.',
             'Pay by card (CRDB online) or mobile money. When payment succeeds, the booking opens for officers.',
             'Save your booking number and any confirmation email.'
           ],
-          note: 'Unpaid bookings cannot have bags registered. Finish Pay from Book or later from Account. Extra bags or overweight at KIA may create an intake top-up before officers can receive bags.'
+          note: 'Unpaid bookings cannot have bags registered. Finish Pay from Book or later from Account. Extra bags or overweight at JRO may require an intake top-up before officers can receive bags.'
         },
         {
           id: 'guide-kia',
-          title: 'At Kilimanjaro',
-          lead: 'Bring bags to GoLyt officers with ID that matches your booking.',
+          title: 'Hand over at JRO',
+          lead: 'Bring bags to GoLyt staff at Kilimanjaro Airport with ID that matches your booking.',
           bullets: [
-            'Booking number (from Account or email)',
+            'Booking number (from confirmation email or Account)',
             'Passport / ID',
             'Bags and any airline tags still attached'
           ],
-          note: 'Officers photograph and seal each bag, then give you a private tracking link.'
+          note: 'Staff record, label, photograph, and seal each bag into GoLyt custody, then issue your bag number and access code for Track My Bag.'
         },
         {
           id: 'guide-tips',
-          title: 'Tips',
+          title: 'Tips & support',
           lead: 'Small habits that keep the trip smooth.',
           bullets: [
-            'Save tracking links before you fly — they do not show your passport number.',
-            'If a quote expires, request a new one on Book.',
-            'Arriving without a website booking? Officers can help with walk-in at the JRO desk.',
-            'Need help with a bag in transit? Use Support or Contact from your account.'
+            'Keep your bag number and access code private — you do not need an account to track.',
+            'If a quote expires, request a new one on Book Bag Transfer.',
+            'Arriving without a website booking? Staff can help with walk-in at the JRO desk.',
+            'Need help? Use Support (no account required) or Lost & Found. Chat on WhatsApp is also available from Support and the footer.'
           ]
         }
       ],
-      timelineTitle: 'What Track shows',
-      timelineLead: 'Tracking is custody updates — not live GPS.',
+      timelineTitle: 'What Track My Bag shows',
+      timelineLead: 'Enter your bag number and access code. Tracking is five custody updates — not live GPS.',
       timeline: [
-        { label: 'Collected at Kilimanjaro', hint: 'Officers received your bag at JRO' },
-        { label: 'Departed for Zanzibar', hint: 'Flight departure confirmed' },
+        { label: 'Collected at JRO', hint: 'GoLyt received your bag at Kilimanjaro Airport' },
+        { label: 'Departed JRO → ZNZ', hint: 'Flight departure confirmed toward Zanzibar' },
         { label: 'Received in Zanzibar', hint: 'Received by Zanzibar officers' },
-        { label: 'In Transit to Hotel', hint: 'On the way to your hotel' },
-        { label: 'Delivered at Hotel', hint: 'Verified handover at the hotel on your booking' }
+        { label: 'In transit to hotel', hint: 'On the way to the hotel in your booking' },
+        { label: 'Delivered at hotel', hint: 'Verified handover at your Zanzibar hotel' }
       ],
       foot: 'Ready when you are — book online, then travel light to Zanzibar.'
     },
@@ -173,37 +171,65 @@ const messages = {
     homePricing: {
       title: 'Simple, transparent pricing',
       amount: '$89',
-      per: 'Per bag · Up to 20 kg',
-      allowance: 'Up to 20 kg included',
-      excess: '$4 per additional kg',
+      per: 'PER BAG · UP TO 20 KG',
+      excess: '$4 per extra kg',
       cta: 'Book Your Transfer',
-      note: '$89 per bag · up to 20 kg · $4 per additional kg',
       includes: [
         'Collection at Kilimanjaro Airport',
-        'Secure baggage handling',
-        'Airline transfer to Zanzibar',
-        'Verified baggage tracking',
-        'Delivery to your Zanzibar hotel'
+        'Air transfer to Zanzibar',
+        'Hotel delivery',
+        'Five live tracking updates'
       ]
     },
     homePartners: {
-      kicker: 'GoLyt Business Partners',
-      title: 'Elevate your guests’ experience.',
-      lead: 'Partner with GoLyt to offer seamless luggage transfers between Kilimanjaro and Zanzibar — safari travel-light, hotel delivery included.',
-      audiences: [
-        'International tour operators',
-        'Destination management companies',
-        'Travel agencies',
-        'Hotel partners'
+      kicker: 'GOLYT BUSINESS PARTNERS',
+      title: 'Built for better travel partnerships.',
+      lead:
+        'Offer your customers a smoother luggage-transfer experience, while giving your team the tools and support to manage bookings, tracking and performance.',
+      benefits: [
+        'Dedicated dashboard',
+        'Preferential commercial terms',
+        'Performance reporting',
+        'Individual and group bookings',
+        'Verified tracking'
       ],
-      benefits: 'Dedicated dashboard · Preferential commercial terms · Individual and group bookings · Verified tracking · Performance reporting',
       ctaJoin: 'Become a Business Partner',
-      ctaLogin: 'Existing Partner Login'
+      ctaLogin: 'Existing Partner Login',
+      enquiryTitle: 'Become a Business Partner',
+      enquiryLead: 'Share a few details and the GoLyt team will follow up after review.',
+      fields: {
+        businessName: 'Business name',
+        contactPerson: 'Contact person',
+        email: 'Business email',
+        phone: 'Phone / WhatsApp',
+        message: 'Message (optional)'
+      },
+      submit: 'Submit enquiry',
+      sending: 'Sending…',
+      sent: 'Thanks — the GoLyt team will follow up. Dashboard access is provided after partner approval.'
     },
     homeFaq: {
       title: 'Frequently asked questions',
-      lead: 'Quick answers about safari travel-light and hotel delivery.',
-      more: 'See all Safety & FAQs'
+      lead: 'Quick answers about luggage, tracking and hotel delivery.',
+      more: 'View all FAQs',
+      items: [
+        {
+          q: 'Do I need to take my Zanzibar bag on safari?',
+          a: 'No. Hand it to GoLyt staff at JRO, and GoLyt will transfer it by air to your Zanzibar hotel.'
+        },
+        {
+          q: 'What does the service cost?',
+          a: '$89 per bag up to 20 kg; $4 per additional kg.'
+        },
+        {
+          q: 'How do I track my bag?',
+          a: 'Enter your tracking number and access code on the Track My Bag page to see the five live updates.'
+        },
+        {
+          q: 'Will my bag be delivered to my hotel?',
+          a: 'Yes. GoLyt delivers it to the Zanzibar hotel in your booking; you don’t need to collect it from a desk.'
+        }
+      ]
     },
     whatsapp: {
       label: 'Chat on WhatsApp',
@@ -212,10 +238,9 @@ const messages = {
     },
     homeTrack: {
       title: 'Track your bag',
-      lead: 'Enter your bag number to follow custody updates.',
-      placeholder: 'e.g. BG-000123',
-      cta: 'Track My Bag',
-      tokenHint: 'Have a tracking token? Open full Track.'
+      lead: 'Enter your tracking number and access code to see the latest updates.',
+      placeholder: 'e.g., BG-000123',
+      cta: 'Track My Bag'
     },
     pricing: {
       title: 'Pricing',
@@ -252,18 +277,97 @@ const messages = {
       sent: 'Message sent.'
     },
     faq: {
-      title: 'Safety & FAQs',
-      items: [
-        { q: 'Do I fly with my bags to Zanzibar?', a: 'No. After you arrive at Kilimanjaro (JRO), leave bags with GoLyt, enjoy safari travel-light, and we transfer luggage under sealed custody to your Zanzibar hotel.' },
-        { q: 'Can I track my bags?', a: 'Yes. Use your bag number (and private token) to follow the five milestones: Collected at Kilimanjaro → Departed for Zanzibar → Received in Zanzibar → In Transit to Hotel → Delivered at Hotel.' },
-        { q: 'Where do bags go?', a: 'JRO intake → sealed custody → departed for Zanzibar → received in Zanzibar → in transit to hotel → delivered at the hotel on your booking.' },
-        { q: 'Do I collect at a Zanzibar desk?', a: 'No. The normal end state is hotel delivery to the Zanzibar hotel named on your booking — not airport desk collection.' },
-        { q: 'Is handling secure?', a: 'Yes. Officers photograph and seal each bag. Prohibited items are refused at intake. Verified hotel handover completes delivery.' },
-        { q: 'Do I need a mobile app?', a: 'No for the pilot. Book and track on this website. Officers use a separate ops app.' },
-        { q: 'Is there live GPS tracking?', a: 'No. Tracking is five status-based custody milestones on a private link — not live maps or GPS.' },
-        { q: 'How do I pay?', a: 'Retail is $89 per bag (up to 20 kg) plus $4 per additional kg. Pay by card (CRDB online) or mobile money. Airline transfer costs are handled by GoLyt Finance.' },
-        { q: 'Who receives the bags?', a: 'Delivery is to the Zanzibar hotel on your booking, with identity checks as required by officers.' },
-        { q: 'What if a bag is missing?', a: 'Use Lost & Found on this website — whether or not you travelled with GoLyt. We open a CX case and follow up.' }
+      title: 'Frequently asked questions',
+      lead: 'Answers about booking, airport handover, tracking, delivery, and safety.',
+      sections: [
+        {
+          id: 'booking',
+          title: 'Booking and pricing',
+          items: [
+            {
+              q: 'What does GoLyt do?',
+              a: 'GoLyt transfers your Zanzibar-bound bags from its JRO Airport intake point to the Zanzibar hotel in your booking, so you can travel luggage-free during your safari.'
+            },
+            {
+              q: 'Can I book online or through a travel agent?',
+              a: 'Yes. Book directly online or arrange your booking through your travel agent.'
+            },
+            {
+              q: 'What information do I need to provide?',
+              a: 'Provide your bag details, JRO arrival details, and Zanzibar hotel information, then complete payment.'
+            },
+            {
+              q: 'Can I send more than one bag?',
+              a: 'Yes. Select the number of bags when booking. The price applies per bag.'
+            },
+            {
+              q: 'How much does the service cost?',
+              a: 'The price is $89 per bag up to 20 kg, plus $4 per additional kg.'
+            },
+            {
+              q: 'What if my bag weighs more than 20 kg?',
+              a: 'Each kilogram above 20 kg costs an additional $4.'
+            }
+          ]
+        },
+        {
+          id: 'handover',
+          title: 'Airport handover and transfer',
+          items: [
+            {
+              q: 'Where do I hand over my bag?',
+              a: 'Hand it over at GoLyt’s intake point at Kilimanjaro Airport (JRO).'
+            },
+            {
+              q: 'What happens when I hand over my bag?',
+              a: 'GoLyt staff record, label, photograph, and seal the bag into GoLyt custody.'
+            },
+            {
+              q: 'How is my bag transferred to Zanzibar?',
+              a: 'Your bag is transferred by air under sealed custody toward your Zanzibar hotel.'
+            }
+          ]
+        },
+        {
+          id: 'tracking',
+          title: 'Tracking and delivery',
+          items: [
+            {
+              q: 'How do I track my bag?',
+              a: 'Enter your tracking number and access code that was issued to you by our JRO Agent on the Track My Bag page. You don’t need an account.'
+            },
+            {
+              q: 'What are the five tracking updates?',
+              a: 'Collected at JRO Airport → Departed JRO → ZNZ → Received in Zanzibar → In transit to your hotel → Delivered at your hotel.'
+            },
+            {
+              q: 'Where will my bag be delivered?',
+              a: 'GoLyt delivers it to the Zanzibar hotel provided in your booking.'
+            },
+            {
+              q: 'Do I need to collect my bag from a desk?',
+              a: 'No. GoLyt delivers the bag to your hotel; there is no separate collection desk.'
+            }
+          ]
+        },
+        {
+          id: 'safety',
+          title: 'Safety',
+          items: [
+            {
+              q: 'Is handling secure?',
+              a: 'Yes. Officers photograph and seal each bag. Prohibited items are refused at intake. Verified hotel handover completes delivery.'
+            },
+            {
+              q: 'Is there live GPS tracking?',
+              a: 'No. Tracking is five status-based custody milestones — not live maps or GPS.'
+            },
+            {
+              q: 'What if a bag is missing?',
+              a: 'Use Lost & Found on this website — whether or not you travelled with GoLyt. We open a CX case and follow up.'
+            }
+          ]
+        }
       ]
     },
     lostAndFound: {
@@ -324,7 +428,7 @@ const messages = {
       title: 'Privacy',
       body: [
         'We collect identity, contact, travel, and luggage details needed to run custody and hotel delivery.',
-        'Track links use private tokens — do not share them publicly.',
+        'Bag numbers and access codes are private — do not share them publicly.',
         'Staff access is role-limited. Customer accounts use separate sign-in from officer accounts.',
         'Payment provider data will be handled under provider and local requirements when payments go live.',
         'Contact us to request account updates during the pilot.'
@@ -434,29 +538,47 @@ const messages = {
       personalEffectsRequired: 'Confirm personal effects declaration to continue.'
     },
     track: {
-      title: 'Bag tracking',
-      lead: 'Follow the five custody milestones from Kilimanjaro intake to Zanzibar hotel delivery. Enter your bag number and token.',
+      title: 'Track your bag',
+      lead: 'Enter your bag number and access code to see your bag’s latest update.',
       code: 'Bag number',
-      token: 'Tracking token',
+      codePlaceholder: 'e.g., BG-000123',
+      token: 'Access code',
+      tokenPlaceholder: 'Enter your access code',
       submit: 'Track My Bag',
+      journeyTitle: 'Your bag’s journey',
       updated: 'Last updated',
+      statusLabel: 'Current status',
       pickup: 'Hotel delivery',
       timeline: 'Custody timeline',
-      openPage: 'Open printable track page',
-      supportCta: 'Need assistance? Contact GoLyt support',
-      itineraryTitle: 'Itinerary',
-      itineraryBody: 'JRO arrival and hotel delivery details appear when linked to your booking.',
-      itineraryStub: 'Itinerary details will show once your bag is linked to a paid booking.',
-      notificationsTitle: 'Notifications',
-      notificationsBody: 'Custody alerts for this bag.',
-      notificationsStub: 'Email and SMS alerts are enabled for booked trips. Check your inbox for custody updates.',
+      supportCta: 'Contact GoLyt support',
+      missingFields: 'Enter both bag number and access code.',
       milestones: [
-        'Collected at Kilimanjaro',
-        'Departed for Zanzibar',
+        'Collected at JRO',
+        'Departed JRO → ZNZ',
         'Received in Zanzibar',
-        'In Transit to Hotel',
-        'Delivered at Hotel'
+        'In transit to hotel',
+        'Delivered at hotel'
       ]
+    },
+    partnerAccess: {
+      kicker: 'BUSINESS PARTNERS',
+      title: 'Business Partner Dashboard',
+      lead: 'Access your GoLyt partner dashboard to manage bookings, track luggage, and view performance.',
+      tabNew: 'New Partner',
+      tabLogin: 'Partner Login',
+      note: 'For approved GoLyt business partners.',
+      businessName: 'Business name',
+      primaryContact: 'Primary contact',
+      email: 'Email',
+      phone: 'Phone',
+      website: 'Website (optional)',
+      password: 'Password',
+      showPassword: 'Show password',
+      hidePassword: 'Hide password',
+      signIn: 'Sign in',
+      forgot: 'Forgot password?',
+      submitApplication: 'Submit Partner Application',
+      submitting: 'Please wait…'
     },
     account: {
       title: 'Your account',
@@ -517,23 +639,44 @@ const messages = {
       }
     },
     support: {
-      title: 'Support',
-      lead: 'Message GoLyt about a booking, bag in custody, or hotel delivery. Signed-in travellers get a private ticket thread.',
-      needAccountTitle: 'Sign in for tickets',
-      needAccount: 'Create or sign in to your customer account to open a support ticket and follow replies.',
-      signInCta: 'Go to account',
-      openTicket: 'Open ticket',
-      composeLead: 'Describe what you need help with. Include your booking number if you have one.',
+      title: 'How can we help?',
+      lead: 'Get help with your booking, bag tracking, or hotel delivery.',
+      bookingTitle: 'Booking & bag support',
+      bookingBody:
+        'Contact GoLyt about a booking, a bag in custody, or hotel delivery. Include your booking reference or bag number so we can identify your trip.',
+      bookingCta: 'Contact GoLyt Support',
+      lostTitle: 'Lost & Found',
+      lostBody:
+        'Left an item behind or found something? Tell us what it is, where it was last seen, and how we can contact you.',
+      lostCta: 'Report a Lost or Found Item',
+      lostNote: 'For a GoLyt bag that is delayed or missing during transfer, contact Booking & Bag Support.',
+      whatsapp: 'Chat with us on WhatsApp',
+      formTitle: 'Contact GoLyt Support',
+      formLead: 'Describe what you need help with. Include your booking number or bag number if you have one.',
+      name: 'Your name',
+      email: 'Email',
+      subject: 'Subject',
+      message: 'Message',
+      send: 'Send message',
       sending: 'Sending…',
-      sent: 'Ticket sent — we will follow up on this thread.',
-      yourTickets: 'Your tickets',
-      noTickets: 'No tickets yet.'
+      sent: 'Message ready — your email app will open so you can send it to GoLyt.',
+      closeForm: 'Back'
     },
     footer: {
-      rights: 'GoLyt · Arrive JRO · Safari travel-light · Hotel delivery in Zanzibar',
-      ops: 'Officers use the GoLyt ops app and console.',
-      discover: 'Discover',
-      support: 'Support'
+      rights: 'Luggage collected at JRO and delivered to your Zanzibar hotel.',
+      explore: 'Explore',
+      support: 'Support',
+      partners: 'Business Partners',
+      links: {
+        how: 'How it works',
+        about: 'About GoLyt',
+        trackMyBag: 'Track My Bag',
+        faq: 'Safety & FAQs',
+        lostAndFound: 'Lost & Found',
+        contact: 'Contact',
+        businessPartners: 'Business Partners',
+        partnerLogin: 'Partner Dashboard Login'
+      }
     },
     common: {
       select: 'Select…',
@@ -553,7 +696,8 @@ const messages = {
       about: 'Über uns',
       contact: 'Kontakt',
       faq: 'Sicherheit & FAQ',
-      book: 'Buchen',
+      book: 'Gepäcktransfer buchen',
+      bookShort: 'Buchen',
       track: 'Sendungsverfolgung',
       account: 'Konto',
       partner: 'Partnerportal',
@@ -564,41 +708,48 @@ const messages = {
     },
     lang: 'EN',
     hero: {
-      headline: 'Genießen Sie die Reise. Wir kümmern uns ums Gepäck.',
-      support: 'Ankunft am Kilimanjaro (JRO), Safari ohne Ballast — wir liefern Ihr Gepäck sicher an Ihr Sansibar-Hotel.',
+      kicker: 'GO LIGHT. EXPLORE MORE.',
+      headline: 'Genießen Sie Ihre Safari. Ihr Gepäck ist unterwegs.',
+      support:
+        'Wir nehmen Ihr Gepäck am Kilimanjaro Airport (JRO) entgegen und organisieren den Transfer nach Sansibar — damit Sie leicht reisen.',
       ctaBook: 'Transfer buchen',
       ctaTrack: 'Gepäck verfolgen',
-      ctaLostAndFound: 'Fundsachen',
-      ctaLostAndFoundShort: 'Fundsachen',
-      ctaGuide: 'Reiseführer',
-      priceLine: '89 $ pro Gepäckstück · Bis 20 kg · 4 $ je Extra-kg',
-      trust: {
-        secure: 'Sichere Handhabung',
-        tracking: 'Verifizierte Verfolgung',
-        hotel: 'Hotelzustellung'
-      },
-      trackPlaceholder: 'z. B. BG-000123',
-      trackCta: 'Gepäck verfolgen',
-      channels: {
-        title: 'Wie möchten Sie buchen?',
-        individual: {
-          title: 'Privat',
-          body: 'Online zum Endkundenpreis für Ihre Reise buchen.'
+      priceLine: '89 $ pro Gepäckstück · bis 20 kg · 4 $ je Extra-kg.'
+    },
+    how: {
+      kicker: 'So funktioniert’s',
+      title: 'Zuerst Safari. Ihr Gepäck trifft Sie im Sansibar-Hotel.',
+      lead: 'Genießen Sie Ihre Safari ohne Gepäck, während wir Ihre Taschen versiegelt transferieren.',
+      steps: [
+        {
+          title: 'Buchen & zahlen',
+          body: 'Online oder über Ihren Reiseveranstalter buchen (89 $ pro Gepäckstück bis 20 kg; 4 $ je Extra-kg).'
         },
-        businessPartner: {
-          title: 'Geschäftspartner',
-          body: 'Reiseveranstalter und Hotels — Gäste zum Großhandelspreis im Partnerportal buchen.',
-          cta: 'Partnerportal öffnen'
+        {
+          title: 'Abgabe am JRO',
+          body: 'Geben Sie Ihr Gepäck bei GoLyt-Mitarbeitenden am Kilimanjaro Airport ab — kennzeichnen, fotografieren, versiegeln.'
         },
-        walkIn: {
-          title: 'Vor Ort',
-          body: 'Ohne Buchung am JRO? Mitarbeitende starten Walk-in am Schalter.'
+        {
+          title: 'Safari leicht genießen',
+          body: 'Genießen Sie Ihre Safari, während wir Ihr Gepäck sicher nach Sansibar fliegen.'
+        },
+        {
+          title: 'Hotelzustellung',
+          body: 'Wir liefern Ihr Gepäck direkt an Ihr Sansibar-Hotel — mit Live-Tracking unterwegs.'
         }
-      }
+      ],
+      statuses: [
+        'Am JRO entgegengenommen',
+        'JRO → ZNZ abgefahren',
+        'In Sansibar angekommen',
+        'Unterwegs zum Hotel',
+        'Am Hotel zugestellt'
+      ],
+      guideCta: 'Vollständigen Reiseführer lesen'
     },
     journey: {
-      title: 'Zuerst Safari. Dann Hotelzustellung.',
-      lead: 'Ankunft am Kilimanjaro, Gepäck bei GoLyt lassen, nördliche Safari leicht genießen — wir transferieren versiegelt an Ihr Sansibar-Hotel.',
+      title: 'Zuerst Safari. Ihr Gepäck trifft Sie im Sansibar-Hotel.',
+      lead: 'Genießen Sie Ihre Safari ohne Gepäck, während wir Ihre Taschen versiegelt transferieren.',
       vs: 'dann',
       youKicker: 'Safari',
       youTitle: 'Safari entdecken',
@@ -609,62 +760,52 @@ const messages = {
       bagsBody: 'Gepäck reist unter versiegelter Aufsicht per Airline-Transfer und wird an das Sansibar-Hotel Ihrer Buchung geliefert — kein Abholschalter.',
       bagsPath: 'JRO → Airline → ZNZ → Hotelzustellung'
     },
-    how: {
-      title: 'So funktioniert’s',
-      lead: 'Online buchen, Gepäck nach der Ankunft am JRO abgeben, Safari leicht genießen, fünf Meilensteine verfolgen, Hotelzustellung in Sansibar.',
-      steps: [
-        { title: 'Buchen & zahlen', body: 'Gepäck wählen (89 $ je Stück bis 20 kg; 4 $/kg Extra), JRO-Ankunft und Sansibar-Hotel angeben, online zahlen.' },
-        { title: 'Gepäck am JRO abgeben', body: 'Nach der internationalen Ankunft kennzeichnen, fotografieren und versiegeln Mitarbeitende Ihr Gepäck.' },
-        { title: 'Safari leicht', body: 'Nördliche Safari genießen, während Gepäck versiegelt Richtung Sansibar-Hotel transferiert wird.' },
-        { title: 'Hotelzustellung', body: 'Zustellung an das Sansibar-Hotel Ihrer Buchung — verifizierte Übergabe, keine Schalterabholung.' }
-      ],
-      guideCta: 'Vollständigen Reiseführer lesen'
-    },
     guide: {
       kicker: 'Reiseführer',
-      title: 'Buchen, zahlen, bis zum Hotel verfolgen',
-      lead: 'Kurzer Überblick: Angebot, Hotel, Online-Zahlung, Abgabe am JRO und Zustellung in Sansibar.',
+      title: 'Buchen, am JRO abgeben, bis zum Hotel verfolgen',
+      lead:
+        'Gepäcktransfer online oder über Ihren Reiseveranstalter buchen, Gepäck nach der Ankunft am JRO abgeben, Safari leicht genießen und die Zustellung an Ihr Sansibar-Hotel mit Gepäcknummer und Zugangscode verfolgen.',
       tocLabel: 'Zum Abschnitt',
-      ctaBook: 'Buchung starten',
+      ctaBook: 'Gepäcktransfer buchen',
       ctaTrack: 'Gepäck verfolgen',
-      ctaFaq: 'FAQ ansehen',
+      ctaFaq: 'Alle FAQ ansehen',
       toc: [
         { id: 'guide-need', n: '01', label: 'Was Sie brauchen' },
         { id: 'guide-book', n: '02', label: 'Buchen und zahlen' },
-        { id: 'guide-kia', n: '03', label: 'Am Kilimanjaro' },
-        { id: 'track-timeline', n: '04', label: 'Tracking-Zeitlinie' },
-        { id: 'guide-tips', n: '05', label: 'Tipps' }
+        { id: 'guide-kia', n: '03', label: 'Übergabe am JRO' },
+        { id: 'track-timeline', n: '04', label: 'Tracking-Updates' },
+        { id: 'guide-tips', n: '05', label: 'Tipps & Support' }
       ],
       flow: [
-        { title: 'Angebot', body: 'Gepäck + optional kg' },
-        { title: 'Reise', body: 'Flüge + Hotel' },
-        { title: 'Zahlen', body: 'Karte (CRDB) / Mobile Money' },
-        { title: 'JRO', body: 'Gepäck abgeben' },
-        { title: 'Track', body: 'Fünf Updates' },
-        { title: 'Hotel', body: 'Zugestellt' }
+        { title: 'Buchen & zahlen', body: '89 $ / Stück · bis 20 kg' },
+        { title: 'Abgeben', body: 'Kennzeichnen, fotografieren, versiegeln' },
+        { title: 'Safari leicht', body: 'Wir fliegen Ihr Gepäck nach ZNZ' },
+        { title: 'Track', body: 'Fünf Live-Updates' },
+        { title: 'Hotel', body: 'Zustellung an Ihr Hotel' }
       ],
       sections: [
         {
           id: 'guide-need',
           title: 'Was Sie brauchen',
-          lead: 'Bereithalten, bevor Sie „Transfer buchen“ öffnen.',
+          lead: 'Bereithalten, bevor Sie „Gepäcktransfer buchen“ öffnen.',
           bullets: [
             'E-Mail und Mobilnummer',
-            'Passdaten für Ihr Konto',
-            'Internationaler Ankunftsflug nach JRO',
+            'Passdaten für Ihr Konto (wenn der Buchungsflow eine Anmeldung verlangt)',
+            'Internationaler Ankunftsflug zum Kilimanjaro Airport (JRO)',
             'Name des Sansibar-Hotels (für die Zustellung erforderlich)',
-            'Anzahl Gepäckstücke und ungefähres Gesamtgewicht (über 20 kg wird pro kg berechnet)',
+            'Anzahl Gepäckstücke und ungefähres Gewicht (über 20 kg: 4 $ je kg)',
             'Karte (CRDB online) oder Mobile Money zur Online-Zahlung'
           ],
-          note: 'Der Online-Betrag ist die GoLyt-Servicegebühr (Endkundenpreis + Überschreitung). Airline-Papiere erledigt GoLyt Finance. Geschäftspartner buchen im Partnerportal; Walk-ins am JRO-Schalter.'
+          note: 'Der Online-Betrag ist die GoLyt-Servicegebühr (89 $ pro Stück bis 20 kg + Überschreitung). Airline-Papiere erledigt GoLyt Finance. Geschäftspartner buchen im Partnerportal; Walk-ins am JRO-Schalter.'
         },
         {
           id: 'guide-book',
           title: 'Auf der Website buchen und zahlen',
           lead: 'Gepäck wird am JRO erst nach erfolgreicher Zahlung angenommen.',
           steps: [
-            'Registrieren oder im Konto anmelden.',
-            'Transfer buchen öffnen, Gepäckanzahl und optional Gewicht eingeben, Angebot holen (48 Stunden gültig).',
+            'Gepäcktransfer buchen über Header oder Startseite öffnen.',
+            'Gepäckanzahl und optional Gewicht eingeben, Angebot holen (48 Stunden gültig).',
+            'Anmelden oder Konto erstellen, wenn der Buchungsflow es verlangt.',
             'Reisedaten und Sansibar-Hotel eingeben.',
             'Buchung bestätigen — Status bleibt zahlungspflichtig, bis Sie zahlen.',
             'Mit Karte (CRDB) oder Mobile Money zahlen. Nach Erfolg ist die Buchung für Mitarbeitende offen.',
@@ -674,78 +815,106 @@ const messages = {
         },
         {
           id: 'guide-kia',
-          title: 'Am Kilimanjaro',
-          lead: 'Bringen Sie Gepäck zu GoLyt-Mitarbeitenden mit Ausweis passend zur Buchung.',
+          title: 'Übergabe am JRO',
+          lead: 'Bringen Sie Gepäck zu GoLyt-Mitarbeitenden am Kilimanjaro Airport mit Ausweis passend zur Buchung.',
           bullets: [
-            'Buchungsnummer (Konto oder E-Mail)',
+            'Buchungsnummer (Bestätigungsmail oder Konto)',
             'Pass / Ausweis',
             'Gepäck und ggf. Airline-Anhänger'
           ],
-          note: 'Mitarbeitende fotografieren und versiegeln jedes Stück und geben Ihnen einen privaten Tracking-Link.'
+          note: 'Mitarbeitende erfassen, kennzeichnen, fotografieren und versiegeln jedes Stück und geben Ihnen Gepäcknummer sowie Zugangscode für „Gepäck verfolgen“.'
         },
         {
           id: 'guide-tips',
-          title: 'Tipps',
+          title: 'Tipps & Support',
           lead: 'Kleine Gewohnheiten für eine ruhige Reise.',
           bullets: [
-            'Tracking-Links vor dem Abflug speichern — ohne Passnummer.',
-            'Abgelaufenes Angebot? Neues auf Buchen anfordern.',
+            'Gepäcknummer und Zugangscode privat halten — zum Tracken brauchen Sie kein Konto.',
+            'Abgelaufenes Angebot? Neues unter Gepäcktransfer buchen anfordern.',
             'Ohne Website-Buchung? Hilfe am JRO-Schalter.',
-            'Hilfe unterwegs? Support oder Kontakt aus dem Konto.'
+            'Hilfe nötig? Support (ohne Konto) oder Fundsachen. WhatsApp finden Sie unter Support und im Footer.'
           ]
         }
       ],
-      timelineTitle: 'Was Track zeigt',
-      timelineLead: 'Tracking sind Statusupdates — kein Live-GPS.',
+      timelineTitle: 'Was „Gepäck verfolgen“ zeigt',
+      timelineLead: 'Gepäcknummer und Zugangscode eingeben. Tracking sind fünf Statusupdates — kein Live-GPS.',
       timeline: [
-        { label: 'Collected at Kilimanjaro', hint: 'Mitarbeitende haben Ihr Gepäck am JRO angenommen' },
-        { label: 'Departed for Zanzibar', hint: 'Abflug bestätigt' },
+        { label: 'Collected at JRO', hint: 'GoLyt hat Ihr Gepäck am Kilimanjaro Airport angenommen' },
+        { label: 'Departed JRO → ZNZ', hint: 'Abflug nach Sansibar bestätigt' },
         { label: 'Received in Zanzibar', hint: 'Von Sansibar-Team empfangen' },
-        { label: 'In Transit to Hotel', hint: 'Auf dem Weg zu Ihrem Hotel' },
-        { label: 'Delivered at Hotel', hint: 'Verifizierte Übergabe im gebuchten Hotel' }
+        { label: 'In transit to hotel', hint: 'Unterwegs zum Hotel Ihrer Buchung' },
+        { label: 'Delivered at hotel', hint: 'Verifizierte Übergabe im Sansibar-Hotel' }
       ],
       foot: 'Bereit? Online buchen und leicht nach Sansibar reisen.'
     },
     services: {
       title: 'Leistungen',
-      lead: 'Korridor-Transfer plus Gepäck-Tracking über privaten Link. Weitere Routen folgen.',
+      lead: 'Korridor-Transfer plus Gepäck-Tracking mit Gepäcknummer und Zugangscode. Weitere Routen folgen.',
       empty: 'Produktdetails erscheinen, sobald die API erreichbar ist.',
       loading: 'Produkt wird geladen…'
     },
     homePricing: {
       title: 'Einfache, transparente Preise',
       amount: '89 $',
-      per: 'Pro Gepäckstück · Bis 20 kg',
-      allowance: 'Bis 20 kg inklusive',
-      excess: '4 $ je zusätzlichem kg',
+      per: 'PRO GEPÄCKSTÜCK · BIS 20 KG',
+      excess: '4 $ je Extra-kg',
       cta: 'Transfer buchen',
-      note: '89 $ pro Gepäckstück · bis 20 kg · 4 $ je zusätzlichem kg',
       includes: [
         'Annahme am Kilimanjaro Airport',
-        'Sichere Gepäckhandhabung',
-        'Airline-Transfer nach Sansibar',
-        'Verifizierte Verfolgung',
-        'Zustellung an Ihr Sansibar-Hotel'
+        'Lufttransfer nach Sansibar',
+        'Hotelzustellung',
+        'Fünf Live-Tracking-Updates'
       ]
     },
     homePartners: {
-      kicker: 'GoLyt Geschäftspartner',
-      title: 'Verbessern Sie das Erlebnis Ihrer Gäste.',
-      lead: 'Partnern Sie mit GoLyt für nahtlosen Gepäcktransfer zwischen Kilimanjaro und Sansibar — Safari leicht, Hotelzustellung inklusive.',
-      audiences: [
-        'Internationale Reiseveranstalter',
-        'Destination Management Companies',
-        'Reisebüros',
-        'Hotelpartner'
+      kicker: 'GOLYT GESCHÄFTSPARTNER',
+      title: 'Für bessere Reise-Partnerschaften.',
+      lead:
+        'Bieten Sie Ihren Kunden einen reibungsloseren Gepäcktransfer — und Ihrem Team Tools für Buchungen, Tracking und Performance.',
+      benefits: [
+        'Eigenes Dashboard',
+        'Vorzugskonditionen',
+        'Performance-Reporting',
+        'Einzel- und Gruppenbuchungen',
+        'Verifiziertes Tracking'
       ],
-      benefits: 'Eigenes Dashboard · Vorzugskonditionen · Einzel- und Gruppenbuchungen · Verifiziertes Tracking · Reporting',
       ctaJoin: 'Geschäftspartner werden',
-      ctaLogin: 'Partner-Login'
+      ctaLogin: 'Partner-Login',
+      enquiryTitle: 'Geschäftspartner werden',
+      enquiryLead: 'Teilen Sie ein paar Angaben — das GoLyt-Team meldet sich nach Prüfung.',
+      fields: {
+        businessName: 'Firmenname',
+        contactPerson: 'Ansprechpartner',
+        email: 'Geschäftliche E-Mail',
+        phone: 'Telefon / WhatsApp',
+        message: 'Nachricht (optional)'
+      },
+      submit: 'Anfrage senden',
+      sending: 'Wird gesendet…',
+      sent: 'Danke — das GoLyt-Team meldet sich. Dashboard-Zugang folgt nach Freigabe.'
     },
     homeFaq: {
       title: 'Häufige Fragen',
-      lead: 'Kurzantworten zu Safari leicht und Hotelzustellung.',
-      more: 'Alle Sicherheit & FAQ ansehen'
+      lead: 'Kurzantworten zu Gepäck, Tracking und Hotelzustellung.',
+      more: 'Alle FAQ ansehen',
+      items: [
+        {
+          q: 'Muss ich mein Sansibar-Gepäck auf Safari mitnehmen?',
+          a: 'Nein. Geben Sie es am JRO an GoLyt ab — wir transferieren es per Luftfracht an Ihr Sansibar-Hotel.'
+        },
+        {
+          q: 'Was kostet der Service?',
+          a: '89 $ pro Gepäckstück bis 20 kg; 4 $ je zusätzlichem kg.'
+        },
+        {
+          q: 'Wie verfolge ich mein Gepäck?',
+          a: 'Geben Sie Gepäcknummer und Zugangscode auf der Tracking-Seite ein, um die fünf Updates zu sehen.'
+        },
+        {
+          q: 'Wird mein Gepäck ans Hotel geliefert?',
+          a: 'Ja. GoLyt liefert an das Sansibar-Hotel Ihrer Buchung — Sie müssen nicht am Schalter abholen.'
+        }
+      ]
     },
     whatsapp: {
       label: 'Per WhatsApp chatten',
@@ -754,10 +923,9 @@ const messages = {
     },
     homeTrack: {
       title: 'Gepäck verfolgen',
-      lead: 'Geben Sie Ihre Gepäcknummer ein, um Statusupdates zu sehen.',
+      lead: 'Geben Sie Gepäcknummer und Zugangscode ein, um die neuesten Updates zu sehen.',
       placeholder: 'z. B. BG-000123',
-      cta: 'Gepäck verfolgen',
-      tokenHint: 'Haben Sie ein Token? Vollständiges Tracking öffnen.'
+      cta: 'Gepäck verfolgen'
     },
     pricing: {
       title: 'Preise',
@@ -794,18 +962,97 @@ const messages = {
       sent: 'Nachricht gesendet.'
     },
     faq: {
-      title: 'Sicherheit & FAQ',
-      items: [
-        { q: 'Fliege ich mit meinem Gepäck nach Sansibar?', a: 'Nein. Nach der Ankunft am Kilimanjaro (JRO) Gepäck bei GoLyt lassen, Safari leicht genießen — wir transferieren versiegelt an Ihr Sansibar-Hotel.' },
-        { q: 'Kann ich mein Gepäck verfolgen?', a: 'Ja. Mit Gepäcknummer (und Token) folgen Sie den fünf Meilensteinen: Collected at Kilimanjaro → Departed for Zanzibar → Received in Zanzibar → In Transit to Hotel → Delivered at Hotel.' },
-        { q: 'Wohin geht das Gepäck?', a: 'JRO-Annahme → versiegelt → Abflug nach Sansibar → Empfang Sansibar → unterwegs zum Hotel → zugestellt am Hotel Ihrer Buchung.' },
-        { q: 'Hole ich am Sansibar-Schalter ab?', a: 'Nein. Normalfall ist Hotelzustellung an das Hotel Ihrer Buchung — keine Flughafen-Schalterabholung.' },
-        { q: 'Ist die Handhabung sicher?', a: 'Ja. Jedes Stück wird fotografiert und versiegelt. Verbotene Gegenstände werden abgelehnt. Verifizierte Hotelübergabe schließt ab.' },
-        { q: 'Brauche ich eine App?', a: 'Nein im Pilot. Buchen und tracken auf dieser Website. Mitarbeitende nutzen eine eigene Ops-App.' },
-        { q: 'Gibt es Live-GPS?', a: 'Nein. Tracking sind fünf Statusmeilensteine auf privatem Link — keine Live-Karten.' },
-        { q: 'Wie zahle ich?', a: 'Endkundenpreis 89 $ pro Gepäckstück (bis 20 kg) plus 4 $ je zusätzlichem kg. Karte (CRDB online) oder Mobile Money. Airline-Transferkosten übernimmt GoLyt Finance.' },
-        { q: 'Wer erhält das Gepäck?', a: 'Zustellung an das Sansibar-Hotel Ihrer Buchung, mit Identitätsprüfung nach Bedarf.' },
-        { q: 'Was tun bei fehlendem Gepäck?', a: 'Nutzen Sie Fundsachen auf dieser Website — auch ohne GoLyt-Reise. Wir öffnen einen CX-Fall und melden uns.' }
+      title: 'Häufige Fragen',
+      lead: 'Antworten zu Buchung, Flughafenübergabe, Tracking, Zustellung und Sicherheit.',
+      sections: [
+        {
+          id: 'booking',
+          title: 'Buchung und Preise',
+          items: [
+            {
+              q: 'Was macht GoLyt?',
+              a: 'GoLyt transferiert Ihr Gepäck für Sansibar vom Annahme-Punkt am JRO an das Sansibar-Hotel Ihrer Buchung — damit Sie safari ohne Gepäck reisen können.'
+            },
+            {
+              q: 'Kann ich online oder über einen Reiseveranstalter buchen?',
+              a: 'Ja. Buchen Sie direkt online oder über Ihren Reiseveranstalter.'
+            },
+            {
+              q: 'Welche Angaben brauche ich?',
+              a: 'Gepäckdetails, JRO-Ankunft und Sansibar-Hotel, dann Zahlung abschließen.'
+            },
+            {
+              q: 'Kann ich mehr als ein Gepäckstück senden?',
+              a: 'Ja. Wählen Sie beim Buchen die Anzahl — der Preis gilt pro Stück.'
+            },
+            {
+              q: 'Was kostet der Service?',
+              a: '89 $ pro Gepäckstück bis 20 kg, plus 4 $ je zusätzlichem kg.'
+            },
+            {
+              q: 'Was, wenn mein Gepäck über 20 kg wiegt?',
+              a: 'Jedes kg über 20 kg kostet zusätzlich 4 $.'
+            }
+          ]
+        },
+        {
+          id: 'handover',
+          title: 'Flughafenübergabe und Transfer',
+          items: [
+            {
+              q: 'Wo gebe ich mein Gepäck ab?',
+              a: 'Am GoLyt-Annahmepunkt am Kilimanjaro Airport (JRO).'
+            },
+            {
+              q: 'Was passiert bei der Übergabe?',
+              a: 'GoLyt erfasst, kennzeichnet, fotografiert und versiegelt das Gepäck.'
+            },
+            {
+              q: 'Wie kommt mein Gepäck nach Sansibar?',
+              a: 'Per Lufttransport unter versiegelter Verwahrung zu Ihrem Sansibar-Hotel.'
+            }
+          ]
+        },
+        {
+          id: 'tracking',
+          title: 'Tracking und Zustellung',
+          items: [
+            {
+              q: 'Wie verfolge ich mein Gepäck?',
+              a: 'Geben Sie Gepäcknummer und Zugangscode vom JRO-Agenten auf der Tracking-Seite ein. Kein Konto nötig.'
+            },
+            {
+              q: 'Was sind die fünf Tracking-Updates?',
+              a: 'Collected at JRO Airport → Departed JRO → ZNZ → Received in Zanzibar → In transit to your hotel → Delivered at your hotel.'
+            },
+            {
+              q: 'Wohin wird mein Gepäck geliefert?',
+              a: 'An das Sansibar-Hotel Ihrer Buchung.'
+            },
+            {
+              q: 'Muss ich am Schalter abholen?',
+              a: 'Nein. GoLyt liefert ans Hotel — es gibt keinen separaten Abholschalter.'
+            }
+          ]
+        },
+        {
+          id: 'safety',
+          title: 'Sicherheit',
+          items: [
+            {
+              q: 'Ist die Handhabung sicher?',
+              a: 'Ja. Jedes Stück wird fotografiert und versiegelt. Verbotene Gegenstände werden abgelehnt. Verifizierte Hotelübergabe schließt ab.'
+            },
+            {
+              q: 'Gibt es Live-GPS?',
+              a: 'Nein. Tracking sind fünf Statusmeilensteine — keine Live-Karten oder GPS.'
+            },
+            {
+              q: 'Was tun bei fehlendem Gepäck?',
+              a: 'Nutzen Sie Fundsachen auf dieser Website — auch ohne GoLyt-Reise. Wir öffnen einen CX-Fall und melden uns.'
+            }
+          ]
+        }
       ]
     },
     lostAndFound: {
@@ -866,7 +1113,7 @@ const messages = {
       title: 'Datenschutz',
       body: [
         'Wir erheben Identitäts-, Kontakt-, Reise- und Gepäckdaten für Aufsicht und Zustellung.',
-        'Track-Links nutzen private Tokens — nicht öffentlich teilen.',
+        'Gepäcknummer und Zugangscode sind privat — nicht öffentlich teilen.',
         'Mitarbeiterzugriff ist rollenbasiert. Kundenkonten sind von Ops-Konten getrennt.',
         'Zahlungsdaten werden nach Anbieter- und lokalen Regeln verarbeitet.',
         'Kontaktieren Sie uns für Kontenaktualisierungen im Pilot.'
@@ -954,7 +1201,7 @@ const messages = {
       bookingReadyBody: 'Reise reserviert. Zahlung abschließen, damit Mitarbeitende am JRO annehmen können.',
       paidReady: 'Zahlung bestätigt',
       nextKia: 'Am JRO Gepäck an GoLyt übergeben. Versiegelung und Finance-Vorbereitung folgen.',
-      nextTrack: 'Nach der Annahme erhalten Sie einen privaten Tracking-Link pro Stück.',
+      nextTrack: 'Nach der Annahme erhalten Sie Gepäcknummer und Zugangscode zum Tracken.',
       nextHotel: 'Gepäck wird an das Sansibar-Hotel Ihrer Buchung geliefert — nicht am Schalter abgeholt.',
       viewAccount: 'Meine Buchungen',
       goTrack: 'Tracking öffnen',
@@ -976,29 +1223,47 @@ const messages = {
       personalEffectsRequired: 'Persönliche-Effekten-Erklärung bestätigen.'
     },
     track: {
-      title: 'Gepäck-Tracking',
-      lead: 'Fünf Statusmeilensteine von der Kilimanjaro-Annahme bis zur Hotelzustellung in Sansibar. Gepäcknummer und Token eingeben.',
+      title: 'Gepäck verfolgen',
+      lead: 'Geben Sie Gepäcknummer und Zugangscode ein, um die neueste Aktualisierung zu sehen.',
       code: 'Gepäcknummer',
-      token: 'Tracking-Token',
+      codePlaceholder: 'z. B. BG-000123',
+      token: 'Zugangscode',
+      tokenPlaceholder: 'Zugangscode eingeben',
       submit: 'Gepäck verfolgen',
+      journeyTitle: 'Die Reise Ihres Gepäcks',
       updated: 'Zuletzt aktualisiert',
+      statusLabel: 'Aktueller Status',
       pickup: 'Hotelzustellung',
       timeline: 'Statuszeitlinie',
-      openPage: 'Druckbare Track-Seite öffnen',
-      supportCta: 'Hilfe nötig? GoLyt Support kontaktieren',
-      itineraryTitle: 'Reiseplan',
-      itineraryBody: 'JRO-Ankunft und Hotelzustellung erscheinen, wenn mit der Buchung verknüpft.',
-      itineraryStub: 'Reiseplan erscheint, sobald das Gepäck mit einer bezahlten Buchung verknüpft ist.',
-      notificationsTitle: 'Benachrichtigungen',
-      notificationsBody: 'Statusmeldungen für dieses Gepäck.',
-      notificationsStub: 'E-Mail- und SMS-Hinweise sind für gebuchte Reisen aktiv. Prüfen Sie Ihren Posteingang.',
+      supportCta: 'GoLyt Support kontaktieren',
+      missingFields: 'Bitte Gepäcknummer und Zugangscode eingeben.',
       milestones: [
-        'Collected at Kilimanjaro',
-        'Departed for Zanzibar',
+        'Collected at JRO',
+        'Departed JRO → ZNZ',
         'Received in Zanzibar',
-        'In Transit to Hotel',
-        'Delivered at Hotel'
+        'In transit to hotel',
+        'Delivered at hotel'
       ]
+    },
+    partnerAccess: {
+      kicker: 'GESCHÄFTSPARTNER',
+      title: 'Geschäftspartner-Dashboard',
+      lead: 'Greifen Sie auf Ihr GoLyt-Partner-Dashboard zu — Buchungen, Tracking und Performance.',
+      tabNew: 'Neuer Partner',
+      tabLogin: 'Partner-Login',
+      note: 'Für freigegebene GoLyt-Geschäftspartner.',
+      businessName: 'Firmenname',
+      primaryContact: 'Ansprechpartner',
+      email: 'E-Mail',
+      phone: 'Telefon',
+      website: 'Website (optional)',
+      password: 'Passwort',
+      showPassword: 'Passwort zeigen',
+      hidePassword: 'Passwort verbergen',
+      signIn: 'Anmelden',
+      forgot: 'Passwort vergessen?',
+      submitApplication: 'Partnerantrag senden',
+      submitting: 'Bitte warten…'
     },
     account: {
       title: 'Ihr Konto',
@@ -1059,23 +1324,44 @@ const messages = {
       }
     },
     support: {
-      title: 'Support',
-      lead: 'Schreiben Sie GoLyt zu Buchung, Gepäck oder Zustellung. Angemeldete Reisende erhalten einen privaten Ticket-Thread.',
-      needAccountTitle: 'Für Tickets anmelden',
-      needAccount: 'Konto erstellen oder anmelden, um ein Support-Ticket zu öffnen und Antworten zu verfolgen.',
-      signInCta: 'Zum Konto',
-      openTicket: 'Ticket öffnen',
-      composeLead: 'Beschreiben Sie Ihr Anliegen. Buchungsnummer angeben, falls vorhanden.',
+      title: 'Wie können wir helfen?',
+      lead: 'Hilfe zu Buchung, Gepäck-Tracking oder Hotelzustellung.',
+      bookingTitle: 'Buchung & Gepäck-Support',
+      bookingBody:
+        'Kontaktieren Sie GoLyt zu einer Buchung, Gepäck in Verwahrung oder Hotelzustellung. Geben Sie Buchungsreferenz oder Gepäcknummer an.',
+      bookingCta: 'GoLyt Support kontaktieren',
+      lostTitle: 'Fundsachen',
+      lostBody:
+        'Etwas verloren oder gefunden? Sagen Sie uns, was es ist, wo es zuletzt gesehen wurde und wie wir Sie erreichen.',
+      lostCta: 'Fundsache melden',
+      lostNote: 'Bei verzögertem oder fehlendem GoLyt-Gepäck während des Transfers nutzen Sie Buchung & Gepäck-Support.',
+      whatsapp: 'Per WhatsApp chatten',
+      formTitle: 'GoLyt Support kontaktieren',
+      formLead: 'Beschreiben Sie Ihr Anliegen. Buchungs- oder Gepäcknummer angeben, falls vorhanden.',
+      name: 'Ihr Name',
+      email: 'E-Mail',
+      subject: 'Betreff',
+      message: 'Nachricht',
+      send: 'Nachricht senden',
       sending: 'Wird gesendet…',
-      sent: 'Ticket gesendet — wir antworten in diesem Thread.',
-      yourTickets: 'Ihre Tickets',
-      noTickets: 'Noch keine Tickets.'
+      sent: 'Nachricht bereit — Ihr E-Mail-Programm öffnet sich zum Senden an GoLyt.',
+      closeForm: 'Zurück'
     },
     footer: {
-      rights: 'GoLyt · Ankunft JRO · Safari leicht · Hotelzustellung in Sansibar',
-      ops: 'Mitarbeitende nutzen GoLyt Ops-App und Konsole.',
-      discover: 'Entdecken',
-      support: 'Support'
+      rights: 'Gepäck am JRO entgegengenommen und an Ihr Sansibar-Hotel geliefert.',
+      explore: 'Entdecken',
+      support: 'Support',
+      partners: 'Geschäftspartner',
+      links: {
+        how: 'So funktioniert’s',
+        about: 'Über GoLyt',
+        trackMyBag: 'Gepäck verfolgen',
+        faq: 'Sicherheit & FAQ',
+        lostAndFound: 'Fundsachen',
+        contact: 'Kontakt',
+        businessPartners: 'Geschäftspartner',
+        partnerLogin: 'Partner-Dashboard Login'
+      }
     },
     common: {
       select: 'Auswählen…',

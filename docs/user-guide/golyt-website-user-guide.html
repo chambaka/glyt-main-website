@@ -324,20 +324,20 @@
   <section class="cover">
     <div>
       <div class="logo-plate"><img src="logo.png" alt="GoLyt" /></div>
-      <div class="route">Public website · Travellers + Partner portal</div>
+      <div class="route">Public website · Website V2 · Travellers + Partner portal</div>
       <h1>GoLyt Website User Guide</h1>
       <p class="lede">
-        One guide for the public GoLyt website: travellers quote, pay, track, and manage bookings;
-        approved partners book at the partner rate on <code style="background:rgba(255,255,255,0.15);color:#fff">#/partner</code>.
+        One guide for the public GoLyt website: travellers book bag transfer, track with an access code,
+        and get support without signing in; approved partners use <code style="background:rgba(255,255,255,0.15);color:#fff">#/partner</code>.
       </p>
       <ul class="cover-parts">
-        <li><b>01–05</b> Travellers — browse, paths, book &amp; pay, track, account</li>
-        <li><b>06–08</b> Partners — register, book &amp; pay at partner rate, KIA arrival</li>
+        <li><b>01–05</b> Travellers — browse, book &amp; pay, track, support, FAQs</li>
+        <li><b>06–08</b> Partners — apply / login, book &amp; pay at partner rate, JRO arrival</li>
       </ul>
     </div>
     <div class="cover-meta">
       <div><div>Audience</div><div>Travellers · Approved partners</div></div>
-      <div><div>Corridor</div><div>KIA → Zanzibar hotel · BRD V3</div></div>
+      <div><div>Corridor</div><div>JRO → Zanzibar hotel · Website V2</div></div>
     </div>
   </section>
 
@@ -345,26 +345,26 @@
     <div class="kicker">Start here</div>
     <h2>Two audiences, one website</h2>
     <p>
-      GoLyt transfers luggage from <strong>Kilimanjaro International Airport (KIA)</strong> to your
-      <strong>Zanzibar hotel</strong>. Travellers use Book / Track / Account. Travel partners use
-      <code>#/partner</code> after Admin approval for Business Partner rates.
+      GoLyt transfers luggage from <strong>Kilimanjaro Airport (JRO)</strong> to your
+      <strong>Zanzibar hotel</strong>. Primary nav is <strong>How it works · Track · Partner Portal · Support</strong>
+      plus <strong>Book Bag Transfer</strong> and language (EN/DE). Account is only opened when the booking flow needs sign-in.
     </p>
     <div class="two-col">
       <div class="info-card">
         <h3>Travellers</h3>
         <ul>
-          <li>Quote, hotel, pay CRDB / mobile money</li>
-          <li>Track five custody events</li>
-          <li>Account, cancel, support tickets</li>
-          <li>No officer app or ops console</li>
+          <li>Book Bag Transfer · $89 / bag up to 20 kg</li>
+          <li>Track with bag number + access code (no account)</li>
+          <li>Support and Lost &amp; Found without signing in</li>
+          <li>Hotel delivery — not a collection desk</li>
         </ul>
       </div>
       <div class="info-card">
         <h3>Partners</h3>
         <ul>
-          <li>Register → Admin APPROVED</li>
-          <li>Book travellers at the partner rate</li>
-          <li>Pay once — guests not recharged at KIA</li>
+          <li>New Partner application or Partner Login</li>
+          <li>Book travellers after Admin APPROVED</li>
+          <li>Pay once — guests not recharged at JRO</li>
           <li>Referral ≠ partner rate (portal login required)</li>
         </ul>
       </div>
@@ -372,15 +372,15 @@
     <div class="toc-card">
       <h3>Contents</h3>
       <ul class="toc-list">
-        <li><span class="num">01–05</span> Traveller: browse · paths · book &amp; pay · track · account / FAQ</li>
-        <li><span class="num">06</span> Partner: register and login</li>
+        <li><span class="num">01–05</span> Traveller: browse · book &amp; pay · track · support · FAQs</li>
+        <li><span class="num">06</span> Partner: New Partner / Partner Login</li>
         <li><span class="num">07</span> Partner: book and pay at the partner rate</li>
-        <li><span class="num">08</span> Partner: KIA arrival, referral vs portal, checklist</li>
+        <li><span class="num">08</span> Partner: JRO arrival, referral vs portal, checklist</li>
       </ul>
     </div>
     <div class="callout">
       <strong>Hotel is required</strong> on website and partner bookings so Zanzibar officers can deliver.
-      Quotes expire after <strong>48 hours</strong>.
+      Quotes expire after <strong>48 hours</strong>. Tracking uses an <strong>access code</strong> (API field remains <code>token</code>).
     </div>
   </section>
 
@@ -397,32 +397,36 @@
     </div>
   </section>
 
-<section class="part-divider">
+  <section class="part-divider">
     <div class="letter">01</div>
     <h2>Browse the site</h2>
-    <p>Learn the corridor, services, and retail price before you open Book.</p>
+    <p>Home hero, How it works, pricing strip, partners, and FAQ preview — then Book Bag Transfer.</p>
   </section>
 
   <section class="page">
     <div class="kicker">Traveller · Public website</div>
     <h2>Home</h2>
     <div class="pill-row">
-      <span class="pill">Book</span>
-      <span class="pill">Track</span>
       <span class="pill">How it works</span>
-      <span class="pill">Account</span>
+      <span class="pill">Track</span>
+      <span class="pill">Partner Portal</span>
+      <span class="pill">Support</span>
+      <span class="pill">Book Bag Transfer</span>
     </div>
     <p>
-      Open the public GoLyt website. The home page introduces the KIA→ZNZ hotel corridor and primary CTAs:
-      Book, Track, How it works, and Account. Switch language (English / Swahili) from the header if offered.
+      Open the public GoLyt website. The hero shows only <strong>Book Your Transfer</strong> and
+      <strong>Track My Bag</strong>, with the price line <strong>$89 per bag · up to 20 kg · $4 per extra kg</strong>.
+      Below the fold: How it works (four steps + five-status strip), Simple transparent pricing,
+      Business Partners, and a four-question FAQ accordion. Language toggle is EN / DE.
     </p>
     <div class="shot medium"><img src="screenshots/public/customer-01-home.png" alt="Website home" /></div>
-    <p class="caption">Figure B1 — Public home</p>
+    <p class="caption">Figure B1 — Public home (V2 hero + sections)</p>
 
     <h2>How it works</h2>
     <p>
-      Explains custody steps in traveller language: drop at KIA, fly light, receive at your hotel.
-      Use this page when explaining the product to companions or hotel front-desk staff.
+      Four traveller steps: Book &amp; pay → Hand over at JRO → Travel light on safari → Hotel delivery.
+      A five-status preview shows: Collected at JRO → Departed JRO → ZNZ → Received in Zanzibar →
+      In transit to hotel → Delivered at hotel. Deep-link CTA: <strong>Read the full traveller guide</strong>.
     </p>
     <div class="shot medium"><img src="screenshots/public/customer-02-how.png" alt="How it works" /></div>
     <p class="caption">Figure B2 — How it works</p>
@@ -430,23 +434,13 @@
 
   <section class="page">
     <div class="kicker">Traveller · Public website</div>
-    <h2>Services</h2>
+    <h2>Pricing on the home page</h2>
     <p>
-      Service overview for the hotel luggage transfer corridor — what is included (custody, seal,
-      flight movement, hotel delivery) and what is not (live GPS tracking).
+      Retail price is <strong>USD 89.00 per bag</strong> (up to 20 kg) with <strong>$4 per extra kg</strong>.
+      The home pricing strip lists inclusions (JRO collection, air transfer, hotel delivery, five tracking updates).
+      Services and Pricing are no longer primary nav items — pricing lives on Home and in Book Bag Transfer quotes.
+      Approved travel partners see the Business Partner rate only after signing in at the partner portal.
     </p>
-    <div class="shot medium"><img src="screenshots/public/customer-03-services.png" alt="Services" /></div>
-    <p class="caption">Figure B3 — Services</p>
-
-    <h2>Pricing</h2>
-    <p>
-      Retail price is <strong>USD 89.00 per bag</strong> from Ops → Configuration → Pricing
-      (KIA–Zanzibar hotel transfer). Quotes are bag count × retail, plus optional excess ($4/kg above 20 kg) when estimated weight is entered — there is no public service catalog.
-      Approved travel partners see the Business Partner rate only after signing in at the partner portal —
-      a public referral link does not unlock partner pricing.
-    </p>
-    <div class="shot medium"><img src="screenshots/public/customer-04-pricing.png" alt="Pricing" /></div>
-    <p class="caption">Figure B4 — Pricing</p>
     <div class="callout ok">
       The amount you pay online is the <strong>GoLyt service fee</strong>. Airline cargo costs are handled by
       GoLyt Finance before bags fly — you do not upload those documents or see that gate on Track.
@@ -455,24 +449,23 @@
 
   <section class="part-divider">
     <div class="letter">02</div>
-    <h2>Channels</h2>
-    <p>Website Book is Individual only. Partners use #/partner; walk-ins use the KIA desk.</p>
+    <h2>Booking paths</h2>
+    <p>Website Book is Individual. Partners use #/partner; walk-ins use the JRO desk. Hero has no channel cards.</p>
   </section>
 
   <section class="page">
-    <div class="kicker">Traveller · Channels</div>
-    <h2>Channel selector</h2>
+    <div class="kicker">Traveller · Paths</div>
+    <h2>How bookings enter the system</h2>
     <div class="pill-row">
       <span class="pill">Individual</span>
       <span class="pill">Partner portal</span>
-      <span class="pill">KIA walk-in</span>
-      <span class="pill">Referral</span>
+      <span class="pill">JRO walk-in</span>
     </div>
     <table class="grid">
       <tr><th>Entry</th><th>How</th><th>Channel</th><th>Who pays</th></tr>
       <tr>
         <td><strong>Website</strong></td>
-        <td>Home → Book (<code>#/book</code>)</td>
+        <td>Book Bag Transfer (<code>#/book</code>)</td>
         <td><code>INDIVIDUAL</code></td>
         <td>You (Card/CRDB or mobile money)</td>
       </tr>
@@ -480,19 +473,18 @@
         <td><strong>Partner portal</strong></td>
         <td>Approved partner at <code>#/partner</code></td>
         <td><code>PARTNER</code></td>
-        <td>Partner at the partner rate — you are not charged again at KIA</td>
+        <td>Partner at the partner rate — you are not charged again at JRO</td>
       </tr>
       <tr>
-        <td><strong>KIA desk</strong></td>
+        <td><strong>JRO desk</strong></td>
         <td>Officer creates booking on the phone app</td>
         <td><code>WALK_IN</code></td>
         <td>You at the desk</td>
       </tr>
     </table>
     <div class="callout">
-      <strong>Referral links</strong> use <code>#/book?ref=CODE</code> (demo: <code>GOLYT-REF</code>). Referral stores
-      attribution on a retail <code>INDIVIDUAL</code> booking — it does <strong>not</strong> unlock partner pricing.
-      The public Book page has no channel picker; walk-ups are booked at the KIA desk only.
+      The V2 hero does <strong>not</strong> show Individual / Partner / Walk-in cards. Partners reach the portal from
+      nav or Home → Existing Partner Login. Walk-ups are booked at the JRO desk only.
     </div>
   </section>
 
@@ -506,10 +498,10 @@
     <div class="kicker">Traveller · Booking</div>
     <h2>Create your booking</h2>
     <ol>
-      <li><strong>Sign in or register</strong> on Account if needed (name, email, phone, passport, nationality, password).</li>
-      <li>Open <strong>Book</strong> (<code>#/book</code>). Channel is always <code>INDIVIDUAL</code>.</li>
-      <li>Complete the <strong>quote</strong>: bag count, travel dates / flight context as prompted.</li>
-      <li>Enter <strong>travel and hotel</strong> destination details — hotel name is used later for ZNZ delivery.</li>
+      <li>Open <strong>Book Bag Transfer</strong> (<code>#/book</code>). Channel is always <code>INDIVIDUAL</code>.</li>
+      <li>Complete the <strong>quote</strong>: bag count and optional estimated weight.</li>
+      <li><strong>Sign in or register</strong> when the booking flow requires an account (name, email, phone, passport, nationality, password).</li>
+      <li>Enter <strong>travel and hotel</strong> details — hotel name is the Zanzibar delivery destination.</li>
       <li>Accept <strong>terms</strong>.</li>
       <li>Submit to create a booking in <code>PENDING_PAYMENT</code>.</li>
       <li>Pay (next section) → booking becomes <code>OPEN</code>.</li>
@@ -555,93 +547,95 @@
 
   <section class="part-divider">
     <div class="letter">04</div>
-    <h2>Track five events</h2>
-    <p>Custody milestones only — Finance cargo Payment Completed never appears here.</p>
+    <h2>Track My Bag</h2>
+    <p>Bag number + access code. No account required. Five custody updates only.</p>
   </section>
 
   <section class="page">
     <div class="kicker">Traveller · Track</div>
-    <h2>Track page — five events + share</h2>
+    <h2>Track page — access code + five updates</h2>
     <p>
-      Enter your booking or bag reference on Track, or open Track from Account. The timeline shows exactly
-      five BRD milestones. Copy the share link for hotel staff or family — it does not show your passport number.
+      Open <strong>Track</strong> from the header or home CTA. Enter <strong>Bag number</strong> and
+      <strong>Access code</strong> (issued at JRO intake). No account or login is required.
+      Before lookup, the five stages show as a neutral grey preview. After lookup, the live milestone is highlighted.
     </p>
     <div class="shot medium"><img src="screenshots/public/customer-06-track.png" alt="Track" /></div>
-    <p class="caption">Figure B6 — Track luggage</p>
+    <p class="caption">Figure B6 — Track My Bag</p>
     <div class="flow">
-      <div class="step"><span class="who">1</span><b>Collected</b>at Kilimanjaro</div>
-      <div class="step"><span class="who">2</span><b>Departed</b>for Zanzibar</div>
-      <div class="step"><span class="who">3</span><b>Received ZNZ</b>Zanzibar receipt</div>
-      <div class="step"><span class="who">4</span><b>In Transit</b>to Hotel</div>
-      <div class="step"><span class="who">5</span><b>Delivered</b>at Hotel</div>
+      <div class="step"><span class="who">1</span><b>Collected</b>at JRO</div>
+      <div class="step"><span class="who">2</span><b>Departed</b>JRO → ZNZ</div>
+      <div class="step"><span class="who">3</span><b>Received</b>in Zanzibar</div>
+      <div class="step"><span class="who">4</span><b>In transit</b>to hotel</div>
+      <div class="step"><span class="who">5</span><b>Delivered</b>at hotel</div>
     </div>
     <table class="grid">
       <tr><th>Public label</th><th>Completed when</th></tr>
-      <tr><td>Collected at Kilimanjaro</td><td>Officers received your bag at KIA (after intake)</td></tr>
-      <tr><td>Departed for Zanzibar</td><td>Flight departure confirmed — not airline handover alone</td></tr>
+      <tr><td>Collected at JRO</td><td>Staff received your bag at JRO (after intake)</td></tr>
+      <tr><td>Departed JRO → ZNZ</td><td>Flight departure confirmed — not airline handover alone</td></tr>
       <tr><td>Received in Zanzibar</td><td>Zanzibar officers received the bag from the airline</td></tr>
-      <tr><td>In Transit to Hotel</td><td>Bag marked en route from storage to your hotel</td></tr>
-      <tr><td>Delivered at Hotel</td><td>Hotel POD complete (staff name, date, authority, photo)</td></tr>
+      <tr><td>In transit to hotel</td><td>Bag marked en route to the hotel in your booking</td></tr>
+      <tr><td>Delivered at hotel</td><td>Verified hotel handover complete</td></tr>
     </table>
     <ul>
-      <li>Events complete only when officers record the matching custody actions.</li>
-      <li>“Departed” stays incomplete after airline handover until departure is confirmed.</li>
-      <li>If two bags are on different milestones, each bag’s timeline advances independently.</li>
+      <li>Do not hard-code a default status — highlight the bag’s actual milestone from the API.</li>
+      <li>Secondary links: Contact GoLyt support · Lost &amp; Found.</li>
+      <li>There is no printable track button and no itinerary / notifications cards on this page.</li>
     </ul>
     <div class="callout warn">
-      <strong>Handover ≠ Departed.</strong> Bags with the airline are not yet “Departed” on Track until
-      officers confirm flight departure (or Zanzibar has received).
+      <strong>Access code wording.</strong> The UI always says access code. The API still accepts the existing
+      <code>token</code> path parameter until a backend rename ships.
     </div>
   </section>
 
   <section class="part-divider">
     <div class="letter">05</div>
-    <h2>Account and support</h2>
-    <p>Sign in, manage bookings, cancel when allowed, and open support tickets.</p>
+    <h2>Support, account &amp; FAQs</h2>
+    <p>Public Support dual route; Account only when booking needs sign-in; Safety section on FAQs.</p>
   </section>
 
   <section class="page">
-    <div class="kicker">Traveller · Account</div>
-    <h2>Sign in, bookings, cancel, support</h2>
+    <div class="kicker">Traveller · Support</div>
+    <h2>How can we help?</h2>
+    <p>
+      Support (<code>#/support</code>) is public — <strong>no account gate</strong>. Two routes with open corner frames:
+    </p>
+    <ul>
+      <li><strong>Contact GoLyt Support</strong> — public contact form / mailto for booking, bag in custody, or hotel delivery.</li>
+      <li><strong>Report a Lost or Found Item</strong> — opens Lost &amp; Found. Note: delayed GoLyt bags in transfer should use Booking &amp; bag support.</li>
+    </ul>
+    <p>WhatsApp remains a secondary green action. Account stays reachable from the booking flow for profile and unpaid bookings.</p>
     <div class="shot medium"><img src="screenshots/public/customer-07-account.png" alt="Account sign in" /></div>
-    <p class="caption">Figure B7 — Account sign in / register</p>
+    <p class="caption">Figure B7 — Account (opened from booking when sign-in is required)</p>
     <div class="shot medium"><img src="screenshots/public/customer-08-account-bookings.png" alt="My bookings" /></div>
     <p class="caption">Figure B8 — My bookings</p>
-    <h3>What you can do</h3>
+    <h3>Account (when you have one)</h3>
     <ul>
       <li>View booking status (<code>PENDING_PAYMENT</code>, <code>OPEN</code>, <code>CLOSED</code>, <code>CANCELLED</code>).</li>
-      <li><strong>Pay</strong> unpaid bookings from Account if you left the Book flow early.</li>
-      <li><strong>Cancel</strong> unpaid or still-open bookings when policy allows (before bags are deep in the corridor).</li>
-      <li>Open a <strong>support ticket</strong> from the account area; tickets appear under Ops → Support for staff.</li>
-      <li>Jump to Track for live five-event status.</li>
+      <li><strong>Pay</strong> unpaid bookings if you left Book early.</li>
+      <li><strong>Cancel</strong> when policy allows (before bags are deep in custody).</li>
     </ul>
-    <div class="callout">
-      Once officers have taken custody, contact support instead of cancelling online.
-      Paid status stuck on awaiting payment? Refresh Account; retry Pay; then open a support ticket with your booking number.
-    </div>
   </section>
 
   <section class="page">
     <div class="kicker">Traveller · Help</div>
     <h2>FAQs and tips</h2>
     <div class="shot medium"><img src="screenshots/public/customer-09-faq.png" alt="FAQ" /></div>
-    <p class="caption">Figure B9 — FAQs</p>
+    <p class="caption">Figure B9 — FAQs (Booking · Handover · Tracking · Safety)</p>
     <table class="grid">
       <tr><th>Question</th><th>Answer</th></tr>
-      <tr><td>Can I book without a hotel?</td><td>No on the website — hotel is required for delivery.</td></tr>
-      <tr><td>Quote expired?</td><td>Request a new quote on Book, then continue.</td></tr>
-      <tr><td>Paid but status still awaiting?</td><td>Refresh Account. If stuck, retry Pay or contact support with your booking number.</td></tr>
-      <tr><td>Arriving at KIA without a website booking?</td><td>Officers can create a desk booking and collect payment on site.</td></tr>
-      <tr><td>Partner booked for me?</td><td>You should not be charged again at KIA. Show booking / ID; officers proceed to intake.</td></tr>
-      <tr><td>Need help with a bag in transit?</td><td>Use Account support, or contact options on the Track page.</td></tr>
+      <tr><td>Do I take my Zanzibar bag on safari?</td><td>No — hand it to GoLyt at JRO; we fly it to your hotel.</td></tr>
+      <tr><td>What does it cost?</td><td>$89 per bag up to 20 kg; $4 per additional kg.</td></tr>
+      <tr><td>How do I track?</td><td>Bag number + access code on Track My Bag — no account.</td></tr>
+      <tr><td>Hotel delivery?</td><td>Yes — delivered to the hotel in your booking; no desk collection.</td></tr>
+      <tr><td>Need help in transit?</td><td>Use Support (public) or Lost &amp; Found from Track / footer.</td></tr>
     </table>
     <div class="callout ok">
-      <strong>Tip.</strong> Save your tracking links and booking number before you travel.
-      Share the track link with a companion if helpful.
+      <strong>Tip.</strong> Save your bag number, access code, and booking number before you travel.
+      Safety topics live in their own FAQ section at the bottom of Safety &amp; FAQs.
     </div>
     <p class="footer-note">
-      GoLyt Website Traveller Guide · Traveller · BRD V3 ·
-      Source: docs/role-guides/golyt-website-traveller-guide.html
+      GoLyt Website Traveller Guide · Traveller · Website V2 ·
+      Source: docs/user-guide/golyt-website-user-guide.html
     </p>
   </section>
 
@@ -679,25 +673,24 @@
 
 <section class="part-divider">
     <div class="letter">06</div>
-    <h2>Register and login</h2>
-    <p>PENDING until Admin approves — then sign in at #/partner.</p>
+    <h2>New Partner / Partner Login</h2>
+    <p>Apply from New Partner, or sign in after Admin approval — no wholesale/demo earnings copy on this screen.</p>
   </section>
 
   <section class="page">
     <div class="kicker">Partner portal</div>
-    <h2>P1. Register and login</h2>
+    <h2>P1. New Partner and Partner Login</h2>
     <div class="screen-desc">
-      <strong>Screen (no dedicated screenshot yet):</strong> Website route <code>#/partner</code> — partner registration
-      (legal name, country, contact, email, password) submits as <code>PENDING</code> until Admin approves in
-      Ops → Partners. Approved partners sign in with email/password.
-      Demo: <code>partner@golyt.co.tz</code> / <code>Golyt#2026</code>.
+      <strong>Screen:</strong> Website route <code>#/partner</code> with tabs <strong>New Partner</strong> and
+      <strong>Partner Login</strong>. Application fields: business name, primary contact, email, phone, optional website.
+      Login: email, password, visibility toggle, Forgot password. Note: “For approved GoLyt business partners.”
+      Home → Become a Business Partner opens a short enquiry form; Existing Partner Login opens <code>#/partner?tab=login</code>.
     </div>
     <ol>
-      <li>Open the GoLyt website and navigate to <code>#/partner</code>.</li>
-      <li>Complete self-registration: legal name, country, contact person, email, password.</li>
-      <li>Status is <code>PENDING</code> until an Admin sets you to <strong>APPROVED</strong> (optional referral code). Business Partner rate is under Ops → Configuration → Pricing.</li>
-      <li>Alternatively, Admin creates the partner under Ops → Partners and shares credentials.</li>
-      <li>Sign in at <code>#/partner</code> with email/password.</li>
+      <li>Open <code>#/partner</code> (or Partner Portal in the header).</li>
+      <li>Choose <strong>New Partner</strong> and submit the application, or wait for Admin create under Ops → Partners.</li>
+      <li>Status is <code>PENDING</code> until Admin sets you to <strong>APPROVED</strong>.</li>
+      <li>Sign in on <strong>Partner Login</strong> with email/password after approval.</li>
     </ol>
     <table class="grid">
       <tr><th>Partner status</th><th>Meaning</th><th>What you can do</th></tr>
@@ -706,7 +699,8 @@
       <tr><td><code>DISABLED</code></td><td>Deactivated by Admin</td><td>Cannot book — contact GoLyt</td></tr>
     </table>
     <div class="callout">
-      Change the demo password before production use. Do not share partner credentials across agencies.
+      Do not publish demo credentials, commission rates, or earnings claims on the public partner access screen.
+      Do not share partner credentials across agencies.
     </div>
   </section>
 
@@ -722,7 +716,7 @@
     <div class="pill-row">
       <span class="pill">Partner rate</span>
       <span class="pill">Channel PARTNER</span>
-      <span class="pill">Demo USD 75.65</span>
+      <span class="pill">Dashboard after login</span>
     </div>
     <ol>
       <li>Sign in at <code>#/partner</code>. The portal dashboard shows your organisation, assigned rate, and recent bookings.</li>
@@ -766,15 +760,15 @@
 
   <section class="part-divider">
     <div class="letter">08</div>
-    <h2>At KIA and reporting</h2>
+    <h2>At JRO and reporting</h2>
     <p>No second charge; partner cost stays off traveller-facing CX views.</p>
   </section>
 
   <section class="page">
-    <div class="kicker">Partner · KIA arrival</div>
-    <h2>P4. No second charge at KIA</h2>
+    <div class="kicker">Partner · JRO arrival</div>
+    <h2>P4. No second charge at JRO</h2>
     <div class="callout ok">
-      When the traveller arrives at the KIA desk, officers look up the booking. Because it is already
+      When the traveller arrives at the JRO desk, officers look up the booking. Because it is already
       <code>OPEN</code> and partner-paid, officers proceed to intake — they must <strong>not</strong> collect another service fee.
     </div>
     <ul>
@@ -799,15 +793,15 @@
         <td>Traveller</td>
       </tr>
       <tr>
-        <td>Book page “Partner” retail CTA</td>
-        <td>Retail info path</td>
-        <td>Not partner rate</td>
-        <td>Traveller unless they use portal</td>
+        <td>Home → Become a Business Partner enquiry</td>
+        <td>Follow-up / approval path</td>
+        <td>Not partner rate until portal login</td>
+        <td>Partner after approval</td>
       </tr>
     </table>
     <div class="callout warn">
       Referral codes shared publicly still create retail bookings unless the partner portal is used.
-      Demo partner referral code: <code>GOLYT-REF</code>.
+      Tell travellers to track with <strong>bag number + access code</strong> after JRO intake.
     </div>
   </section>
 
@@ -836,7 +830,7 @@
       </div>
     </div>
     <p class="footer-note">
-      GoLyt Website User Guide · Travellers + Partner portal · BRD V3
+      GoLyt Website User Guide · Travellers + Partner portal · Website V2
     </p>
   </section>
 </body>

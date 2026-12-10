@@ -91,13 +91,13 @@ async function main() {
         inputs[0].dispatchEvent(new Event('input', { bubbles: true }))
       }
       if (inputs[1]) {
-        setter.call(inputs[1], 'demo-token-42')
+        setter.call(inputs[1], 'demo-access-42')
         inputs[1].dispatchEvent(new Event('input', { bubbles: true }))
       }
     })
     await page.evaluate(() => {
       const buttons = [...document.querySelectorAll('button')]
-      const show = buttons.find((b) => /show status/i.test(b.textContent || ''))
+      const show = buttons.find((b) => /track my bag|show status/i.test(b.textContent || ''))
       if (show) show.click()
     })
     await sleep(900)
