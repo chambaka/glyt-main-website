@@ -31,6 +31,10 @@ export function usePartnerSession() {
     })
   }
 
+  function isActivated(row = partner.value) {
+    return row?.status === 'ACTIVATED'
+  }
+
   async function login(email, password) {
     const body = await api('/api/v1/partner-portal/login', {
       method: 'POST',
@@ -38,8 +42,26 @@ export function usePartnerSession() {
       body: JSON.stringify({ email, password })
     })
     applyAuth(body)
-    await loadBookings()
+    if (isActivated(body.partner)) {
+      await loadBookings()
+    } else {
+      bookings.value = []
+      dashboard.value = null
+      customers.value = []
+      payments.value = []
+    }
     return body
+  }
+
+  async function uploadLicence(file) {
+    const form = new FormData()
+    form.append('file', file)
+    partner.value = await api('/api/v1/partner-portal/me/licence', {
+      method: 'POST',
+      headers: partnerAuthHeaders(false),
+      body: form
+    })
+    return partner.value
   }
 
   async function forgotPassword(email) {
@@ -148,12 +170,14 @@ export function usePartnerSession() {
     customers,
     payments,
     signedIn,
+    isActivated,
     register,
     login,
     forgotPassword,
     resetPassword,
     loadMe,
     updateProfile,
+    uploadLicence,
     loadBookings,
     loadDashboard,
     loadCustomers,

@@ -360,7 +360,7 @@
         <h3>Partners do</h3>
         <ul>
           <li>Self-register (or wait for Admin create)</li>
-          <li>Sign in after APPROVED</li>
+          <li>Sign in after APPROVED; full access after ACTIVATED</li>
           <li>Create bookings for travellers</li>
           <li>Pay the partner rate via Card/CRDB or mobile money</li>
           <li>Share booking / tracking guidance with guests</li>
@@ -406,14 +406,15 @@
     <ol>
       <li>Open <code>#/partner</code> (header Partner Portal, or Home → Existing Partner Login).</li>
       <li>Choose <strong>New Partner</strong> and submit the application, or wait for Admin create under Ops → Partners.</li>
-      <li>Status is <code>PENDING</code> until an Admin sets you to <strong>APPROVED</strong>.</li>
+      <li>Status is <code>PENDING</code> until Admin sets <strong>APPROVED</strong> (login + licence upload). Full portal needs licence approval → <strong>ACTIVATED</strong>.</li>
       <li>Sign in on <strong>Partner Login</strong> with email/password after approval.</li>
     </ol>
     <table class="grid">
       <tr><th>Partner status</th><th>Meaning</th><th>What you can do</th></tr>
-      <tr><td><code>PENDING</code></td><td>Application / registration received</td><td>Wait for Admin approval</td></tr>
-      <tr><td><code>APPROVED</code></td><td>Active Business Partner</td><td>Login, book, pay at Business Partner pricing</td></tr>
-      <tr><td><code>DISABLED</code></td><td>Deactivated by Admin</td><td>Cannot book — contact GoLyt</td></tr>
+      <tr><td><code>PENDING</code></td><td>Application / registration received</td><td>Wait for Admin partner approval</td></tr>
+      <tr><td><code>APPROVED</code></td><td>Identity approved</td><td>Login and upload / re-upload business licence only</td></tr>
+      <tr><td><code>ACTIVATED</code></td><td>Licence approved</td><td>Full portal: book, pay, customers, reports</td></tr>
+      <tr><td><code>DISABLED</code></td><td>Deactivated by Admin</td><td>Cannot login — contact GoLyt</td></tr>
     </table>
     <div class="callout">
       Do not share partner credentials across agencies. Tell guests to track with bag number + access code after JRO intake.
@@ -539,6 +540,7 @@
         <h3>Common issues</h3>
         <ul>
           <li><strong>Cannot login:</strong> still PENDING or DISABLED — contact GoLyt Admin</li>
+          <li><strong>Can login but cannot book:</strong> still APPROVED — upload licence and wait for ACTIVATED</li>
           <li><strong>Retail price showing:</strong> not logged into portal</li>
           <li><strong>Traveller charged at desk:</strong> booking not OPEN — finish Pay</li>
           <li><strong>Wrong hotel:</strong> escalate amendment via CX / Admin after dispatch rules apply</li>

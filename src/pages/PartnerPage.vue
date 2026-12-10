@@ -23,6 +23,7 @@ const {
   dashboard,
   customers,
   payments,
+  isActivated,
   register,
   login,
   forgotPassword,
@@ -30,6 +31,7 @@ const {
   logout,
   loadMe,
   updateProfile,
+  uploadLicence,
   loadBookings,
   loadDashboard,
   loadCustomers,
@@ -40,6 +42,14 @@ const {
 const mode = ref('login')
 const panel = ref('dashboard')
 const busy = ref(false)
+const licenceBusy = ref(false)
+const licenceFile = ref(null)
+const licenceInput = ref(null)
+
+const needsLicenceOnboarding = computed(
+  () => signedIn.value && partner.value?.status === 'APPROVED'
+)
+const fullyActivated = computed(() => signedIn.value && isActivated())
 const editingSettings = ref(false)
 const settingsBusy = ref(false)
 const settingsForm = ref({
@@ -269,12 +279,36 @@ const navItems = [
   { id: 'settings', label: 'Settings' }
 ]
 
+const visibleNavItems = computed(() => (fullyActivated.value ? navItems : []))
+
 async function refreshPanel(name) {
-  if (!signedIn.value) return
+  if (!signedIn.value || !fullyActivated.value) return
   if (name === 'dashboard' || name === 'reports') await loadDashboard()
   if (name === 'bookings') await loadBookings()
   if (name === 'customers') await loadCustomers()
   if (name === 'revenue') await loadPayments()
+}
+
+function onLicencePicked(event) {
+  licenceFile.value = event.target.files?.[0] || null
+}
+
+async function submitLicence() {
+  if (!licenceFile.value) {
+    await notify.warn('Choose a PDF, JPEG, or PNG business licence file.')
+    return
+  }
+  licenceBusy.value = true
+  try {
+    await uploadLicence(licenceFile.value)
+    licenceFile.value = null
+    if (licenceInput.value) licenceInput.value.value = ''
+    await notify.success('Business licence submitted for GoLyt review.')
+  } catch (err) {
+    await notify.error(err.message || 'Upload failed.', { title: 'Licence upload failed' })
+  } finally {
+    licenceBusy.value = false
+  }
 }
 
 watch(panel, (name) => {
@@ -294,7 +328,7 @@ onMounted(async () => {
 
   if (signedIn.value) {
     await loadMe()
-    if (signedIn.value) {
+    if (signedIn.value && fullyActivated.value) {
       await refreshPanel(panel.value)
       if (panel.value !== 'bookings') await loadBookings()
     }
@@ -326,9 +360,14 @@ async function submitAuth() {
   busy.value = true
   try {
     await login(credentials.email, credentials.password)
-    panel.value = 'dashboard'
-    await loadDashboard()
-    await notify.success('Signed in to the partner portal.')
+    if (fullyActivated.value) {
+      panel.value = 'dashboard'
+      await loadDashboard()
+      await notify.success('Signed in to the partner portal.')
+    } else {
+      panel.value = 'onboarding'
+      await notify.success('Signed in. Upload your business licence to continue activation.')
+    }
   } catch (err) {
     await notify.error(err.message || 'Something went wrong.', { title: 'Sign in failed' })
   } finally {
@@ -772,11 +811,12 @@ async function saveSettings() {
         <div>
           <strong>{{ partnerTitle }}</strong>
           <p class="muted">{{ partner?.email }} · referral <code>{{ partner?.referralCode }}</code></p>
-          <p class="muted">{{ wholesaleHint }}</p>
+          <p v-if="fullyActivated" class="muted">{{ wholesaleHint }}</p>
+          <p v-else class="muted">Status {{ partner?.status }} · licence {{ partner?.licenceStatus || 'NONE' }}</p>
         </div>
         <div class="partner-actions">
           <button
-            v-for="item in navItems"
+            v-for="item in visibleNavItems"
             :key="item.id"
             type="button"
             :class="{ ghost: panel !== item.id }"
@@ -788,6 +828,49 @@ async function saveSettings() {
         </div>
       </div>
 
+      <div v-if="needsLicenceOnboarding" class="cardish licence-onboarding">
+        <h3>Business licence required</h3>
+        <p class="muted">
+          Your account is approved for sign-in. Upload a clear PDF, JPEG, or PNG of your business licence.
+          GoLyt will review it before full portal access is activated.
+        </p>
+
+        <div v-if="partner?.licenceStatus === 'REJECTED'" class="licence-reject">
+          <strong>Licence rejected</strong>
+          <p>{{ partner.licenceRejectionReason || 'Please upload a clearer document and try again.' }}</p>
+        </div>
+        <div v-else-if="partner?.licenceStatus === 'SUBMITTED'" class="licence-pending">
+          <strong>Licence under review</strong>
+          <p class="muted">
+            {{ partner.licenceFileName || 'Your file' }} was submitted
+            {{ partner.licenceUploadedAt ? ` on ${partner.licenceUploadedAt}` : '' }}.
+            You can replace it with a new upload if needed.
+          </p>
+        </div>
+
+        <label class="field">
+          <span>Business licence file</span>
+          <input
+            ref="licenceInput"
+            type="file"
+            accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+            :disabled="licenceBusy"
+            @change="onLicencePicked"
+          />
+        </label>
+        <div class="auth-actions-row">
+          <button
+            class="auth-submit"
+            type="button"
+            :disabled="licenceBusy || !licenceFile"
+            @click="submitLicence"
+          >
+            {{ licenceBusy ? 'Uploading…' : partner?.licenceStatus === 'SUBMITTED' ? 'Replace licence' : 'Upload licence' }}
+          </button>
+        </div>
+      </div>
+
+      <template v-if="fullyActivated">
       <p v-if="payment" class="muted">Payment {{ payment.status }} · {{ payment.currency }} {{ (payment.amountMinor / 100).toFixed(2) }}</p>
 
       <div v-if="panel === 'dashboard'" class="cardish">
@@ -1055,6 +1138,7 @@ async function saveSettings() {
 
         <button type="submit" :disabled="busy">Create &amp; pay Business Partner rate</button>
       </form>
+      </template>
     </div>
   </section>
 </template>
@@ -1100,6 +1184,30 @@ async function saveSettings() {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+.licence-onboarding {
+  margin-top: 1rem;
+}
+.licence-onboarding .field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+.licence-reject,
+.licence-pending {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 165, 232, 0.18);
+  background: rgba(223, 243, 251, 0.55);
+}
+.licence-reject {
+  border-color: rgba(180, 35, 24, 0.28);
+  background: rgba(180, 35, 24, 0.06);
+}
+.licence-reject p,
+.licence-pending p {
+  margin: 0.35rem 0 0;
 }
 .partner-booking-list {
   list-style: none;
